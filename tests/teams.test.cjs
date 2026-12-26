@@ -1,10 +1,10 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {standings,matchups}=require('../teams');
-const Forecast=require('../forecast');
-const snapshot=require('../snapshot');
-const styles=require('../styles-data');
-const games=[...require('../fixtures'),...require('../schedule')];
+const {standings,matchups}=require('../src/teams');
+const Forecast=require('../src/forecast');
+const snapshot=require('../src/snapshot');
+const styles=require('../src/styles-data');
+const games=[...require('../src/fixtures'),...require('../src/schedule')];
 const clubs=Object.keys(styles);
 
 test('Verein am jeweiligen Spieltag, echte Nullpunkte und fehlende Einsätze',()=>{

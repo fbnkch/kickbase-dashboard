@@ -63,6 +63,11 @@ def market(html, players, now):
         if not 0 < row['price'] < 1_000_000_000 or any(
                 n is not None and not 0 < row['price']-n < 1_000_000_000 for n in [row['change'],row['week']]):
             raise ValueError('Unplausibler Marktwert')
+        average = tr.get('data-average')
+        if average:
+            if not re.fullmatch(r'-?[0-9]{1,5}(?:[.][0-9]{1,3})?', average):
+                raise ValueError('Unplausibler Punkteschnitt')
+            row['average'] = float(average)
         rows[slug] = row
     if len(rows) < .95 * len(players) or len(seen) < len(players)*.95:
         raise ValueError('Spielerpool prüfen')
@@ -303,7 +308,7 @@ def medical(html, players, now):
 
 
 def array_file(filename, name):
-    text=(ROOT/filename).read_text(encoding='utf-8')
+    text=(ROOT/'src'/filename).read_text(encoding='utf-8')
     return json.JSONDecoder().raw_decode(text.split('const '+name+' = ',1)[1])[0]
 
 
@@ -430,7 +435,12 @@ def refresh():
                 previous=published_state()
                 if isinstance(previous,dict) and previous.get('at')==last:
                     return 0
-        state={key:collect(db,key,reader,now) for key,reader in readers.items()}
+        state={}
+        for key,reader in readers.items():
+            state[key]=collect(db,key,reader,now)
+            if key=='market' and '--launch' in sys.argv and state[key]['data'] and not previous:
+                # A first launch can use prices and points while the news readers finish.
+                publish(ROOT/'daily.local.js',dict(at=now.isoformat(),**state))
         publish(ROOT/'daily.local.js',dict(at=now.isoformat(),**state))
         for key,item in state.items():
             data=item['data'] or {}

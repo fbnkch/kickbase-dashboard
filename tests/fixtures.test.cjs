@@ -12,7 +12,7 @@ test('OpenLigaDB final score and UTC kickoff survive normalization, upcoming sco
 
 test('The frozen season has 18 clubs, 117 final results and 45 upcoming fixtures without gaps', () => {
   const context = {};
-  vm.runInNewContext(fs.readFileSync('fixtures.js','utf8')+';this.snapshot = fixtures;', context);
+  vm.runInNewContext(fs.readFileSync('src/fixtures.js','utf8')+';this.snapshot = fixtures;', context);
   const snapshot = JSON.parse(JSON.stringify(context.snapshot));
   assert.deepEqual(validateFixtureSnapshot(snapshot), {teams:18,finished:117,upcoming:45});
   assert.deepEqual(snapshot.find(m=>m.round===1 && m.home==='Bayern'), {round:1,home:'Bayern',away:'Stuttgart',date:'2026-08-28T18:30:00Z',hg:5,ag:1});
@@ -40,5 +40,5 @@ test('The checked-in artifact reproduces byte-for-byte from local OpenLigaDB JSO
   const {renderFixtures} = require('../scripts/fixtures.cjs');
   const raw = JSON.parse(fs.readFileSync('daten/spielplan-2026-27-openligadb.json','utf8').replace(/^\uFEFF/,''));
   assert.equal(raw.snapshotDate,'2026-12-16');
-  assert.equal(renderFixtures(buildFixtures(raw.matches)),fs.readFileSync('fixtures.js','utf8'));
+  assert.equal(renderFixtures(buildFixtures(raw.matches)),fs.readFileSync('src/fixtures.js','utf8'));
 });

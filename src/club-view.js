@@ -1,5 +1,5 @@
 'use strict';
-function createClubView({$,state,safe,number,money,portrait,crest,positions,codes,show,reset}){
+function createClubView({$,state,safe,number,money,portrait,crest,positions,codes,show,reset,changeLeague}){
   const leagues=window.LeagueData?.leagues||[];
   const routes={clubTab:'kader',dealsTab:'transfers',teamsTab:'teams',playersTab:'spieler',planTab:'planer',tradeTab:'trading',newsTab:'news'};
   const route=()=>location.hash.slice(1).split('?')[0].split('/');
@@ -100,6 +100,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
     }).join('');
     $('clubDate').textContent='Lokaler Stand '+displayDate(league);
     $('clubDate').hidden=tab==='dealsTab';
+    if(Daily.live)$('clubDate').textContent='Kickbase · '+displayDate(league);
   }
   function collapse(value){
     document.body.classList.toggle('kcCompact',value);
@@ -120,6 +121,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
       league=l;
       selected=null;
       resetFilters();
+      changeLeague(l.id);
       reset();
     }
     if(restore&&target==='dealsTab')restoreFilters();
@@ -209,6 +211,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
   document.querySelector('nav.sections').addEventListener('click',syncLocation);
   $('clubList').addEventListener('click',syncLocation);
   const form=p=>{
+    if(Daily.live)return '<span class="kcForm" title="Keine Einzelspiele">–</span>';
     const games=bySlug(p.slug)?.game?.slice(-5)||[];
     return `<span class="kcForm" aria-label="Form bis Spieltag ${state().rounds}" title="Form bis ST ${state().rounds}, ${games.map(n=>n??'–').join(' / ')}">${games.map(n=>`<i class="${n==null?'none':n<0?'bad':n<50?'low':n<100?'ok':n<150?'good':'high'}"></i>`).join('')}</span>`;
   };

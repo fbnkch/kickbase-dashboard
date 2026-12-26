@@ -1,15 +1,16 @@
 // Separate files keep the forecast from 16 December intact.
 const fs=require('node:fs');
-const {analyse}=require('../model');
-const {plan,weights,isCandidate}=require('../forecast');
-const roles=require('../history');
-const {events,sources}=require('../events');
-const news=require('../team-news');
-const roster=require('../snapshot').map(analyse);
+const {analyse}=require('../src/model');
+const {plan,weights,isCandidate}=require('../src/forecast');
+const roles=require('../src/history');
+fs.mkdirSync('dist/exports',{recursive:true});
+const {events,sources}=require('../src/events');
+const news=require('../src/team-news');
+const roster=require('../src/snapshot').map(analyse);
 const num=n=>n==null?'':n.toFixed(6).replace('.',',');
 function save(name,rows){
  const text=rows.map(row=>row.map(v=>v??'').join(';')).join('\r\n');
- fs.writeFileSync('daten/'+name+'-2026-27.csv','\uFEFF'+text+'\r\n');
+ fs.writeFileSync('dist/exports/'+name+'-2026-27.csv','\uFEFF'+text+'\r\n');
 }
 save('marktwerte-st13',[['slug','name','verein','marktwert','veraenderung_tag','veraenderung_woche','stand'],
  ...roster.map(p=>[p.slug,p.name,p.club,p.price,p.change,p.week,p.marketDate])]);

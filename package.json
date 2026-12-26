@@ -1,15 +1,15 @@
 {
   "name": "kickbase-dashboard",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "desktop": "python -X utf8 scripts/build_desktop.py",
     "test:desktop": "python -X utf8 tests/test_updates.py && python -X utf8 tests/test_desktop.py && node tests/desktop-plans.cjs",
-    "test:ui": "node tests/teams.cjs && node tests/league-browser.cjs && node tests/season-import.cjs",
+    "test:ui": "node tests/teams.cjs && node tests/league-browser.cjs && node tests/season-import.cjs && node tests/first-start.cjs",
     "daily": "python -X utf8 scripts/daily.py",
     "test:daily": "python -X utf8 tests/test_daily.py && python -X utf8 tests/test_bundesliga_news.py && python -X utf8 tests/test_lineups.py && python -X utf8 tests/test_share.py",
-    "check": "node --check plans.js && node --check bundesliga.js && node --check teams.js && node --check daily.js && node --check model.js && node --check radar.js && node --check dashboard.js && node --check strategy.js && node --check league.js && node --check club.js && node --check club-view.js && node --check profile-drawer.js && node --check scripts/league-snapshot.cjs && node --check scripts/league-live.cjs && node --check scripts/league-browser.cjs && node --check pitch.js && node --check planner.js && node --check snapshot.js && node --check forecast.js && node --check styles-data.js && node --check fixtures.js && node --check schedule.js && node --check history.js && node --check team-news.js && node --check events.js && node --check availability.js && node --check scripts/season.cjs && node --check scripts/backtest.cjs && node --check scripts/export.cjs",
+    "check": "node scripts/check.cjs",
     "export": "node scripts/export.cjs",
     "backtest": "node scripts/backtest.cjs",
     "season": "node scripts/season.cjs",

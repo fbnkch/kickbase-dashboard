@@ -1,9 +1,9 @@
 // Expanding-window validation of the points/minutes/fixtures baseline only.
-const roster = require('../snapshot');
-const {buildContext,project}=require('../forecast');
-const {plan}=require('../forecast');
-const roles=require('../history');
-const calendar=require('../fixtures');
+const roster = require('../src/snapshot');
+const {buildContext,project}=require('../src/forecast');
+const {plan}=require('../src/forecast');
+const roles=require('../src/history');
+const calendar=require('../src/fixtures');
 const rows=[];
 for(let day=7;day<=13;day++){
   const ctx=buildContext(day-1);

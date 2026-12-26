@@ -12,7 +12,14 @@ const Daily=(()=>{
   const games=feed?.schedule?.data?.games||[...fixtures,...laterGames];
   let closed=0;
   while(closed<34 && games.filter(g=>g.round===closed+1 && g.hg!=null).length===9)closed++;
-  const roster=market?snapshot.map(p=>{
+  const live=SeasonImport.rounds?null:accountSeason(snapshot,window.LeagueData?.leagues||[],market,marketDate);
+  const initialLeague=location.hash.slice(1).split('/')[1]?.split('?')[0];
+  if(live){
+    // Forecast, availability and team analysis must never see demo performances.
+    snapshot.splice(0,snapshot.length,...live.forLeague(initialLeague));
+    for(const slug of Object.keys(historyData))delete historyData[slug];
+  }
+  const roster=live?snapshot:market?snapshot.map(p=>{
     const current=market.rows[p.slug];
     if(!current)return {...p,stalePrice:true,change:null,week:null};
     const {price,week,change,total}=current;
@@ -65,7 +72,7 @@ const Daily=(()=>{
         if(key==='market')value.textContent+=', geprüft '+date(source.checked,true);
         if(data.pending)value.textContent+=', '+data.pending+' Profile offen';
         if(data.failed)value.textContent+=', '+data.failed+' Abruffehler';
-      }else value.textContent=['headlines','lineups'].includes(key)?'Noch nicht geladen':key==='news'?'Noch keine News geladen':'Grunddaten vom '+(key==='schedule'?'16.12.2026':'17.12.2026');
+      }else value.textContent=key==='schedule'?'Spielplan vom 16.12.2026':'Noch nicht geladen';
       if(!data||source.error||data.missing||data.failed||Date.now()-Date.parse(data.asOf)>36*3600000){
         failures.push(title);
         value.className='warn';
@@ -107,5 +114,5 @@ const Daily=(()=>{
     document.getElementById('finals').textContent='ST '+last+', '+scores.map(g=>g.home+' '+g.hg+'∶'+g.ag+' '+g.away).join(', ');
   }
   status();
-  return {roster,newsFor,headlines:feed?.headlines,lineups:feed?.lineups,articles,articlesLoaded:!!articles,newsError:!!feed?.news?.error&&feed.news.checked!==feed.at,news:{...teamNews,signals},marketDate,medicalDate,games,closed};
+  return {roster,live,newsFor,headlines:feed?.headlines,lineups:feed?.lineups,articles,articlesLoaded:!!articles,newsError:!!feed?.news?.error&&feed.news.checked!==feed.at,news:{...teamNews,signals},marketDate,medicalDate,games,closed};
 })();

@@ -73,42 +73,41 @@
     showList();
     if(!$('profile').hidden)showProfile();
   });
-  function loadData(data,bundled){
-    const dataset=bundled?{players:Daily.roster,rounds:SeasonImport.rounds||13}:Scouting.readPlayers(data);
-    rounds=dataset.rounds;
-    original=bundled;
-    const completed=original?Math.max(rounds,Daily.closed):rounds;
+  function loadData(switched=false){
+    rounds=SeasonImport.rounds||13;
+    original=true;
+    const completed=Math.max(rounds,Daily.closed);
     first=completed===13?15:completed+1;
     $('window').innerHTML=completed===13?'<option value="15">Ligastart an ST 15–19</option><option value="14">Ab jetzt, ST 14–18</option>':completed===34?'<option>Saisonende</option>':`<option value="${first}">ST ${first}–${Math.min(34,first+4)}</option>`;
     $('budget').value=$('availability').value='';
-    forecastContext=completed===13?undefined:Forecast.buildContext(Math.min(13,rounds),original?completed:Math.min(13,rounds));
-    players=dataset.players.map(row=>{
-      const stored=bundled?row:snapshot.find(p=>p.slug===row.slug);
-      let data=row;
-      if(stored && !bundled){
-        const same=Object.keys(row).every(k=>k==='game'?row.game.length===stored.game.length&&row.game.every((v,i)=>v===stored.game[i]):row[k]===stored[k]);
-        const matches=i=>row.game[i]!=null && row.game[i]===stored.game[i];
-        data=same?stored:{...row,photo:stored.photo,
-          played:row.game.map((_,i)=>matches(i)?stored.played[i]:null),
-          opponents:row.game.map((_,i)=>matches(i)?stored.opponents[i]:null)};
-      }
-      const p=Scouting.analyse(data);
+    forecastContext=completed===13?undefined:Forecast.buildContext(Math.min(13,rounds),completed);
+    players=Daily.roster.map(row=>{
+      const p=Scouting.analyse(row);
       const {minutes,...plan}=Forecast.plan(p,rounds,mode,first,forecastContext);
       return {...p,...plan,ppm:Strategy.perMillion(p),dayRate:Strategy.dayRate(p),minutesExpected:minutes};
     });
     $('club').innerHTML='<option value="">Alle Vereine</option>'+[...new Set(players.map(x=>x.club))].sort().map(c=>`<option>${safe(c)}</option>`).join('');
     $('pos').value=$('q').value='';
     $('min').value='0';
-    $('order').value='delta';
+    $('order').value=Daily.live?'mean':'delta';
     poolMatchups.clear();
-    focus=players.reduce((a,b)=>(a.delta??-Infinity)>(b.delta??-Infinity)?a:b);
+    focus=Daily.live?null:players.reduce((a,b)=>(a.delta??-Infinity)>(b.delta??-Infinity)?a:b);
     other=null;
     $('period').textContent=rounds===13?'ST 1–13':rounds===14?'Spieltag 1–14 von 14':`Spieltag 1–${rounds} von 34`;
     $('stand').textContent=(original?'Marktwerte vom '+Daily.marketDate:'Eigene CSV, Gegnerdaten bis ST '+Math.min(13,rounds))+(completed<34?`, ST ${completed+1} offen`:'');
+    if(Daily.live){
+      const own=players.filter(p=>p.source==='Kickbase').length;
+      const note=own?'Kickbase · '+own+' Spieler aus Kader und Markt':'Marktübersicht · '+Daily.marketDate;
+      $('sampleNotice').textContent=note+' · Für Saison-xPts eine CSV mit Einzelspielen laden.';
+      $('sampleNotice').classList.add('accountReady');
+      $('stand').textContent=own&&Daily.live.hasMarket?'Liga und Marktübersicht':own?'Werte aus deiner Liga':'Marktwerte vom '+Daily.marketDate;
+      $('period').textContent='Saison 26/27';
+    }
+    if(switched)return;
     planner.reset();
     showList();
     showProfile();
-    if(bundled)planner.start();
+    planner.start();
   }
   const filters={
     targets:p=>Forecast.isCandidate(p,{start:p.start,minutes:p.minutesExpected}),
@@ -158,8 +157,8 @@
     $('criteria').hidden=!['targets','cards','ban','consensus'].includes(filter);
     $('key').textContent=order==='rank'?'1 leicht, 5 schwer':order==='delta'?'Positiv = unter Erwartung':'Absteigend sortiert';
     const [label,format]=metrics[order];
-    const compareAverage=order==='mean'||order==='adjusted';
-    const otherSeason=order==='adjusted'?'mean':['mean','expected'].includes(order)?'adjusted':null;
+    const compareAverage=!Daily.live&&(order==='mean'||order==='adjusted');
+    const otherSeason=Daily.live?null:order==='adjusted'?'mean':['mean','expected'].includes(order)?'adjusted':null;
     const middleLabel=otherSeason?metrics[otherSeason][0]:order==='delta'?'Saison-xPts':'ST '+first;
     function middleValue(p){
       if(otherSeason)return metrics[otherSeason][1](p);
@@ -229,7 +228,7 @@
     const relative=Math.round((g.allowed-1)*100);
     return `<summary><span>ST ${g.round}, ${g.home?'Heim gegen':'Auswärts bei'} ${g.opponent}</span>
       <span class="impact">Matchup <b class="${tone(adjustment)}">${signed(adjustment)} %</b></span></summary>
-      <div class="pair kickoff"><span>${date}</span><span>${p.base==null?'Ohne Einsatz keine Prognose':`Basis ${number(p.rate*g.minutes/90)} Pkt., ${number(g.minutes,0)} Min.`}</span></div>
+      <div class="pair kickoff"><span>${date}</span><span>${p.base==null?'Einzelspiele fehlen':`Basis ${number(p.rate*g.minutes/90)} Pkt., ${number(g.minutes,0)} Min.`}</span></div>
       <div class="factors">${['Position','Tore','Spielort','Form','Stil'].map((title,i)=>`<div>${title}<b>${difference(Math.round(g.parts[i]))}</b></div>`).join('')}</div>
       <p class="note">Punkte gegen ${g.opponent} (${positions[p.pos]}), ${relative===0?'im Ligaschnitt':difference(relative)+' % zum Ligaschnitt'}</p>
       ${g.possession==null?'':`<small>${g.possession} % Ballbesitz, ${number(g.crosses/13)} Flanken pro Spiel</small>`}
@@ -318,7 +317,7 @@
     const table=(title,rows)=>`<table class="comp"><thead><tr><th>${title}</th><th>${safe(p.name)}</th>${b?`<th>${safe(b.name)}</th>`:''}</tr></thead>
       <tbody>${rows.map(row=>{
         const [label,format,key]=row;
-        const value=x=>x.apps||market.includes(row)?format(x):'–';
+        const value=x=>x.apps||market.includes(row)||(x.summaryOnly&&['Punkte','Ø Punkte','Ø Pkt. / Mio.'].includes(row[0]))?format(x):'–';
         const cell=(x,y)=>{
           const leads=key&&y&&Number.isFinite(x[key])&&Number.isFinite(y[key])&&x[key]>y[key]&&value(x)!==value(y);
           return `<td>${leads?`<strong class="positive">${value(x)}<span class="sr"> höherer Wert</span></strong>`:value(x)}</td>`;
@@ -330,7 +329,7 @@
       ${group('duelRole','Einsatz & Rotation','ST '+first,role)}
       ${group('duelSeason','Saisonwerte & Marktwert','Saison',season)}
       ${group('duelRates','Punkteprofil je Einsatz','Punktegrenzen',profile)}
-      <div class="source">${original?'Profile bei Kickbased':'Eigene Daten'}, ${source(p)} (${p.date})${b?', '+source(b)+' ('+b.date+')':''}</div>`;
+      <div class="source">${Daily.live?'Datenstand':SeasonImport.rounds?'Eigene CSV':'Beispielsaison'}, ${source(p)} (${p.date})${b?', '+source(b)+' ('+b.date+')':''}</div>`;
   }
   function profileName(p){
     const words=p.name.trim().split(/\s+/);
@@ -377,7 +376,7 @@
           <div class="team">${Object.hasOwn(codes,p.club)?`<button id="profileTeam" title="Team anzeigen">${crest(p.club)}${safe(p.club)} <span aria-hidden="true">›</span></button>`:safe(p.club)} <span class="pos">${positions[p.pos]}</span></div>
           ${profileName(p)}
           <div class="price">${number(p.price,0)} € ${p.change==null?'':`<span class="${tone(p.change)}" title="Änderung seit gestern">${signed(p.change)} €</span>`}</div>
-          <small>${countLabel(p.apps,'Einsatz','Einsätze')}, ${countLabel(p.starts,'Start','Starts')}, ${number(p.minutes,0)} Min.</small>
+          <small>${p.summaryOnly?safe(p.source)+' · '+safe(p.date):countLabel(p.apps,'Einsatz','Einsätze')+', '+countLabel(p.starts,'Start','Starts')+', '+number(p.minutes,0)+' Min.'}</small>
         </div>
       </div>
       <div class="total">
@@ -399,19 +398,25 @@
       ${recent(p)}<div class="plotScroll"><div class="barplot" style="grid-template-columns:repeat(${Math.max(rounds,14)},minmax(21px,1fr))">${timeline(p)}</div></div>
       <div class="dayline"><select id="datePick" aria-label="Spieltag anzeigen">${p.game.map((_,i)=>`<option value="${i+1}" ${i+1===rounds?'selected':''}>ST ${i+1}</option>`).join('')}</select><span id="roundDetail">${roundDetail(p,rounds-1)}</span><span id="matchLink">${daySource(p,rounds-1)}</span></div>
       <small>– kein Einsatz erfasst${rounds<14?(original&&Daily.closed>=14?', ST 14 ohne Einzelwerte':', ST 14 offen'):''}, teils inkl. Nachspielzeit</small></section>
-      <section><h3>Punktelücke von ${difference(p.delta)} Pkt.</h3>
+      <section id="pointGap"><h3>Punktelücke von ${difference(p.delta)} Pkt.</h3>
       ${p.apps?`<p class="note">${p.goals} ${p.goals===1?'Tor':'Tore'} bei ${number(p.xg)} xG → <b>${difference(p.dg)} Pkt.</b><br>${p.assists} ${p.assists===1?'Vorlage':'Vorlagen'} bei ${number(p.xa)} xA → <b>${difference(p.da)} Pkt.</b></p>
       `:'<p class="note">Bisher kein erfasster Einsatz.</p>'}</section>
-      <section><h3>Ähnliche Spieler</h3>
+      <section id="similarPlayers"><h3>Ähnliche Spieler</h3>
         <p class="note">Verglichen werden die Aktionen pro 90 Minuten.</p>
         ${matches.map(x=>`<button class="match" data-match="${x.slug}">${crest(x.club)}<span>${safe(x.name)} <small>${safe(x.club)} für ${money(x.price)} €</small></span><i><em style="width:${x.match}%"></em></i><b>${number(x.match,0)} %</b></button>`).join('')||'<p class="note">Keine vergleichbaren Aktionsdaten.</p>'}
       </section>
       <section id="duel"><div class="tabs"><h3>Direktvergleich</h3>
         ${options.length?`<select id="compare" aria-label="Vergleichsspieler">${options.map(x=>`<option value="${x.slug}" ${other===x?'selected':''}>${safe(x.name)}</option>`).join('')}</select>`:''}</div>
         <div id="matrix">${comparison()}</div></section></div>`;
+    if(p.summaryOnly){
+      $('historyView').innerHTML='<h3>Punkte pro Spieltag</h3><p class="note">Der aktuelle Stand enthält keine Einzelspiele.</p>';
+      $('pointGap').hidden=true;
+      $('similarPlayers').hidden=true;
+      $('openRadar').hidden=true;
+    }
     planner.favorite(p);
     const plot=document.querySelector('.plotScroll');
-    plot.scrollLeft=plot.scrollWidth;
+    if(plot)plot.scrollLeft=plot.scrollWidth;
   }
   $('window').onchange=()=>{
     first=Number($('window').value);
@@ -427,7 +432,7 @@
     focus=null;showList();
   };
   for(const key of ['q','pos','club','min','budget']) $(key).oninput=showList;
-  for(const [id,key] of Object.entries({review:'delta',matchups:'rank'})){
+  for(const [id,key] of Object.entries({review:Daily.live?'mean':'delta',matchups:'rank'})){
     $(id).onclick=()=>{
       $('order').value=key;
       showList();
@@ -448,7 +453,7 @@
     $('filters').focus({preventScroll:true});
     focus=null;
     $('pos').value=$('q').value=$('club').value='';
-    $('budget').value=$('availability').value='';$('min').value='0';$('order').value='delta';showList();
+    $('budget').value=$('availability').value='';$('min').value='0';$('order').value=Daily.live?'mean':'delta';showList();
   };
   $('list').onclick=e=>{
     const button=e.target.closest('[data-id]');
@@ -558,7 +563,7 @@
     $('file').value='';
   };
   $('reset').onclick=()=>{SeasonImport.clear()};
-  const playerRouteFields={q:'',pos:'',club:'',min:'0',budget:'',availability:'',order:'delta',window:'15'};
+  const playerRouteFields={q:'',pos:'',club:'',min:'0',budget:'',availability:'',order:Daily.live?'mean':'delta',window:'15'};
   const navigation={
     read(){
       const params=new URLSearchParams();
@@ -605,7 +610,13 @@
       planner.navigate('playersTab',params);
     }
   });
-  const shared={teams,news,$,number,countLabel,difference,safe,positions,portrait,crest,pct,money,codes,matchupFilter,navigation,
+  const shared={teams,news,changeLeague(id){
+    if(!Daily.live)return;
+    const rows=Daily.live.forLeague(id);
+    if(!rows.length)return;
+    snapshot.splice(0,snapshot.length,...rows);
+    loadData(true);
+  },$,number,countLabel,difference,safe,positions,portrait,crest,pct,money,codes,matchupFilter,navigation,
     state:()=>({players,rounds,first,mode,original}),
     openPlayer:p=>{
       $('clear').click();
@@ -651,5 +662,5 @@
     params.delete('profil');
     history.replaceState(null,'',base+(params.size?'?'+params:''));
   },true);
-  loadData(snapshot,true);
+  loadData();
 })();

@@ -33,21 +33,21 @@ class ShareDeploymentTest(unittest.TestCase):
             # A package must remain safe even if the developer's index has private defaults.
             index = source / 'index.html'
             index.write_text('<html><head><link rel="preload" href="assets/kb/test.woff2" as="font"></head>'
-                             '<body><script src="dashboard.js"></script></body></html>', encoding='utf-8')
+                             '<body><script src="src/dashboard.js"></script></body></html>', encoding='utf-8')
             archive = base / 'first.zip'
             share.build(source, archive)
             with zipfile.ZipFile(archive) as packed:
                 names = packed.namelist()
                 self.assertIn('Kadercheck.cmd', names)
-                self.assertIn('daten/marktwerte-st13-2026-27.csv', names)
+                self.assertIn('daten/spieler-index.json', names)
                 self.assertNotIn('scripts/league-snapshot.cjs', names)
                 self.assertFalse(any('.local.' in name or name.startswith(('node_modules/', 'assets/kb/', 'assets/clubs/')) for name in names))
                 self.assertFalse(any(b'PRIVATE-CANARY' in packed.read(name) for name in names))
                 self.assertNotIn('scripts', json.loads(packed.read('package.json')))
                 html = packed.read('index.html').decode('utf-8')
-                self.assertLess(html.index('window.communityEdition=true'), html.index('src="dashboard.js"'))
+                self.assertLess(html.index('window.communityEdition=true'), html.index('src="src/dashboard.js"'))
                 self.assertNotIn('assets/kb/', html)
-                self.assertNotIn('assets/kb/', packed.read('styles.css').decode('utf-8'))
+                self.assertNotIn('assets/kb/', packed.read('styles/styles.css').decode('utf-8'))
                 packed.extractall(base / 'unpacked')
             unpacked = base / 'unpacked'
             original = {p.relative_to(unpacked): p.read_bytes() for p in unpacked.rglob('*') if p.is_file()}
@@ -62,7 +62,7 @@ class ShareDeploymentTest(unittest.TestCase):
             (app / 'daily.local.js').write_text('PRIVATE-DAILY', encoding='utf-8')
             (app / 'daten/private.local.sqlite').write_bytes(b'PRIVATE-DATABASE')
             # A new extraction at the same path must refresh shipped app files.
-            index.write_text('<html><head></head><body>UPDATED<script src="dashboard.js"></script></body></html>', encoding='utf-8')
+            index.write_text('<html><head></head><body>UPDATED<script src="src/dashboard.js"></script></body></html>', encoding='utf-8')
             share.build(source, base / 'second.zip')
             with zipfile.ZipFile(base / 'second.zip') as packed:
                 packed.extractall(unpacked)

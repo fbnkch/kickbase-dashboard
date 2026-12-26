@@ -16,6 +16,13 @@ TABLE = """Stand 17.12.2026, 12:35 Uhr<table><tr data-value="2200000" data-point
 <td data-label="Verein">Bayern</td><td data-label="Position">Sturm</td></tr></table>"""
 
 class DailyTest(unittest.TestCase):
+    def test_market_preserves_real_averages_and_absent_values(self):
+        for value, expected in [('103.7',103.7),('0',0),('-2.5',-2.5),('',None)]:
+            html = TABLE.replace('data-points=', f'data-average="{value}" data-points=')
+            self.assertEqual(daily.market(html,[PLAYER],NOW)['rows']['test'].get('average'),expected)
+        with self.assertRaises(ValueError):
+            daily.market(TABLE.replace('data-points=', 'data-average="nan" data-points='),[PLAYER],NOW)
+
     def test_launch_reuses_only_recent_complete_public_data(self):
         state = {key: {'data': {'asOf': NOW.isoformat()}, 'error': None} for key in daily.SOURCES}
         state['at'] = NOW.isoformat()

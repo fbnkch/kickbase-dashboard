@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
-const Strategy=require('../strategy.js');
+const Strategy=require('../src/strategy.js');
 function serializeSnapshot(data){
   return '// Privater Ligastand. Nur lokal verwenden.\nwindow.LeagueData='+JSON.stringify(data,null,2).replace(/</g,'\\u003c')+';\n';
 }
@@ -121,8 +121,7 @@ function parseLeague(old,{home,squad,buy,bids,sell},players,stamp){
 function load(){
   const raw=fs.readFileSync(path.join(root,'leagues.local.js'),'utf8');
   const data=JSON.parse(raw.replace(/^[\s\S]*?window\.LeagueData\s*=\s*/,'').trim().replace(/;$/,''));
-  const players=fs.readFileSync(path.join(root,'daten/marktwerte-st13-2026-27.csv'),'utf8')
-    .trim().split(/\r?\n/).slice(1).map(row=>{const [slug,name,club]=row.split(';');return {slug,name,club}});
+  const players=JSON.parse(fs.readFileSync(path.join(root,'daten/spieler-index.json'),'utf8'));
   return {data,players};
 }
 function publish(data){

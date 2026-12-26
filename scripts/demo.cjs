@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('node:fs');
 const {createHash} = require('node:crypto');
-const fixtures = require('../fixtures');
+const fixtures = require('../src/fixtures');
 const index = require('../daten/spieler-index.json');
 const {clubs, links} = require('../daten/quellen.json');
 const roles = {}, sources = {};
@@ -37,12 +37,11 @@ function write(file,name,data){
   fs.writeFileSync(file,'// DEMO · Generierte Beispieldaten, keine realen Spielerleistungen.\nconst '+name+
     ' = '+JSON.stringify(data,null,2)+';\nif(typeof module!=="undefined") module.exports='+name+';\n');
 }
-write('snapshot.js','snapshot',snapshot);
-write('history.js','historyData',roles);
+write('src/snapshot.js','snapshot',snapshot);
+write('src/history.js','historyData',roles);
 for (const club in clubs) sources[club]={};
-write('events.js','matchEvents',{events:{},sources});
-write('team-news.js','teamNews',{asOf:'17.12.2026',round:14,clubs,signals:{},links});
+write('src/events.js','matchEvents',{events:{},sources});
+write('src/team-news.js','teamNews',{asOf:'17.12.2026',round:14,clubs,signals:{},links});
 require('./export.cjs');
-fs.copyFileSync('daten/ausblick-st14-18-2026-27.csv','daten/prognosen-2026-27-st14-18.csv');
 const csv=fs.readFileSync('daten/spieler-2026-27-st13.csv','utf8');
 fs.writeFileSync('daten/bundesliga-2026-27-st13.csv',csv.split('\r\n').slice(0,18).join('\r\n')+'\r\n');

@@ -9,19 +9,16 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 # Deliberately no directory walks or globs: new public assets require a review here.
 FILES = (
-    'index.html', 'styles.css', 'room.css', 'pitch.css', 'radar.css', 'league.css',
-    'clubs.css', 'profile-drawer.css', 'teams.css',
-    'snapshot.js', 'fixtures.js', 'schedule.js', 'strategy.js', 'club.js',
-    'club-view.js', 'profile-drawer.js', 'styles-data.js', 'model.js', 'history.js',
-    'events.js', 'team-news.js', 'daily.js', 'availability.js', 'forecast.js',
-    'league.js', 'pitch.js', 'planner.js', 'radar.js', 'dashboard.js',
-    'teams.js', 'bundesliga.js', 'bundesliga.css', 'plans.js', 'season-import.js',
+    'index.html', 'styles/styles.css', 'styles/room.css', 'styles/pitch.css', 'styles/radar.css', 'styles/league.css',
+    'styles/clubs.css', 'styles/profile-drawer.css', 'styles/teams.css',
+    'src/snapshot.js', 'src/fixtures.js', 'src/schedule.js', 'src/strategy.js', 'src/club.js',
+    'src/club-view.js', 'src/profile-drawer.js', 'src/styles-data.js', 'src/model.js', 'src/history.js',
+    'src/events.js', 'src/team-news.js', 'src/daily.js', 'src/availability.js', 'src/forecast.js',
+    'src/league.js', 'src/pitch.js', 'src/planner.js', 'src/radar.js', 'src/dashboard.js',
+    'src/teams.js', 'src/bundesliga.js', 'styles/bundesliga.css', 'src/plans.js', 'src/season-import.js', 'src/account-season.js',
     'assets/BarlowCondensed-Bold.ttf', 'assets/OFL.txt',
     'daten/spieler-2026-27-st13.csv', 'daten/bundesliga-2026-27-st13.csv',
-    'daten/kandidaten-st15-2026-27.csv', 'daten/ligastart-st15-19-2026-27.csv',
-    'daten/ausblick-st14-18-2026-27.csv', 'daten/marktwerte-st13-2026-27.csv',
-    'daten/personal-st14-2026-27.csv', 'daten/spielberichte-st1-13-2026-27.csv',
-    'daten/einsaetze-2026-27-st13.csv', 'daten/prognosen-2026-27-st14-18.csv',
+    'daten/spieler-index.json',
     'daten/liga-profile.json',
     'scripts/daily.py', 'scripts/history.py', 'scripts/league-live.cjs',
     'scripts/league-browser.cjs', 'scripts/share-setup.py', 'scripts/lineups.py', 'scripts/bundesliga_news.py',
@@ -87,9 +84,8 @@ def build(source=ROOT, output=ROOT / 'dist/Kadercheck-Windows.zip'):
             continue
         if link not in contents and link not in ('leagues.local.js', 'daily.local.js'):
             raise ValueError('Nicht freigegebene HTML-Datei: ' + link)
-    for name, data in contents.items():
-        if name.endswith(('.js', '.css', '.html', '.json', '.csv', '.cjs')) and re.search(rb'\b(?:example-private-league)\b', data, re.I):
-            raise ValueError('Privater Ligabezug in ' + name)
+    if any('.local.' in name or name.endswith(('.dpapi', '.eml', '.sqlite', '.key')) for name in contents):
+        raise ValueError('Private Datei in der Paketliste')
     hashes = {name: hashlib.sha256(data).hexdigest() for name, data in contents.items()}
     version = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
     contents['community.flag'] = json.dumps(dict(version=version, files=hashes), indent=2).encode('utf-8')

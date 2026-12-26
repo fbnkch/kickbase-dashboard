@@ -36,7 +36,7 @@ const SeasonImport=(()=>{
       document.getElementById('sampleNotice').textContent='Eigene CSV · Gegner nach Vereinszuordnung, Minuten je Einsatz geschätzt.';
     }
   } catch {
-    document.getElementById('sampleNotice').textContent='CSV konnte nicht geladen werden. Die App zeigt simulierte Spielerleistungen.';
+    document.getElementById('sampleNotice').textContent='CSV konnte nicht geladen werden. Die App lädt die verfügbaren Daten.';
   }
   return {save,clear,rounds};
 })();

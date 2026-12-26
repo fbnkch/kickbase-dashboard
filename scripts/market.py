@@ -19,7 +19,7 @@ if not stamp:
 day,time=stamp.groups()
 def date(s):
     return datetime.datetime.strptime(s,'%d.%m.%Y').date()
-players=json.loads(subprocess.check_output(['node','-p',"JSON.stringify(require('./snapshot'))"],cwd=ROOT).decode('utf8'))
+players=json.loads(subprocess.check_output(['node','-p',"JSON.stringify(require('./src/snapshot'))"],cwd=ROOT).decode('utf8'))
 entries=soup.select('tr[data-value]')
 rows={r.a['href'].strip('/').split('/')[-1]:r for r in entries}
 if len(rows)!=len(entries) or set(rows)!={p['slug'] for p in players}:
@@ -38,4 +38,4 @@ print(len(players),'Spieler geprüft',day,time)
 if args.write:
     lines=',\n'.join(json.dumps(p,ensure_ascii=False,separators=(',',':')) for p in players)
     text=f'// Bundesliga 2026/27 · Marktwerte {day} {time} · https://kickbased.de/kickbase-marktwerte/\nconst snapshot = [\n'+lines+'\n];\nif(typeof module!=="undefined") module.exports=snapshot;\n'
-    (ROOT/'snapshot.js').write_text(text,encoding='utf8')
+    (ROOT/'src/snapshot.js').write_text(text,encoding='utf8')

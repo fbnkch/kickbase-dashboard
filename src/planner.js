@@ -1,5 +1,5 @@
 'use strict';
-function createPlanner({$,number,countLabel,difference,safe,positions,portrait,crest,pct,money,state,openPlayer,codes,matchupFilter,navigation,teams,news}){
+function createPlanner({$,number,countLabel,difference,safe,positions,portrait,crest,pct,money,state,openPlayer,codes,matchupFilter,navigation,teams,news,changeLeague}){
   const exclude=new Set(),watch=new Set(),manual=new Map();
   const held=new Map();
   function prices(){
@@ -21,7 +21,7 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
   const position=p=>`<span class="pos">${positions[p.pos]}</span> ${safe(p.club)}`;
   const name=(p,detail)=>`<span class="identity"><span class="face">${portrait(p)}${crest(p.club)}</span><span class="identityText"><strong>${safe(p.name)}</strong><small>${detail}</small></span></span>`;
   let proposal=null,profileState=null,openingProfile=false,pendingPlanParams=null;
-  const clubs=createClubView({$,state,safe,number,money,portrait,crest,positions,codes,show,reset});
+  const clubs=createClubView({$,state,safe,number,money,portrait,crest,positions,codes,show,reset,changeLeague});
   const storageKey=key=>{
     // The original first league predates league-specific planner keys.
     if(!window.communityEdition&&clubs.id()===window.LeagueData?.leagues[0]?.id)return key;

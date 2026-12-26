@@ -103,7 +103,7 @@ function createTeams({$,number,crest,codes,lineups,onChange,openPlayers}){
       ${row.games.map(g=>`<div class="teamGame f${g.level}" data-round="${g.round}"><small>ST ${g.round}</small>${crest(g.opponent)}<span>${g.opponent}</span><small>${g.home?'Heim':'Auswärts'}</small><b>${g.level}</b></div>`).join('')}
       <details><summary>Wie wird gewichtet?</summary>
         <p>Die nächsten fünf Spiele zählen zu 30, 25, 20, 15 und 10 %. Bei weniger Spielen verteilen sich die Gewichte anteilig.</p>
-        <p>Gegnerpunkte je Position, Tore, Spielort und Form bestimmen die Schwierigkeit. Ohne Filter zählen alle vier Positionen gleich. Das persönliche Punkteprofil fließt erst bei den Spielern ein.</p>
+        <p>${Daily.live?'Tore, Spielort und Form bestimmen die Schwierigkeit. Ohne Einzelspiele bleiben Gegnerpunkte neutral.':'Gegnerpunkte je Position, Tore, Spielort und Form bestimmen die Schwierigkeit.'} Ohne Filter zählen alle vier Positionen gleich. Das persönliche Punkteprofil fließt erst bei den Spielern ein.</p>
       </details>`;
   }
   function detail(){

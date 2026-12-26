@@ -80,7 +80,7 @@
         ${rows.length?`<button class="drawerShortcut" type="button" data-drawer-round="${rows[0].spieltag}">Punkteprofil für ST ${rows[0].spieltag} öffnen →</button>`:''}
       </section>
       ${fields.length?`<section class="drawerModel"><h3>Transfers</h3><dl>${fields.map(([title,value])=>`<div><dt>${title}</dt><dd>${euro(value)}</dd></div>`).join('')}</dl></section>`:''}
-      ${player.game?.length?`<section class="drawerModel"><h3>Öffentliches Modell bis ST ${helpers.rounds}</h3>
+      ${player.summaryOnly?`<section class="drawerModel"><p>Für xPts fehlen die Einzelspiele.</p><button class="drawerShortcut" data-analysis>Spieler vergleichen und News lesen →</button></section>`:player.game?.length?`<section class="drawerModel"><h3>Saisonmodell bis ST ${helpers.rounds}</h3>
         <dl><div><dt>Ø Punkte</dt><dd>${number(player.mean,1)}</dd></div>
         <div><dt>Ø xPts Saison</dt><dd>${number(player.adjusted,1)}</dd></div>
         <div><dt>Prognose pro Spieltag</dt><dd>${number(player.weighted,1)} xPts</dd></div></dl>

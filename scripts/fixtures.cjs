@@ -65,6 +65,6 @@ if (require.main === module) {
   const raw = JSON.parse(fs.readFileSync(input,'utf8').replace(/^\uFEFF/,''));
   const fixtures = buildFixtures(Array.isArray(raw) ? raw : raw.matches);
   const counts = validateFixtureSnapshot(fixtures);
-  fs.writeFileSync(path.join(root,'fixtures.js'),renderFixtures(fixtures));
+  fs.writeFileSync(path.join(root,'src/fixtures.js'),renderFixtures(fixtures));
   console.log(JSON.stringify({snapshotDate:SNAPSHOT_DATE,...counts}));
 }

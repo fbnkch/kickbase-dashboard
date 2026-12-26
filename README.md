@@ -1,75 +1,45 @@
-# Kadercheck
+# Kadercheck · Kickbase Dashboard
 
-**Ein lokales Kickbase-Dashboard für die Bundesliga 2026/27.** Wie viel kannst du für einen Stürmer über Marktwert bieten, wenn dir noch zwei Verteidiger fehlen? Im Kaderplan probierst du das direkt auf dem Spielfeld aus. Daneben siehst du, wie sich dein Restbudget und die erwarteten Punkte verändern.
+Plane deine Startelf, vergleiche Spieler und prüfe das Restprogramm der Bundesliga. Kadercheck läuft auf deinem Windows-PC und liest die Ligen, die du in der Kickbase-Webapp siehst.
 
-[**Für Windows herunterladen**](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck-Setup.exe) · [Alle Versionen](https://github.com/fbnkch/kickbase-dashboard/releases) · [Daten und Modell](#daten-und-modell) · [Selbst bauen](#selbst-bauen)
+**[Windows-App herunterladen](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck-Setup.exe)** · [Releases](https://github.com/fbnkch/kickbase-dashboard/releases) · [Daten und Berechnung](docs/daten.md) · [Entwicklung](docs/entwicklung.md)
 
-![Kaderplan mit einer 4-3-3-Formation, verbleibendem Budget und möglichen Alternativen im Sturm](docs/screenshots/planer.png)
+![Eigener Kader mit Marktwerten, Gewinnen, Punkten und Aufstellung im 3-4-3](docs/screenshots/kader.png)
 
-> Die Screenshots zeigen die **Beispielsaison**. Die historischen Spielerleistungen, Preise und daraus berechneten Prognosen im Download sind simuliert. Für deine Analyse kannst du eigene Saisonwerte als CSV laden. Marktwerte, News, Aufstellungen und deine Ligen haben jeweils einen eigenen Datenstand.
+*Aufnahme aus einem echten Kader vom 23. Dezember 2026. Namen der Liga und der Manager sind ausgeblendet. Die abgebildeten Spielerfotos und Wappen stammen aus der lokalen Installation und sind im Setup nicht enthalten.*
 
-## In die erste Liga wechseln
+## Erster Start
 
-1. Lade das [Setup](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck-Setup.exe) herunter und installiere es unter Windows 10 oder 11 auf einem x64-PC. Du brauchst Microsoft Edge. Falls WebView2 fehlt, fragt Kadercheck vor der Installation nach.
-2. Öffne **Kadercheck Desktop** über das Startmenü. Melde dich im separaten Browserfenster direkt bei Kickbase an. Wenn du das Fenster schließt, kannst du die App ohne Liga ausprobieren.
-3. Wähle links deine Liga. Über **Kader** und **Transfers** gelangst du zu deinen Spielern und zum Markt. Die Planung löst keine Gebote oder Transfers aus.
-4. Über **CSV öffnen** bekommst du eine Vorlage. Nach dem Import bleibt die Saison in deinem lokalen Profil gespeichert. Mit **Beispielsaison laden** entfernst du den Import.
+1. Installiere [Kadercheck für Windows](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck-Setup.exe). Du brauchst Windows 10 oder 11 auf einem x64-PC und Microsoft Edge. Falls WebView2 fehlt, bietet die App die Installation an.
+2. Öffne **Kadercheck Desktop** und melde dich im separaten Browserfenster bei Kickbase an. Deine Ligen erscheinen links. Du brauchst keinen API-Schlüssel.
+3. Wähle eine Liga. Unter **Kader** findest du deine Spieler und die Aufstellung. Unter **Transfers** siehst du den Markt und deine offenen Gebote. Deine Änderungen im Planer bleiben lokal.
 
-### Spieler vergleichen
+Ohne Anmeldung kannst du die öffentlichen Marktwerte, News und Spielpläne nutzen. Der **Datencheck** zeigt, welche Quellen zuletzt funktioniert haben. Nur wenn weder Kontodaten noch Marktwerte oder eine eigene Saison vorliegen, startet die gekennzeichnete Beispielsaison.
 
-Die Spielerliste zeigt den tatsächlichen Punkteschnitt und die erwarteten Punkte pro Einsatz nebeneinander. Im Profil siehst du, wie stark ein Spieler von Toren und Vorlagen abhängt. Über das Punkteprofil findest du Spieler mit ähnlichen Werten. Welche Vergleiche möglich sind, hängt von den verfügbaren Aktionsdaten ab.
+## Was kostet die nächste Verstärkung?
 
-![Spielerliste mit Punktedifferenz und geöffnetem Profil samt Vorschau auf die nächsten fünf Partien](docs/screenshots/spieler.png)
+Im **Planer** kannst du Positionen anklicken, die Formation wechseln und den geplanten Kaufpreis eintragen. Das Budget berücksichtigt deinen Aufpreis. Bei einem Gebot von 32 Mio. für einen Spieler mit 25 Mio. Marktwert bleiben dir also 7 Mio. weniger für die übrigen Positionen.
 
-### Das Restprogramm einschätzen
+## Wer punktet unter seinen Möglichkeiten?
 
-Wähle unter **Teams → Matchups** eine Position. Die Skala reicht von **1** für leicht bis **5** für schwer. Die nächsten fünf Spiele zählen der Reihe nach **30, 25, 20, 15 und 10 Prozent**. Ein Klick auf einen Verein zeigt Gegner und Spielort. Unter **Aufstellungen** siehst du die voraussichtliche Elf, sobald eine passende Prognose vorliegt.
+Die Spieleransicht zeigt Marktwert, Punkte und Schnitt. In deinem Kader und auf dem Transfermarkt haben die Werte der gewählten Liga Vorrang. Die Marktübersicht ergänzt die übrigen Spieler.
 
-![Matchups für Verteidiger mit den kommenden Gegnern von Mainz und der jeweiligen Schwierigkeit](docs/screenshots/matchups.png)
+Für **Saison-xPts**, Spieltagsverläufe und persönliche Prognosen brauchst du eine Saison-CSV mit Einzelspielen, Minuten, xG und xA. Unter **CSV öffnen** findest du eine Vorlage. Fehlende Leistungsdaten bleiben offen.
 
-## Daten und Modell
+![Nadiem Amiris Spielerprofil mit 1.320 Punkten und 1.578,5 erwarteten Punkten nach 13 Spieltagen](docs/screenshots/spieler.png)
 
-Die bisherige Saison und die nächsten Spiele beantworten unterschiedliche Fragen.
+*Das Beispiel zeigt echte Leistungsdaten bis Spieltag 13. Amiris Schnitt lag bei 101,5 Punkten. Aus seinen Chancen und Vorlagen errechnet das Modell 121,4 Punkte je Einsatz. Die Differenz ist keine Garantie für künftige Punkte.*
 
-- **Saison-xPts** ersetzen den Punktebeitrag von Toren und Vorlagen durch die Erwartungswerte aus xG und xA. Beispiel für einen Stürmer mit 800 Punkten, vier Toren und 5,5 xG bei unveränderten Vorlagenwerten. Die Differenz von 1,5 Toren ergibt bei 80 Punkten je Tor zusätzlich 120 Punkte. Bei zehn Einsätzen stehen damit 80 tatsächliche Punkte pro Spiel einem Erwartungswert von 92 gegenüber.
-- **Prognose** berücksichtigt unter anderem Einsatzchance, Minuten, Heimvorteil und Gegner. Eine große Lücke in der Hinrunde garantiert keine Aufholjagd.
-- **CSV** benötigt UTF-8 und Semikolon als Trennzeichen. Lass einen Spieltag ohne Einsatz leer. Eine Null bedeutet, dass der Spieler eingesetzt wurde und null Punkte geholt hat. Bei der einfachen Vorlage schätzt die App Minuten aus dem Saisonschnitt und ordnet frühere Gegner dem angegebenen Verein zu. Bei Vereinswechseln kann das abweichen.
+## Welche Gegner kommen als Nächstes?
 
-| Bereich | Quelle und Grenzen |
-| --- | --- |
-| Liga und Transfermarkt | Sichtbare Seiten der [Kickbase-Webapp](https://play.kickbase.com/) im eigenen Browserprofil. Änderungen der Webapp können den Abgleich unterbrechen. |
-| Marktwerte | [Kickbased](https://kickbased.de/kickbase-marktwerte/). Ein neuer Preis ersetzt keine fehlenden Einzelpunkte. |
-| Bundesliga-News und Personal | [LigaInsider](https://www.ligainsider.de/) und [kicker](https://www.kicker.de/bundesliga). Öffne die verlinkte Originalmeldung für den vollständigen Artikel. |
-| Spielplan und Ergebnisse | Daten von [OpenLigaDB](https://www.openligadb.de/lizenz). Die enthaltenen Spielplandaten und ihre aufbereiteten Fassungen stehen unter [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
+Unter **Teams → Matchups** vergleichst du alle 18 Vereine. Die Skala reicht von **1** für leicht bis **5** für schwer. Die fünf Partien zählen mit **30, 25, 20, 15 und 10 Prozent**. Über den Positionsfilter kannst du zum Beispiel das Programm für Verteidiger vergleichen.
 
-Im **Datencheck** stehen Zeitstempel und fehlgeschlagene Abrufe je Quelle. Die öffentlichen Abrufe hängen von der jeweiligen Website ab. Beachte die Nutzungsbedingungen und verwende nur Daten, auf die du zugreifen darfst. Kadercheck ist ein unabhängiges Projekt ohne offizielle Verbindung zu Kickbase.
+![Die nächsten fünf Gegner von Mainz mit Heimrecht und Schwierigkeitsgrad für die Abwehr](docs/screenshots/matchups.png)
 
-## Updates und lokale Daten
+## Updates und Datenschutz
 
-Ab Version 1.1.0 prüft die Windows-App beim Start die jüngste stabile GitHub-Veröffentlichung. Ein Klick auf die Versionsnummer wiederholt die Prüfung. Die App prüft die RSA-Signatur der Update-Datei, die Dateigröße und die SHA-256-Prüfsumme des Setups. Schließe die App nach dem Datenabgleich, um das Update zu installieren. Beim nächsten Öffnen läuft die neue Version.
+Die App sucht beim Start nach neuen Versionen und installiert geprüfte Updates nach dem Datenabgleich beim Schließen. Wer noch Version 1.0 nutzt, installiert das aktuelle Setup einmal manuell. Das erste Setup hat keine Windows-Authenticode-Signatur. [So prüft die App Updates](docs/updates.md).
 
-Das erste Setup hat keine Windows-Authenticode-Signatur. Verwende den Download aus diesem Repository. Für eine vorhandene Version 1.0 ist die Installation einmal von Hand nötig.
+Die Anmeldung erfolgt direkt bei Kickbase. Kadercheck veröffentlicht keine Kontodaten und gibt keine Gebote ab. Gespeicherte Ligen, Pläne und die Browseranmeldung bleiben auf dem PC. Nutze auf einem geteilten Rechner ein eigenes Windows-Konto.
 
-Die Desktop-App speichert Daten unter `%LOCALAPPDATA%\Kadercheck\Desktop`. Das Anmeldeprofil liegt unter `%LOCALAPPDATA%\Kadercheck\Community\Liga-Browser`. Updates und Deinstallation lassen diese Ordner bestehen. Auf gemeinsam genutzten PCs sollte jede Person ein eigenes Windows-Konto verwenden. Teile den Downloadlink und behalte Sicherungen deiner Kaderpläne für dich.
-
-## Selbst bauen
-
-Für die Offline-Vorschau reicht es, [index.html](index.html) lokal im Browser zu öffnen. Der Desktop-Build benötigt Windows x64, das .NET Framework 4.8, Node.js 24 und Python 3.13. Die Abhängigkeiten für die Windows-App werden während des Builds heruntergeladen.
-
-```powershell
-npm ci
-npx playwright install chromium
-python -m pip install beautifulsoup4 cryptography pywin32
-npm run check
-npm test
-npm run test:daily
-npm run test:ui
-npm run desktop -- --unsigned
-npm run test:desktop
-```
-
-Der lokale Build liegt unter `dist\Kadercheck-Setup.exe`. Der private Schlüssel für offizielle Updates ist ausschließlich beim Herausgeber vorhanden. [Hinweise zum Updateverfahren](docs/updates.md) erklären, welche Dateien zu einer Veröffentlichung gehören.
-
-Das [Saisonmodell](model.js), die [Spielprognose](forecast.js) und der [Kaderplaner](planner.js) laufen lokal. Die [Beispielsaison](scripts/demo.cjs) lässt sich mit `npm run demo` neu erzeugen. Das überschreibt die generierten Beispieldateien im Projekt. Die [Screenshots](tests/screenshots.cjs) entstehen mit `node tests/screenshots.cjs` in einem leeren Offline-Profil.
-
-Die mitgelieferte Schrift Barlow Condensed steht unter der [SIL Open Font License](assets/OFL.txt).
+Kadercheck ist ein unabhängiges Projekt. Die Spielplandaten stammen von [OpenLigaDB](https://www.openligadb.de/lizenz) und stehen einschließlich der aufbereiteten Fassungen unter [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Die mitgelieferte Schrift Barlow Condensed steht unter der [SIL Open Font License](assets/OFL.txt).

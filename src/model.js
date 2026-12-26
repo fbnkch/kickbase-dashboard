@@ -52,7 +52,7 @@ const Scouting = (() => {
   }
 
   function analyse(p) {
-    if(!p.apps) return {...p,dg:null,da:null,delta:null,expected:null,median:null,rates:[],mean:null,adjusted:null,eff:null};
+    if(!p.apps) return {...p,dg:null,da:null,delta:null,expected:null,median:null,rates:[],mean:p.accountAverage??null,adjusted:null,eff:null};
     const [goal,assist]=values[p.pos];
     const dg=Math.round((p.xg-p.goals)*goal*100)/100;
     const da=Math.round((p.xa-p.assists)*assist*100)/100;

@@ -1,4 +1,4 @@
-@font-face{font-family:Barlow;src:url('assets/BarlowCondensed-Bold.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Barlow;src:url('../assets/BarlowCondensed-Bold.ttf') format('truetype');font-display:swap}
 :root{
  color-scheme:dark;--bg:#131417;--white:#dee4ec;--sub:#a8adb4;--muted:var(--sub);--line:#303236;
  --panel:#191a1e;--raised:#242529;--live:#ff4600;--accent:#ff7444;--green:#32db98;--red:#ff715f;
@@ -372,3 +372,6 @@ main>details p{max-width:70ch;line-height:1.55}
 #updates+section,.layout{margin-top:14px}
 #updates+section.workspace{padding-top:0}
 #updates[open]{border-bottom:1px solid var(--line);padding-bottom:14px}
+
+#sampleNotice{padding:9px 14px;background:#282719;color:#ffdc7f;font-size:14px;line-height:1.45}
+#sampleNotice.accountReady{background:transparent;padding:8px 0 0;color:var(--sub);font-size:13px}

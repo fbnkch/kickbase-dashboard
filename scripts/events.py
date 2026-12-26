@@ -6,7 +6,7 @@ import subprocess
 from bs4 import BeautifulSoup
 import history as h
 
-players = json.loads(subprocess.check_output(['node','-p',"JSON.stringify(require('./snapshot'))"],cwd=h.ROOT).decode('utf8'))
+players = json.loads(subprocess.check_output(['node','-p',"JSON.stringify(require('./src/snapshot'))"],cwd=h.ROOT).decode('utf8'))
 by_name = {(h.norm(p['name']), p['club']): p['slug'] for p in players}
 by_name.update({(h.norm(p['slug']), p['club']): p['slug'] for p in players})
 by_slug = {p['slug']:p for p in players}
@@ -56,4 +56,4 @@ print('Cards',Counter(e['card'] for days in data.values() for e in days.values()
 print('Yellow >= 4',[(slug,sum(e.get('card')=='yellow' for e in days.values())) for slug,days in data.items() if sum(e.get('card')=='yellow' for e in days.values())>=4])
 print('Goal discrepancies',[(p['slug'],p['goals'],sum(e.get('goals',0) for e in data.get(p['slug'],{}).values())) for p in players if p['apps'] and p['goals']!=sum(e.get('goals',0) for e in data.get(p['slug'],{}).values())])
 out = json.dumps(dict(events=data,sources=sources),ensure_ascii=False,sort_keys=True)
-(h.ROOT/'events.js').write_text("// DFB Spielberichte · 2026/27 · ST 1–13\nconst matchEvents = "+out+";\nif(typeof module!=='undefined')module.exports=matchEvents;\n",encoding='utf8')
+(h.ROOT/'src/events.js').write_text("// DFB Spielberichte · 2026/27 · ST 1–13\nconst matchEvents = "+out+";\nif(typeof module!=='undefined')module.exports=matchEvents;\n",encoding='utf8')

@@ -115,7 +115,7 @@ def main():
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    snapshot = json.loads(subprocess.check_output(["node", "-e", "process.stdout.write(JSON.stringify(require('./snapshot')))"], cwd=ROOT, encoding="utf-8"))
+    snapshot = json.loads(subprocess.check_output(["node", "-e", "process.stdout.write(JSON.stringify(require('./src/snapshot')))"], cwd=ROOT, encoding="utf-8"))
     by_name = {}
     for player in snapshot:
         for key in {norm(player["name"]), norm(player["slug"])}:
@@ -156,7 +156,7 @@ def main():
         raise SystemExit("No output written: resolve source/snapshot conflicts first")
     if args.write:
         rows = [f"  {json.dumps(slug)}: {json.dumps(history[slug])}" for slug in sorted(history)]
-        (ROOT / "history.js").write_text("// Verified Bundesliga 2026/27; index 0 = ST1. See HISTORIE.md.\n// 1 = start; 0 = played as substitute; null = unknown/no appearance.\nconst historyData = {\n" + ",\n".join(rows) + '\n};\nif (typeof module !== "undefined") module.exports = historyData;\n', encoding="utf-8")
+        (ROOT / "src/history.js").write_text("// Verified Bundesliga 2026/27; index 0 = ST1. See HISTORIE.md.\n// 1 = start; 0 = played as substitute; null = unknown/no appearance.\nconst historyData = {\n" + ",\n".join(rows) + '\n};\nif (typeof module !== "undefined") module.exports = historyData;\n', encoding="utf-8")
 
 
 if __name__ == "__main__":

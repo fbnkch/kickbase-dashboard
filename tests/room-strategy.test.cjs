@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const S=require('../strategy');
+const S=require('../src/strategy');
 const player=(slug,pos,price=5,weighted=60)=>({
   slug,pos,price:price*1e6,weighted,value:weighted/price,rank:0,mean:75,
   minutes:650,start:.75,minutesExpected:69,games:[{out:false}]

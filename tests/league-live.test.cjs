@@ -21,6 +21,8 @@ const parse=data=>parseLeague(league,data,players,'2026-12-23 20:34');
 test('Sichtbarer Kontostand, aktuelle Startelf, Gebote und höchstes Angebot',()=>{
  const next=parse(sample());
  assert.equal(next.budget,7654320);
+ assert.deepEqual([next.squad[0].price,next.squad[0].avg,next.squad[0].points],[12300000,-4,-45]);
+ assert.deepEqual([next.market[0].price,next.market[0].avg,next.market[0].points],[2500000,45,123]);
  assert.equal(next.squad[0].profit,-500000);
  assert.equal(next.squad[0].starter,true);
  assert.equal(next.market[0].minutesLeft,182);

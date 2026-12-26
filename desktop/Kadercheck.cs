@@ -328,6 +328,12 @@ internal sealed class Kadercheck : Form
         });
     }
 
+    async Task<bool> Editing()
+    {
+        return await web.CoreWebView2.ExecuteScriptAsync(
+            "Boolean(window.kcEditing || document.querySelector('dialog[open]') || document.querySelector('#planApply:not([hidden])'))") == "true";
+    }
+
     async Task UpdateData()
     {
         if (running) return;
@@ -342,16 +348,25 @@ internal sealed class Kadercheck : Form
                 return;
             }
             status.Text = "Lade Daten. Bei Bedarf im Kickbase-Fenster anmelden.";
+            var publicFile = Path.Combine(folder, "daily.local.js");
+            var firstLaunch = !personal && new FileInfo(publicFile).Length < 64;
             var data = Worker(false,false);
             var leagues = Worker(true,false);
+            if (firstLaunch) {
+                // Prices arrive before the full news and lineup refresh.
+                while (!data.IsCompleted && !leagues.IsCompleted && new FileInfo(publicFile).Length < 64) {
+                    await Task.WhenAny(data, leagues, Task.Delay(750));
+                    if (IsDisposed) return;
+                }
+                if (!data.IsCompleted && !leagues.IsCompleted && !await Editing()) await Navigate();
+            }
             await Task.WhenAny(data, leagues);
             if (IsDisposed) return;
             status.Text = leagues.IsCompleted ? "Lade News und Spielplan …" : "Warte auf Kickbase …";
+            if (!personal && (!data.IsCompleted || !leagues.IsCompleted) && !await Editing()) await Navigate();
             await Task.WhenAll(data, leagues);
             if (IsDisposed) return;
-            var busy = await web.CoreWebView2.ExecuteScriptAsync(
-                "Boolean(window.kcEditing || document.querySelector('dialog[open]') || document.querySelector('#planApply:not([hidden])'))");
-            if (busy == "true") {
+            if (await Editing()) {
                 pendingReload = true;
                 refresh.Text = "Stand laden";
                 status.Text = "Prüfung beendet. Lade den Stand nach deiner Eingabe.";
