@@ -1,0 +1,50 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const {sync}=require('../scripts/league-browser.cjs');
+(async()=>{
+  const browser=await chromium.launch();
+  try{
+    const page=await browser.newPage();
+    const local={data:{leagues:['Alfa','Beta'].map(name=>({name,id:name,stamp:'2026-01-01 10:00'}))},
+      players:[{slug:'test',name:'Ada Test',club:'Bremen'},{slug:'gast',name:'Ben Gast',club:'Mainz'}]};
+    let current='Alfa',broken=false,owner='Max',names=['Alfa','Beta'];
+    await page.exposeFunction('switchTestLeague',name=>{current=name});
+    await page.route('**/*',async route=>{
+      const url=new URL(route.request().url());
+      assert.equal(url.origin,'https://play.kickbase.com');
+      assert.equal(route.request().method(),'GET');
+      const sidebar=names.map(name=>'<button class="league-item" title="'+name+'" aria-current="'+(current===name)+'" onclick="switchTestLeague(this.title);document.querySelectorAll(\'aside button\').forEach(b=>b.setAttribute(\'aria-current\',b===this))">'+name+'</button>').join('');
+      const views={
+        '/dashboard':'<div class="stat-item">Team value <span class="value">$2,500,000</span></div>',
+        '/squad':'<span class="roster-count">1/18</span><span class="lineup-count">1/11</span><select><option>3-4-3</option></select><table><tr><td>FWD</td></tr><tr><td><span class="name">Test</span><span class="club-name">Bremen</span></td><td>$2,500,000<br>+$100</td><td>25</td><td>450</td><td></td><td>HSV</td><td><button aria-label="Remove from lineup"></button></td></tr></table>',
+        '/transfers':'<div class="balance-item">CURRENT<br><span class="value">'+(current==='Alfa'?'$45,000,000':'$32,000,000')+'</span></div><button class="option" aria-pressed="true">BUY 1</button><button class="option" aria-pressed="false">MY BIDS 0</button><button class="option" aria-pressed="false">SELL 0</button><table><tr><td><span class="name">'+(broken&&current==='Beta'?'Fremd':'Gast')+'</span><span class="club-name">Mainz</span></td><td>MID</td><td>$1,200,000</td><td>40</td><td>250</td><td></td><td></td><td></td><td>2h 19m</td><td></td></tr></table>'
+      };
+      assert.ok(views[url.pathname]);
+      await route.fulfill({contentType:'text/html',body:'<aside>'+sidebar+'<button><img alt="'+owner+'">'+owner+'<span>Member</span></button></aside><main>'+views[url.pathname]+'</main>'});
+    });
+    assert.deepEqual(await sync(page,local),[]);
+    assert.deepEqual(local.data.leagues.map(l=>[l.budget,l.market[0].minutesLeft]),[[45000000,139],[32000000,139]]);
+    const previous=local.data.leagues[1];
+    broken=true;
+    assert.deepEqual(await sync(page,local),['Beta']);
+    assert.equal(local.data.leagues[1],previous);
+    const shared={players:local.players,data:{leagues:[],actions:[]}};
+    broken=false;
+    assert.deepEqual(await sync(page,shared,{discover:true}),[]);
+    assert.deepEqual(shared.data.leagues.map(l=>l.name),['Alfa','Beta']);
+    const ids=shared.data.leagues.map(l=>l.id);
+    assert.equal(new Set(ids).size,2);
+    names=['Beta'];
+    await sync(page,shared,{discover:true});
+    assert.deepEqual(shared.data.leagues.map(l=>l.id),[ids[1]]);
+    owner='Lea';
+    await sync(page,shared,{discover:true});
+    assert.equal(shared.data.leagues.length,1);
+    assert.notEqual(shared.data.leagues[0].id,ids[1],'Kein Plan eines anderen Nutzers bei gleichem Liganamen');
+    names=['Beta','Beta'];
+    assert.ok((await sync(page,shared,{discover:true})).length);
+    assert.deepEqual(shared.data.leagues,[],'Keine Vermischung bei identischen Liganamen');
+    console.log('Beide Ligen getrennt gelesen, Teilfehler behält letzten Stand.');
+  }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

@@ -1,0 +1,87 @@
+#teams{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);align-items:start;gap:clamp(20px,2.4vw,44px);margin-bottom:40px}
+.teamBoard,#teamDetail{min-width:0}
+#teams .views,#pool .views{justify-content:flex-start;gap:32px;margin-top:8px}
+#pool .metric[class*=" f"]{color:var(--level,var(--white))}
+#teamPeriod{margin-left:auto}
+.teamTools,.teamTitle,.recentForm,.kbMean,.teamName,.teamGame,#profileTeam{display:flex;align-items:center;gap:10px}
+.teamTools{font-size:13px;margin-bottom:12px}
+.teamTools select{max-width:53%}
+#teamScale{margin-left:auto}
+#teamRows{max-height:clamp(330px,100dvh - 340px,890px);overflow-y:auto;scrollbar-width:thin}
+.teamLine{display:grid;grid-template-columns:25px minmax(0,1fr) 8% 15% 15% 10%;align-items:center;text-align:right;font-size:13px;width:100%;padding:0 12px;min-height:48px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.teamLine>:nth-child(-n+2){text-align:left}
+#teamHead{min-height:32px;font-size:11px;color:var(--sub)}
+.teamLine strong{font:400 21px/1 var(--display);color:var(--level,var(--white))}
+.teamLine:hover{background:var(--panel)}
+.teamLine[aria-pressed=true]{background:var(--raised);box-shadow:inset 3px 0 var(--green)}
+.teamName{font-weight:500;min-width:0}
+.teamName span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.teamName abbr{display:none}
+.teamName .crest,.teamGame .crest{width:24px;height:24px;object-fit:contain}
+.teamSchedule .teamLine{grid-template-columns:24px minmax(0,1fr) repeat(var(--games),12%) 8%;text-align:center}
+.teamRival{font-size:11px;white-space:nowrap}
+.teamRival b,.teamGame b{color:var(--level);font-weight:600}
+.teamRival b{margin-left:1px;font-size:13px}
+.teamSchedule .teamLine>:last-child{text-align:right}
+.teamSchedule .teamLine strong{grid-column:-2}
+#teamSource{margin-top:12px}
+#teamDetail{background:var(--panel);padding:clamp(16px,1.6vw,26px);border-radius:8px;position:sticky;top:68px}
+.teamTitle{border-bottom:1px solid var(--line);padding-bottom:18px}
+.teamTitle h2{font-size:21px}
+.teamTitle .crest{width:36px;height:36px;object-fit:contain}
+.teamTitle button{margin-left:auto;font-size:12px;min-height:36px;color:var(--sub)}
+#teamDetail h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;margin:22px 0 15px}
+#teamDetail h3 small{margin-left:auto}
+.teamNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.teamNumbers strong,.kbMean strong{font:400 30px/1 var(--display);display:block;margin-top:6px}
+.teamNumbers small{font-size:12px}
+.recentForm{margin:18px 0}
+.recentForm small{margin-right:auto}
+.recentForm b{display:grid;place-items:center;width:25px;height:26px;background:var(--raised);border-radius:4px;font-size:12px}
+.kbMean{border-block:1px solid var(--line);padding:15px 0;justify-content:space-between}
+.kbMean strong{color:var(--green)}
+#teamPlayers{margin-top:24px;background:var(--raised);width:100%;min-height:44px;font-weight:500;border-radius:4px}
+#teamPlayers span,#profileTeam span{margin-left:4px;color:var(--sub)}
+#teamPlayers:hover,#teamOtherView:hover,#profileTeam:hover{color:var(--green)}
+.teamGame{min-height:54px;border-bottom:1px solid var(--line)}
+.teamGame small:first-child{width:36px}
+.teamGame span{margin-right:auto}
+.teamGame b{font:400 23px/1 var(--display);min-width:20px;text-align:right}
+#teamDetail details{margin-top:16px;color:var(--sub);font-size:12px}
+#teamDetail details p{margin-top:9px;line-height:1.55}
+#profileTeam{gap:6px;min-height:32px}
+.top .sections{min-width:0;overflow-x:auto;scrollbar-width:none}
+.top .sections button{flex:none}
+@media(min-width:980px) and (max-width:1260px){
+  .teamSchedule .teamName span{display:none}
+  .teamSchedule .teamName abbr{display:inline}
+  .teamSchedule .teamLine{padding-inline:7px;grid-template-columns:21px minmax(0,1fr) repeat(var(--games),13%) 8%}
+  .teamSchedule .teamName{gap:5px}
+}
+@media(max-width:979px){
+  #teams{grid-template-columns:minmax(0,1fr);gap:18px}
+  #teamDetail{position:static}
+  #teamRows{max-height:48dvh}
+}
+@media(max-width:650px){
+  body:not(.kcApp) #teams{padding:0 12px}
+  .teamLine{padding-inline:7px;font-size:12px;grid-template-columns:21px minmax(0,1fr) 8% 15% 14% 10%}
+  .teamName{gap:5px}
+  .teamName .crest{width:19px;height:19px}
+  .teamSchedule .teamLine{grid-template-columns:0 minmax(0,1fr) repeat(var(--games),14%) 10%;padding-inline:5px}
+  .teamSchedule .teamLine>:first-child{visibility:hidden}
+  .teamSchedule .teamName span{display:none}
+  .teamSchedule .teamName abbr{display:inline;font-size:11px}
+  .teamRival{font-size:10px;display:grid;justify-items:center;line-height:1.25}
+  #teamHead{font-size:10px}
+  .teamTitle h2{font-size:18px}
+  .recentForm{gap:6px}
+}
+@media(max-width:400px){
+  .teamSchedule .teamName .crest{display:none}
+  .teamTools{gap:5px;font-size:12px}
+  .teamTitle,.teamGame{gap:6px}
+  .teamTitle .crest{width:26px;height:26px}
+  .teamTitle button{font-size:11px}
+  .teamGame{font-size:12px}
+}

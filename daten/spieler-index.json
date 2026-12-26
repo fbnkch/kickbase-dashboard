@@ -1,0 +1,2852 @@
+[
+  {
+    "name": "Abdoul Koné",
+    "slug": "abdoul-kone",
+    "club": "Leipzig",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Adam Daghim",
+    "slug": "adam-daghim",
+    "club": "Hoffenheim",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Adam Hložek",
+    "slug": "adam-hlozek",
+    "club": "Hoffenheim",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Adil Aouchiche",
+    "slug": "adil-aouchiche",
+    "club": "Schalke",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Adrian Gantenbein",
+    "slug": "adrian-gantenbein",
+    "club": "Schalke",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Afonso Moreira",
+    "slug": "afonso-moreira",
+    "club": "Leverkusen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Albert Frank Millgramm",
+    "slug": "albert-frank-millgramm",
+    "club": "Paderborn",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Albert Grønbæk",
+    "slug": "albert-gronbaek",
+    "club": "Hamburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Albert Sambi Lokonga",
+    "slug": "albert-sambi-lokonga",
+    "club": "Hamburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Albian Hajdari",
+    "slug": "albian-hajdari",
+    "club": "Hoffenheim",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Aleix García",
+    "slug": "aleix-garcia",
+    "club": "Leverkusen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Aleksandar Pavlović",
+    "slug": "aleksandar-pavlovic",
+    "club": "Bayern",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Alessio Castro-Montes",
+    "slug": "alessio-castro-montes",
+    "club": "Köln",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Alexander Meyer",
+    "slug": "alexander-meyer",
+    "club": "Dortmund",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Alexander Prass",
+    "slug": "alexander-prass",
+    "club": "Hoffenheim",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Alexander Røssing-Lelesiit",
+    "slug": "alexander-rossing-lelesiit",
+    "club": "Hamburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Alexander Schlager",
+    "slug": "alexander-schlager",
+    "club": "Bremen",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Alexander Schwolow",
+    "slug": "alexander-schwolow",
+    "club": "Mainz",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Alexis Claude-Maurice",
+    "slug": "alexis-claude-maurice",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Aljoscha Kemlein",
+    "slug": "aljoscha-kemlein",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Alphonso Davies",
+    "slug": "alphonso-davies",
+    "club": "Bayern",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Amara Condé",
+    "slug": "amara-conde",
+    "club": "Elversberg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ameen Al Dakhil",
+    "slug": "ameen-al-dakhil",
+    "club": "Stuttgart",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Amos Pieper",
+    "slug": "amos-pieper",
+    "club": "Bremen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "András Schäfer",
+    "slug": "andras-schaefer",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Andrej Ilic",
+    "slug": "andrej-ilic",
+    "club": "Union Berlin",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Andrej Kramarić",
+    "slug": "andrej-kramaric",
+    "club": "Hoffenheim",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Andrija Maksimović",
+    "slug": "andrija-maksimovic",
+    "club": "Leipzig",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Angelo Stiller",
+    "slug": "angelo-stiller",
+    "club": "Stuttgart",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ansgar Knauff",
+    "slug": "ansgar-knauff",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Anthony Caci",
+    "slug": "anthony-caci",
+    "club": "Mainz",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Anthony Jung",
+    "slug": "anthony-jung",
+    "club": "Freiburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Anton Kade",
+    "slug": "anton-kade",
+    "club": "Augsburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Antonio Nusa",
+    "slug": "antonio-nusa",
+    "club": "Leipzig",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Arijon Ibrahimović",
+    "slug": "arijon-ibrahimovic",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Arthur",
+    "slug": "arthur",
+    "club": "Bremen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Assan Ouédraogo",
+    "slug": "assan-ouedraogo",
+    "club": "Leipzig",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Atakan Karazor",
+    "slug": "atakan-karazor",
+    "club": "Stuttgart",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ayoube Amaimouni",
+    "slug": "ayoube-amaimouni",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Bakery Jatta",
+    "slug": "bakery-jatta",
+    "club": "Hamburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Bambasé Conté",
+    "slug": "bambase-conte",
+    "club": "Hoffenheim",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Bara Sapoko Ndiaye",
+    "slug": "bara-sapoko-ndiaye",
+    "club": "Bayern",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Benedict Hollerbach",
+    "slug": "benedict-hollerbach",
+    "club": "Mainz",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Benjamin Henrichs",
+    "slug": "benjamin-henrichs",
+    "club": "Leipzig",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Berkay Yilmaz",
+    "slug": "berkay-yilmaz",
+    "club": "Freiburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Bernardo",
+    "slug": "bernardo",
+    "club": "Hoffenheim",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Bilal El Khannouss",
+    "slug": "bilal-el-khannouss",
+    "club": "Stuttgart",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Bilal Nadir",
+    "slug": "bilal-nadir",
+    "club": "Hamburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Borna Sosa",
+    "slug": "borna-sosa",
+    "club": "Köln",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Brajan Gruda",
+    "slug": "brajan-gruda",
+    "club": "Leipzig",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Bruno Ogbus",
+    "slug": "bruno-ogbus",
+    "club": "Freiburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Bryan Lasme",
+    "slug": "bryan-lasme",
+    "club": "Schalke",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Cajetan Lenz",
+    "slug": "cajetan-lenz",
+    "club": "Hoffenheim",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Calvin Brackelmann",
+    "slug": "calvin-brackelmann",
+    "club": "Augsburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Can Uzun",
+    "slug": "can-uzun",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Carl Klaus",
+    "slug": "carl-klaus",
+    "club": "Union Berlin",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Carney Chukwuemeka",
+    "slug": "carney-chukwuemeka",
+    "club": "Dortmund",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Cédric Itten",
+    "slug": "cedric-itten",
+    "club": "Bremen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Chris Führich",
+    "slug": "chris-fuehrich",
+    "club": "Stuttgart",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Chrislain Matsima",
+    "slug": "chrislain-matsima",
+    "club": "Augsburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Christian Günter",
+    "slug": "christian-guenter",
+    "club": "Freiburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Christian Kofane",
+    "slug": "christian-kofane",
+    "club": "Leverkusen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Christoph Baumgartner",
+    "slug": "christoph-baumgartner",
+    "club": "Leipzig",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Christopher Nkunku",
+    "slug": "christopher-nkunku",
+    "club": "Leipzig",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Christopher Trimmel",
+    "slug": "christopher-trimmel",
+    "club": "Union Berlin",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Chuki",
+    "slug": "chuki",
+    "club": "Bremen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Clemens Lippmann",
+    "slug": "clemens-lippmann",
+    "club": "Paderborn",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Cole Campbell",
+    "slug": "cole-campbell",
+    "club": "Elversberg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Cyriaque Irié",
+    "slug": "cyriaque-irie",
+    "club": "Freiburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Daiki Hashioka",
+    "slug": "daiki-hashioka",
+    "club": "M'gladbach",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Dan-Axel Zagadou",
+    "slug": "dan-axel-zagadou",
+    "club": "Stuttgart",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Daniel Batz",
+    "slug": "daniel-batz",
+    "club": "M'gladbach",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Daniel Heuer Fernandes",
+    "slug": "daniel-heuer-fernandes",
+    "club": "Hamburg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Daniel Svensson",
+    "slug": "daniel-svensson",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Danny Da Costa",
+    "slug": "danny-da-costa",
+    "club": "Mainz",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Dariusz Stalmach",
+    "slug": "dariusz-stalmach",
+    "club": "Bremen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Darwin Soylu",
+    "slug": "darwin-soylu",
+    "club": "Bremen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "David Herold",
+    "slug": "david-herold",
+    "club": "M'gladbach",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "David Mokwa",
+    "slug": "david-mokwa",
+    "club": "Elversberg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "David Møller Wolfe",
+    "slug": "david-moller-wolfe",
+    "club": "Hamburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "David Raum",
+    "slug": "david-raum",
+    "club": "Leipzig",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Dayot Upamecano",
+    "slug": "dayot-upamecano",
+    "club": "Bayern",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Dejan Ljubičić",
+    "slug": "dejan-ljubicic",
+    "club": "Schalke",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Deniz Undav",
+    "slug": "deniz-undav",
+    "club": "Stuttgart",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Deniz Zeitler",
+    "slug": "deniz-zeitler",
+    "club": "Paderborn",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Dennis Seimen",
+    "slug": "dennis-seimen",
+    "club": "Stuttgart",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Derrick Köhn",
+    "slug": "derrick-koehn",
+    "club": "Union Berlin",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Derry Scherhant",
+    "slug": "derry-scherhant",
+    "club": "Freiburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Dominik Kohr",
+    "slug": "dominik-kohr",
+    "club": "Mainz",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Dzenan Pejčinović",
+    "slug": "dzenan-pejcinovic",
+    "club": "Stuttgart",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Edin Džeko",
+    "slug": "edin-dzeko",
+    "club": "Schalke",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Edmond Tapsoba",
+    "slug": "edmond-tapsoba",
+    "club": "Leverkusen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Elias Baum",
+    "slug": "elias-baum",
+    "club": "Frankfurt",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Eliesse Ben Seghir",
+    "slug": "eliesse-ben-seghir",
+    "club": "Leverkusen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ellyes Skhiri",
+    "slug": "ellyes-skhiri",
+    "club": "Köln",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Emmanuel Latte Lath",
+    "slug": "emmanuel-latte-lath",
+    "club": "Union Berlin",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Emre Can",
+    "slug": "emre-can",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Enzo Leopold",
+    "slug": "enzo-leopold",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Eren Sami Dinkçi",
+    "slug": "eren-sami-dinkci",
+    "club": "Bremen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Éric Dina Ebimbe",
+    "slug": "eric-dina-ebimbe",
+    "club": "Schalke",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Eric Martel",
+    "slug": "eric-martel",
+    "club": "Mainz",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ermedin Demirović",
+    "slug": "ermedin-demirovic",
+    "club": "Stuttgart",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Ethan Nwaneri",
+    "slug": "ethan-nwaneri",
+    "club": "Dortmund",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ezechiel Banzuzi",
+    "slug": "ezechiel-banzuzi",
+    "club": "Leipzig",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ezequiél Fernández",
+    "slug": "ezequiel-fernandez",
+    "club": "Leverkusen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Fabian Bredlow",
+    "slug": "fabian-bredlow",
+    "club": "Stuttgart",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Fabian Rieder",
+    "slug": "fabian-rieder",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Fabio Chiarodia",
+    "slug": "fabio-chiarodia",
+    "club": "M'gladbach",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Fabio Gruber",
+    "slug": "fabio-gruber",
+    "club": "Mainz",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Fábio Silva",
+    "slug": "fabio-silva",
+    "club": "Dortmund",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Fábio Vieira",
+    "slug": "fabio-vieira",
+    "club": "Hamburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Facundo Medina",
+    "slug": "facundo-medina",
+    "club": "Leverkusen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Faik Sakar",
+    "slug": "faik-sakar",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Farès Chaïbi",
+    "slug": "fares-chaibi",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Felix Agu",
+    "slug": "felix-agu",
+    "club": "Bremen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Felix Götze",
+    "slug": "felix-goetze",
+    "club": "Paderborn",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Felix Keidel",
+    "slug": "felix-keidel",
+    "club": "Elversberg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Felix Nmecha",
+    "slug": "felix-nmecha",
+    "club": "Dortmund",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Felix Uduokhai",
+    "slug": "felix-uduokhai",
+    "club": "Union Berlin",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Filippo Mane",
+    "slug": "filippo-mane",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Finn Dahmen",
+    "slug": "finn-dahmen",
+    "club": "Augsburg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Finn Jeltsch",
+    "slug": "finn-jeltsch",
+    "club": "Stuttgart",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Finn Porath",
+    "slug": "finn-porath",
+    "club": "Schalke",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Fisnik Asllani",
+    "slug": "fisnik-asllani",
+    "club": "Hoffenheim",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Florian Le Joncour",
+    "slug": "florian-le-joncour",
+    "club": "Elversberg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Florian Müller",
+    "slug": "florian-mueller",
+    "club": "Freiburg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Florian Neuhaus",
+    "slug": "florian-neuhaus",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Florian Pruhs",
+    "slug": "florian-pruhs",
+    "club": "Paderborn",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Francis Onyeka",
+    "slug": "francis-onyeka",
+    "club": "Elversberg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Franck Honorat",
+    "slug": "franck-honorat",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Frank Lehmann",
+    "slug": "frank-lehmann",
+    "club": "Elversberg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Frederik Rönnow",
+    "slug": "frederik-roennow",
+    "club": "Union Berlin",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Frederik Schmahl",
+    "slug": "frederik-schmahl",
+    "club": "Elversberg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Fritz Fleck",
+    "slug": "fritz-fleck",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Gabriel Vidović",
+    "slug": "gabriel-vidovic",
+    "club": "Paderborn",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Giannis Konstantelias",
+    "slug": "giannis-konstantelias",
+    "club": "Dortmund",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Gideon Mensah",
+    "slug": "gideon-mensah",
+    "club": "Köln",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Gregor Kobel",
+    "slug": "gregor-kobel",
+    "club": "Dortmund",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Grischa Prömel",
+    "slug": "grischa-proemel",
+    "club": "Stuttgart",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Guéla Doué",
+    "slug": "guela-doue",
+    "club": "Leverkusen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Han-Noah Massengo",
+    "slug": "han-noah-massengo",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Harry Kane",
+    "slug": "harry-kane",
+    "club": "Bayern",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Hasan Kuruçay",
+    "slug": "hasan-kurucay",
+    "club": "Schalke",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Hee-Chan Hwang",
+    "slug": "hee-chan-hwang",
+    "club": "Schalke",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Hennes Behrens",
+    "slug": "hennes-behrens",
+    "club": "Augsburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Hiroki Ito",
+    "slug": "hiroki-ito",
+    "club": "Bayern",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Hugo Bolin",
+    "slug": "hugo-bolin",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Iaia Danfa",
+    "slug": "iaia-danfa",
+    "club": "M'gladbach",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Ibrahim Maza",
+    "slug": "ibrahim-maza",
+    "club": "Leverkusen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Igor Matanović",
+    "slug": "igor-matanovic",
+    "club": "Freiburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Isac Lidberg",
+    "slug": "isac-lidberg",
+    "club": "M'gladbach",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Ísak Jóhannesson",
+    "slug": "isak-johannesson",
+    "club": "Köln",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ismael Saibari",
+    "slug": "ismael-saibari",
+    "club": "Bayern",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Jae-Sung Lee",
+    "slug": "jae-sung-lee",
+    "club": "Mainz",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Jahmai Simpson-Pusey",
+    "slug": "jahmai-simpson-pusey",
+    "club": "Köln",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jamal Musiala",
+    "slug": "jamal-musiala",
+    "club": "Bayern",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Jamie Leweling",
+    "slug": "jamie-leweling",
+    "club": "Stuttgart",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Jan Gyamerah",
+    "slug": "jan-gyamerah",
+    "club": "Elversberg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jan Leszczynski",
+    "slug": "jan-leszczynski",
+    "club": "M'gladbach",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jan-Luca Riedl",
+    "slug": "jan-luca-riedl",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jan-Niklas Beste",
+    "slug": "jan-niklas-beste",
+    "club": "Freiburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Jan Olschowsky",
+    "slug": "jan-olschowsky",
+    "club": "M'gladbach",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Jan Thielmann",
+    "slug": "jan-thielmann",
+    "club": "Köln",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Janik Bachmann",
+    "slug": "janik-bachmann",
+    "club": "Schalke",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Janik Haberer",
+    "slug": "janik-haberer",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Janis Blaswich",
+    "slug": "janis-blaswich",
+    "club": "Leverkusen",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Jannik Huth",
+    "slug": "jannik-huth",
+    "club": "Freiburg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Jano ter Horst",
+    "slug": "jano-ter-horst",
+    "club": "Paderborn",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jarell Quansah",
+    "slug": "jarell-quansah",
+    "club": "Leverkusen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jeff Chabot",
+    "slug": "jeff-chabot",
+    "club": "Stuttgart",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jeffrey Gouweleeuw",
+    "slug": "jeffrey-gouweleeuw",
+    "club": "Augsburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jens Castrop",
+    "slug": "jens-castrop",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Jens Grahl",
+    "slug": "jens-grahl",
+    "club": "Frankfurt",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Jens Stage",
+    "slug": "jens-stage",
+    "club": "Bremen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Jeremiaha Maluze",
+    "slug": "jeremiaha-maluze",
+    "club": "Frankfurt",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Joane Gadou",
+    "slug": "joane-gadou",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jobe Bellingham",
+    "slug": "jobe-bellingham",
+    "club": "Dortmund",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Joël Schmied",
+    "slug": "joel-schmied",
+    "club": "Köln",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Joey Veerman",
+    "slug": "joey-veerman",
+    "club": "Dortmund",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Johan Bakayoko",
+    "slug": "johan-bakayoko",
+    "club": "Leipzig",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Johannes Simon Siebeking",
+    "slug": "johannes-simon-siebeking",
+    "club": "Schalke",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Jonah Sticker",
+    "slug": "jonah-sticker",
+    "club": "Paderborn",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jonas Hofmann",
+    "slug": "jonas-hofmann",
+    "club": "Leverkusen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Jonas Urbig",
+    "slug": "jonas-urbig",
+    "club": "Bayern",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Jonathan Burkardt",
+    "slug": "jonathan-burkardt",
+    "club": "Frankfurt",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Jonathan Tah",
+    "slug": "jonathan-tah",
+    "club": "Bayern",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jordan Torunarigha",
+    "slug": "jordan-torunarigha",
+    "club": "Hamburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Jordy Makengo",
+    "slug": "jordy-makengo",
+    "club": "Freiburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Joseph Scally",
+    "slug": "joseph-scally",
+    "club": "M'gladbach",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Josha Vagnoman",
+    "slug": "josha-vagnoman",
+    "club": "Stuttgart",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Joshua Kimmich",
+    "slug": "joshua-kimmich",
+    "club": "Bayern",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Josip Juranović",
+    "slug": "josip-juranovic",
+    "club": "Union Berlin",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Josip Stanišić",
+    "slug": "josip-stanisic",
+    "club": "Bayern",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Julian Ryerson",
+    "slug": "julian-ryerson",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Juma Bah",
+    "slug": "juma-bah",
+    "club": "Augsburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Junior Adamu",
+    "slug": "junior-adamu",
+    "club": "Schalke",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Justin Diehl",
+    "slug": "justin-diehl",
+    "club": "Stuttgart",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Justin Lerma",
+    "slug": "justin-lerma",
+    "club": "Dortmund",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Justin Njinmah",
+    "slug": "justin-njinmah",
+    "club": "Bremen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Kacper Potulski",
+    "slug": "kacper-potulski",
+    "club": "Mainz",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Kaishu Sano",
+    "slug": "kaishu-sano",
+    "club": "Mainz",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Karl Hein",
+    "slug": "karl-hein",
+    "club": "Bremen",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Kastriot Imeri",
+    "slug": "kastriot-imeri",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Kauã Prates",
+    "slug": "kaua-prates",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Kauã Santos",
+    "slug": "kaua-santos",
+    "club": "Frankfurt",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Keisuke Goto",
+    "slug": "keisuke-goto",
+    "club": "Freiburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Keita Kosugi",
+    "slug": "keita-kosugi",
+    "club": "Frankfurt",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Keke Topp",
+    "slug": "keke-topp",
+    "club": "Bremen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Kenan Karaman",
+    "slug": "kenan-karaman",
+    "club": "Schalke",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Kennet Eichhorn",
+    "slug": "kennet-eichhorn",
+    "club": "Leverkusen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Kenny Quetant",
+    "slug": "kenny-quetant",
+    "club": "Bremen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Kevin Diks",
+    "slug": "kevin-diks",
+    "club": "M'gladbach",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Kevin Müller",
+    "slug": "kevin-mueller",
+    "club": "Schalke",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Kevin Stöger",
+    "slug": "kevin-stoeger",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Kim Minjae",
+    "slug": "kim-minjae",
+    "club": "Bayern",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Ko Itakura",
+    "slug": "ko-itakura",
+    "club": "M'gladbach",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Kofi Amoako",
+    "slug": "kofi-amoako",
+    "club": "Hamburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Koki Machida",
+    "slug": "koki-machida",
+    "club": "Hoffenheim",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Konrad Laimer",
+    "slug": "konrad-laimer",
+    "club": "Bayern",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Konstantinos Karetsas",
+    "slug": "konstantinos-karetsas",
+    "club": "Dortmund",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Lasse Günther",
+    "slug": "lasse-guenther",
+    "club": "Elversberg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Laurin Curda",
+    "slug": "laurin-curda",
+    "club": "Paderborn",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Laurin Ulrich",
+    "slug": "laurin-ulrich",
+    "club": "Paderborn",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Lennard Maloney",
+    "slug": "lennard-maloney",
+    "club": "Mainz",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Lennart Karl",
+    "slug": "lennart-karl",
+    "club": "Bayern",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Leo Sauer",
+    "slug": "leo-sauer",
+    "club": "Stuttgart",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Leon Avdullahu",
+    "slug": "leon-avdullahu",
+    "club": "Hoffenheim",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Leonidas Stergiou",
+    "slug": "leonidas-stergiou",
+    "club": "Stuttgart",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Leopold Querfeld",
+    "slug": "leopold-querfeld",
+    "club": "Union Berlin",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Leopold Zingerle",
+    "slug": "leopold-zingerle",
+    "club": "Leipzig",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Lilian Brassier",
+    "slug": "lilian-brassier",
+    "club": "Frankfurt",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Linton Maina",
+    "slug": "linton-maina",
+    "club": "Köln",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Linus Güther",
+    "slug": "linus-guether",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Livan Burcu",
+    "slug": "livan-burcu",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Loïc Badé",
+    "slug": "loic-bade",
+    "club": "Leverkusen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Lorenz Assignon",
+    "slug": "lorenz-assignon",
+    "club": "Stuttgart",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Loris Karius",
+    "slug": "loris-karius",
+    "club": "Schalke",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Louis Lemke",
+    "slug": "louis-lemke",
+    "club": "Hamburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Love Arrhov",
+    "slug": "love-arrhov",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Luca Jaquez",
+    "slug": "luca-jaquez",
+    "club": "Stuttgart",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Luca Pfeiffer",
+    "slug": "luca-pfeiffer",
+    "club": "Elversberg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Luca Philipp",
+    "slug": "luca-philipp",
+    "club": "Hoffenheim",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Luca Reggiani",
+    "slug": "luca-reggiani",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Luca Schnellbacher",
+    "slug": "luca-schnellbacher",
+    "club": "Elversberg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Luca Sirch",
+    "slug": "luca-sirch",
+    "club": "Elversberg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Luca Vozar",
+    "slug": "luca-vozar",
+    "club": "Schalke",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Luca Waldschmidt",
+    "slug": "luca-waldschmidt",
+    "club": "Köln",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Lucas Höler",
+    "slug": "lucas-hoeler",
+    "club": "Freiburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Lucas Vázquez",
+    "slug": "lucas-vazquez",
+    "club": "Leverkusen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Ludovit Reis",
+    "slug": "ludovit-reis",
+    "club": "Bremen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Luis Díaz",
+    "slug": "luis-diaz",
+    "club": "Bayern",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Luka Duric",
+    "slug": "luka-duric",
+    "club": "Paderborn",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Luka Lochoshvili",
+    "slug": "luka-lochoshvili",
+    "club": "Köln",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Lukas Emanuel Petkov",
+    "slug": "lukas-emanuel-petkov",
+    "club": "Elversberg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Lukas Klostermann",
+    "slug": "lukas-klostermann",
+    "club": "Leipzig",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Lukas Kübler",
+    "slug": "lukas-kuebler",
+    "club": "Freiburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Lúkas Petersson",
+    "slug": "lukas-petersson",
+    "club": "Hoffenheim",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Lukas Pinckert",
+    "slug": "lukas-pinckert",
+    "club": "Elversberg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Lukas Ullrich",
+    "slug": "lukas-ullrich",
+    "club": "M'gladbach",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Lukasz Poreba",
+    "slug": "lukasz-poreba",
+    "club": "Elversberg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Lukeba Castello Jr.",
+    "slug": "lukeba-castello-jr",
+    "club": "Leipzig",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Maarten Vandevoordt",
+    "slug": "maarten-vandevoordt",
+    "club": "Leipzig",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Malek El Mala",
+    "slug": "malek-el-mala",
+    "club": "Köln",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Malik Pimpong",
+    "slug": "malik-pimpong",
+    "club": "Frankfurt",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Malik Tillman",
+    "slug": "malik-tillman",
+    "club": "Leverkusen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Manuel Neuer",
+    "slug": "manuel-neuer",
+    "club": "Bayern",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Marc Guiu",
+    "slug": "marc-guiu",
+    "club": "Leipzig",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Marcel Hoffmeier",
+    "slug": "marcel-hoffmeier",
+    "club": "Paderborn",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Marcel Sabitzer",
+    "slug": "marcel-sabitzer",
+    "club": "Dortmund",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Marco Friedl",
+    "slug": "marco-friedl",
+    "club": "Bremen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Marco Grüll",
+    "slug": "marco-gruell",
+    "club": "Bremen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Marin Ljubičić",
+    "slug": "marin-ljubicic",
+    "club": "Union Berlin",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Mario Götze",
+    "slug": "mario-goetze",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Mario Vušković",
+    "slug": "mario-vuskovic",
+    "club": "Hamburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Marius Bülter",
+    "slug": "marius-buelter",
+    "club": "Köln",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Marius Funk",
+    "slug": "marius-funk",
+    "club": "Stuttgart",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Marius Wolf",
+    "slug": "marius-wolf",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Mark Flekken",
+    "slug": "mark-flekken",
+    "club": "Leverkusen",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Markus Kolke",
+    "slug": "markus-kolke",
+    "club": "Bremen",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Markus Schubert",
+    "slug": "markus-schubert",
+    "club": "Paderborn",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Martin Adeline",
+    "slug": "martin-adeline",
+    "club": "Hamburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Martin Terrier",
+    "slug": "martin-terrier",
+    "club": "Leverkusen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Marvin Friedrich",
+    "slug": "marvin-friedrich",
+    "club": "Union Berlin",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Marvin Pieringer",
+    "slug": "marvin-pieringer",
+    "club": "Paderborn",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Marvin Schwäbe",
+    "slug": "marvin-schwaebe",
+    "club": "Köln",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Matheo Raab",
+    "slug": "matheo-raab",
+    "club": "Union Berlin",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Mathieu Nguefack",
+    "slug": "mathieu-nguefack",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Mathis Albert",
+    "slug": "mathis-albert",
+    "club": "Dortmund",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Mats Rots",
+    "slug": "mats-rots",
+    "club": "Hoffenheim",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Mattes Hansen",
+    "slug": "mattes-hansen",
+    "club": "Paderborn",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Matthias Ginter",
+    "slug": "matthias-ginter",
+    "club": "Freiburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Matthias Köbbing",
+    "slug": "matthias-koebbing",
+    "club": "Köln",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Maurice Krattenmacher",
+    "slug": "maurice-krattenmacher",
+    "club": "Elversberg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Max Finkgräfe",
+    "slug": "max-finkgraefe",
+    "club": "Leipzig",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Max Moerstedt",
+    "slug": "max-moerstedt",
+    "club": "Hoffenheim",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Max Rosenfelder",
+    "slug": "max-rosenfelder",
+    "club": "Freiburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Maxime Estève",
+    "slug": "maxime-esteve",
+    "club": "Leipzig",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Maximilian Beier",
+    "slug": "maximilian-beier",
+    "club": "Dortmund",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Maximilian Eggestein",
+    "slug": "maximilian-eggestein",
+    "club": "Freiburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Maximilian Kinzig",
+    "slug": "maximilian-kinzig",
+    "club": "Mainz",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Maximilian Mittelstädt",
+    "slug": "maximilian-mittelstaedt",
+    "club": "Stuttgart",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Maximilian Rohr",
+    "slug": "maximilian-rohr",
+    "club": "Elversberg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Maximilian Wöber",
+    "slug": "maximilian-woeber",
+    "club": "Schalke",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Mekhi Gray",
+    "slug": "mekhi-gray",
+    "club": "Union Berlin",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Mert Can Ayhan",
+    "slug": "mert-can-ayhan",
+    "club": "Schalke",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Mert Kömür",
+    "slug": "mert-koemuer",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Michael Gregoritsch",
+    "slug": "michael-gregoritsch",
+    "club": "Augsburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Michael Olise",
+    "slug": "michael-olise",
+    "club": "Bayern",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Michel Aebischer",
+    "slug": "michel-aebischer",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Mick Schmetgens",
+    "slug": "mick-schmetgens",
+    "club": "Bremen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Miguel Gutiérrez",
+    "slug": "miguel-gutierrez",
+    "club": "Leverkusen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Mikey Moore",
+    "slug": "mikey-moore",
+    "club": "Köln",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Mio Backhaus",
+    "slug": "mio-backhaus",
+    "club": "Freiburg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Miro Muheim",
+    "slug": "miro-muheim",
+    "club": "Hamburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Mitchell Weiser",
+    "slug": "mitchell-weiser",
+    "club": "Bremen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Montrell Culbreath",
+    "slug": "montrell-culbreath",
+    "club": "Leverkusen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Moritz Nicolas",
+    "slug": "moritz-nicolas",
+    "club": "M'gladbach",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Moussa Diaby",
+    "slug": "moussa-diaby",
+    "club": "Leverkusen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Moussa Ndiaye",
+    "slug": "moussa-ndiaye",
+    "club": "Bremen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Moussa Sylla",
+    "slug": "moussa-sylla",
+    "club": "Schalke",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Nadiem Amiri",
+    "slug": "nadiem-amiri",
+    "club": "Mainz",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Nahuel Noll",
+    "slug": "nahuel-noll",
+    "club": "Paderborn",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Nathan De Cat",
+    "slug": "nathan-de-cat",
+    "club": "Hoffenheim",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Nathan Tella",
+    "slug": "nathan-tella",
+    "club": "Leverkusen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Nathaniel Brown",
+    "slug": "nathaniel-brown",
+    "club": "Bayern",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Natnael Abraha",
+    "slug": "natnael-abraha",
+    "club": "Hoffenheim",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Nediljko Labrović",
+    "slug": "nediljko-labrovic",
+    "club": "Augsburg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Neil El Aynaoui",
+    "slug": "neil-el-aynaoui",
+    "club": "Leipzig",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Nicholas Mickelson",
+    "slug": "nicholas-mickelson",
+    "club": "Elversberg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Niclas Füllkrug",
+    "slug": "niclas-fuellkrug",
+    "club": "Bremen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Nico Schlotterbeck",
+    "slug": "nico-schlotterbeck",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Nicolai Remberg",
+    "slug": "nicolai-remberg",
+    "club": "Hamburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Nicolás Capaldo",
+    "slug": "nicolas-capaldo",
+    "club": "Hamburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Nicolas Kristof",
+    "slug": "nicolas-kristof",
+    "club": "Elversberg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Nicolas Kühn",
+    "slug": "nicolas-kuehn",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Nicolas Seiwald",
+    "slug": "nicolas-seiwald",
+    "club": "Leipzig",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Niklas Stark",
+    "slug": "niklas-stark",
+    "club": "Bremen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Niko Ilicevic",
+    "slug": "niko-ilicevic",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Nikola Katic",
+    "slug": "nikola-katic",
+    "club": "Schalke",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Nikolas Nartey",
+    "slug": "nikolas-nartey",
+    "club": "Stuttgart",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Nnamdi Collins",
+    "slug": "nnamdi-collins",
+    "club": "Frankfurt",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Noah Atubolu",
+    "slug": "noah-atubolu",
+    "club": "Frankfurt",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Noah Codjo-Evora",
+    "slug": "noah-codjo-evora",
+    "club": "Bayern",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Noah Darvich",
+    "slug": "noah-darvich",
+    "club": "Elversberg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Noahkai Banks",
+    "slug": "noahkai-banks",
+    "club": "Augsburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Noël Aséko",
+    "slug": "noel-aseko",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Noel Futkeu",
+    "slug": "noel-futkeu",
+    "club": "Elversberg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Nyamekye Awortwie-Grant",
+    "slug": "nyamekye-awortwie-grant",
+    "club": "Paderborn",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Örjan Nyland",
+    "slug": "oerjan-nyland",
+    "club": "Leipzig",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Oliver Batista Meier",
+    "slug": "oliver-batista-meier",
+    "club": "Paderborn",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Oliver Baumann",
+    "slug": "oliver-baumann",
+    "club": "Hoffenheim",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Oliver Burke",
+    "slug": "oliver-burke",
+    "club": "Union Berlin",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Olivier Deman",
+    "slug": "olivier-deman",
+    "club": "Bremen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Oscar Højlund",
+    "slug": "oscar-hojlund",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Oskar Wójcik",
+    "slug": "oskar-wojcik",
+    "club": "Bremen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Otávio",
+    "slug": "otavio",
+    "club": "Frankfurt",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Otto Ruoppi",
+    "slug": "otto-ruoppi",
+    "club": "Mainz",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Otto Stange",
+    "slug": "otto-stange",
+    "club": "Hamburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Ozan Kabak",
+    "slug": "ozan-kabak",
+    "club": "Hoffenheim",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Patrick Drewes",
+    "slug": "patrick-drewes",
+    "club": "Dortmund",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Patrick Osterhage",
+    "slug": "patrick-osterhage",
+    "club": "Freiburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Patrick Wimmer",
+    "slug": "patrick-wimmer",
+    "club": "Hoffenheim",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Patrik Schick",
+    "slug": "patrik-schick",
+    "club": "Leverkusen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Patson Daka",
+    "slug": "patson-daka",
+    "club": "Hamburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Paul Erevbenagie",
+    "slug": "paul-erevbenagie",
+    "club": "Bremen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Paul Nebel",
+    "slug": "paul-nebel",
+    "club": "Mainz",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Paul Okon-Engstler",
+    "slug": "paul-okon-engstler",
+    "club": "Köln",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Philipp Lienhart",
+    "slug": "philipp-lienhart",
+    "club": "Freiburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Philipp Mwene",
+    "slug": "philipp-mwene",
+    "club": "Mainz",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Philipp Sander",
+    "slug": "philipp-sander",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Philipp Treu",
+    "slug": "philipp-treu",
+    "club": "Freiburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Phillip Tietz",
+    "slug": "phillip-tietz",
+    "club": "Mainz",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Rael-Tshimbela Nakuzola",
+    "slug": "rael-tshimbela-nakuzola",
+    "club": "Mainz",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Ragnar Ache",
+    "slug": "ragnar-ache",
+    "club": "Köln",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Raif Adam",
+    "slug": "raif-adam",
+    "club": "Elversberg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Ramon Hendriks",
+    "slug": "ramon-hendriks",
+    "club": "Stuttgart",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Ramy Bensebaini",
+    "slug": "ramy-bensebaini",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Rani Khedira",
+    "slug": "rani-khedira",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ransford Königsdörffer",
+    "slug": "ransford-koenigsdoerffer",
+    "club": "Mainz",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Raphael Obermair",
+    "slug": "raphael-obermair",
+    "club": "Paderborn",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Raphael Onyedika",
+    "slug": "raphael-onyedika",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Rav van den Berg",
+    "slug": "rav-van-den-berg",
+    "club": "Köln",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Rayan Philippe",
+    "slug": "rayan-philippe",
+    "club": "Paderborn",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Reigan Heskey",
+    "slug": "reigan-heskey",
+    "club": "Köln",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ridle Baku",
+    "slug": "ridle-baku",
+    "club": "Leipzig",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Rihito Yamamoto",
+    "slug": "rihito-yamamoto",
+    "club": "Freiburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ritsu Dōan",
+    "slug": "ritsu-doan",
+    "club": "Frankfurt",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Robert Andrich",
+    "slug": "robert-andrich",
+    "club": "Leverkusen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Robert Skov",
+    "slug": "robert-skov",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Robin Fellhauer",
+    "slug": "robin-fellhauer",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Robin Gosens",
+    "slug": "robin-gosens",
+    "club": "Schalke",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Robin Hack",
+    "slug": "robin-hack",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Robin Hranác",
+    "slug": "robin-hranac",
+    "club": "Hoffenheim",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Robin Koch",
+    "slug": "robin-koch",
+    "club": "Frankfurt",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Robin Zentner",
+    "slug": "robin-zentner",
+    "club": "Mainz",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Rocco Reitz",
+    "slug": "rocco-reitz",
+    "club": "Leipzig",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Rodrigo Ribeiro",
+    "slug": "rodrigo-ribeiro",
+    "club": "Augsburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Rômulo",
+    "slug": "romulo",
+    "club": "Leipzig",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Ron-Robert Zieler",
+    "slug": "ron-robert-zieler",
+    "club": "Köln",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Ron Schallenberg",
+    "slug": "ron-schallenberg",
+    "club": "Schalke",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Ruben Müller",
+    "slug": "ruben-mueller",
+    "club": "Paderborn",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Sacha Boey",
+    "slug": "sacha-boey",
+    "club": "Bayern",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Said El Mala",
+    "slug": "said-el-mala",
+    "club": "Köln",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Salim Amani Musah",
+    "slug": "salim-amani-musah",
+    "club": "Bremen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Samuele Inácio",
+    "slug": "samuele-inacio",
+    "club": "Dortmund",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Sander Tangvik",
+    "slug": "sander-tangvik",
+    "club": "Hamburg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Santiago Castañeda",
+    "slug": "santiago-castaneda",
+    "club": "Paderborn",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Satoshi Tanaka",
+    "slug": "satoshi-tanaka",
+    "club": "Schalke",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Sebastiaan Bornauw",
+    "slug": "sebastiaan-bornauw",
+    "club": "Hamburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Sebastian Klaas",
+    "slug": "sebastian-klaas",
+    "club": "Paderborn",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Sebastian Sebulonsen",
+    "slug": "sebastian-sebulonsen",
+    "club": "Köln",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Senne Lynen",
+    "slug": "senne-lynen",
+    "club": "Bremen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Serge Gnabry",
+    "slug": "serge-gnabry",
+    "club": "Bayern",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Serhou Guirassy",
+    "slug": "serhou-guirassy",
+    "club": "Dortmund",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Shafiq Nandja",
+    "slug": "shafiq-nandja",
+    "club": "Hamburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Sheraldo Becker",
+    "slug": "sheraldo-becker",
+    "club": "Mainz",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Shuto Machino",
+    "slug": "shuto-machino",
+    "club": "M'gladbach",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Silas",
+    "slug": "silas",
+    "club": "Mainz",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Silvan Widmer",
+    "slug": "silvan-widmer",
+    "club": "Mainz",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Sima Suso",
+    "slug": "sima-suso",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Sota Kawasaki",
+    "slug": "sota-kawasaki",
+    "club": "Mainz",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Soufiane El-Faouzi",
+    "slug": "soufiane-el-faouzi",
+    "club": "Schalke",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Stanley Nsoki",
+    "slug": "stanley-nsoki",
+    "club": "Union Berlin",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Stefan Bell",
+    "slug": "stefan-bell",
+    "club": "Mainz",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Stefan Posch",
+    "slug": "stefan-posch",
+    "club": "Mainz",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Stefano Marino",
+    "slug": "stefano-marino",
+    "club": "Paderborn",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Steffen Tigges",
+    "slug": "steffen-tigges",
+    "club": "Paderborn",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Sven Michel",
+    "slug": "sven-michel",
+    "club": "Paderborn",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Sven Ulreich",
+    "slug": "sven-ulreich",
+    "club": "Bayern",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Terem Moffi",
+    "slug": "terem-moffi",
+    "club": "Hamburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Thijs Dallinga",
+    "slug": "thijs-dallinga",
+    "club": "Köln",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Tiago Tomás",
+    "slug": "tiago-tomas",
+    "club": "Stuttgart",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Tidiam Gomis",
+    "slug": "tidiam-gomis",
+    "club": "Leipzig",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Tim Binder",
+    "slug": "tim-binder",
+    "club": "Bayern",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Tim Boss",
+    "slug": "tim-boss",
+    "club": "Elversberg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Tim Kleindienst",
+    "slug": "tim-kleindienst",
+    "club": "M'gladbach",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Tim Lemperle",
+    "slug": "tim-lemperle",
+    "club": "Hoffenheim",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Tim Oermann",
+    "slug": "tim-oermann",
+    "club": "Leverkusen",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Tim Schnitzer",
+    "slug": "tim-schnitzer",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Tim Skarke",
+    "slug": "tim-skarke",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Timo Becker",
+    "slug": "timo-becker",
+    "club": "Schalke",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Timo Hübers",
+    "slug": "timo-huebers",
+    "club": "Köln",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Timothy Chandler",
+    "slug": "timothy-chandler",
+    "club": "Frankfurt",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Timur Gayret",
+    "slug": "timur-gayret",
+    "club": "Paderborn",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Tjark Scheller",
+    "slug": "tjark-scheller",
+    "club": "Paderborn",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Tom Baack",
+    "slug": "tom-baack",
+    "club": "Paderborn",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Tom Bischof",
+    "slug": "tom-bischof",
+    "club": "Bayern",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Tom Krauß",
+    "slug": "tom-krauss",
+    "club": "Köln",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Tom Rothe",
+    "slug": "tom-rothe",
+    "club": "Union Berlin",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Tom Wisbereit",
+    "slug": "tom-wisbereit",
+    "club": "Augsburg",
+    "pos": "Torwart"
+  },
+  {
+    "name": "Tom Zimmerschied",
+    "slug": "tom-zimmerschied",
+    "club": "Elversberg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Uchenna Ogundu",
+    "slug": "uchenna-ogundu",
+    "club": "Augsburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Valentin Gendrey",
+    "slug": "valentin-gendrey",
+    "club": "Hoffenheim",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Victor Boniface",
+    "slug": "victor-boniface",
+    "club": "Leverkusen",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Vincenzo Grifo",
+    "slug": "vincenzo-grifo",
+    "club": "Freiburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Vitalie Becker",
+    "slug": "vitalie-becker",
+    "club": "Schalke",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Vladimír Coufal",
+    "slug": "vladimir-coufal",
+    "club": "Hoffenheim",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Wael Mohya",
+    "slug": "wael-mohya",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Waldemar Anton",
+    "slug": "waldemar-anton",
+    "club": "Dortmund",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Warmed Omari",
+    "slug": "warmed-omari",
+    "club": "Hamburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Willi Orban",
+    "slug": "willi-orban",
+    "club": "Leipzig",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Woo-Yeong Jeong",
+    "slug": "woo-yeong-jeong",
+    "club": "Union Berlin",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Wouter Burger",
+    "slug": "wouter-burger",
+    "club": "Hoffenheim",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Yanik Spalt",
+    "slug": "yanik-spalt",
+    "club": "Stuttgart",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Yannik Engelhardt",
+    "slug": "yannik-engelhardt",
+    "club": "Freiburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Yannik Keitel",
+    "slug": "yannik-keitel",
+    "club": "Augsburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Younes Ebnoutalib",
+    "slug": "younes-ebnoutalib",
+    "club": "Frankfurt",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Young-Woo Seol",
+    "slug": "young-woo-seol",
+    "club": "Augsburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Youri Regeer",
+    "slug": "youri-regeer",
+    "club": "Bremen",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Yuito Suzuki",
+    "slug": "yuito-suzuki",
+    "club": "Freiburg",
+    "pos": "Mittelfeld"
+  },
+  {
+    "name": "Yukhym Konoplia",
+    "slug": "yukhym-konoplia",
+    "club": "M'gladbach",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Yussuf Poulsen",
+    "slug": "yussuf-poulsen",
+    "club": "Hamburg",
+    "pos": "Sturm"
+  },
+  {
+    "name": "Zakaria El Ouahdi",
+    "slug": "zakaria-el-ouahdi",
+    "club": "Hamburg",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Zeno Van den Bosch",
+    "slug": "zeno-van-den-bosch",
+    "club": "Union Berlin",
+    "pos": "Abwehr"
+  },
+  {
+    "name": "Zento Uno",
+    "slug": "zento-uno",
+    "club": "M'gladbach",
+    "pos": "Mittelfeld"
+  }
+]

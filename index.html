@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadercheck Bundesliga 2026/27</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="pitch.css">
+<link rel="stylesheet" href="radar.css">
+<link rel="stylesheet" href="league.css">
+<link rel="stylesheet" href="clubs.css">
+<link rel="stylesheet" href="profile-drawer.css">
+<link rel="stylesheet" href="teams.css">
+<link rel="stylesheet" href="bundesliga.css">
+<script>window.communityEdition=true;</script>
+</head>
+<body>
+<aside id="clubRail" aria-label="Ligen" hidden>
+  <div class="railBrand"><span class="railLogo" aria-hidden="true">K</span><strong>Kadercheck</strong>
+    <button id="railToggle" aria-label="Seitenleiste einklappen" aria-expanded="true" aria-controls="clubList">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M8 3v14"/></svg>
+    </button>
+  </div>
+  <div class="railLabel">Meine Ligen</div>
+  <div id="clubList"></div>
+  <div class="railFoot"><strong>Bundesliga 26/27</strong><small id="clubDate"></small></div>
+</aside>
+<header><div class="top">
+  <div class="badge"><span class="mark"><svg aria-hidden="true" viewBox="0 0 28 24"><path fill="currentColor" d="M2 2h7v8l9-8h8L15 12l11 10h-9l-8-8v8H2z"/></svg></span>Kadercheck</div>
+<nav class="sections" aria-label="Ansicht">
+  <button id="clubTab" aria-pressed="false" aria-controls="clubSquad" hidden>Kader</button>
+  <button id="dealsTab" aria-pressed="false" aria-controls="clubMarket" hidden>Transfers</button>
+  <button id="teamsTab" aria-pressed="false" aria-controls="teams">Teams</button>
+  <button id="playersTab" aria-pressed="true" aria-controls="scout">Spieler</button>
+  <button id="planTab" aria-pressed="false" aria-controls="plan">Planer</button>
+  <button id="tradeTab" aria-pressed="false" aria-controls="trades">Trading</button>
+  <button id="newsTab" aria-pressed="false" aria-controls="bundesligaNews">News</button>
+</nav>  <div class="season">Bundesliga <span>26/27</span></div>
+  <nav><a href="#method" id="how" aria-label="Modell erklären"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v.15"/></svg><span>Modell</span></a>
+  <a href="#upload" id="openFile" aria-label="CSV öffnen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5M12 3v12M7 8l5-5 5 5"/></svg><span>CSV öffnen</span></a></nav>
+</div>
+</header>
+<main>
+<div id="sampleNotice" style="padding:9px 14px;background:#282719;color:#ffdc7f;font-size:14px;line-height:1.45">
+<strong>Beispielsaison</strong> · Spielerleistungen und xPts sind simuliert. <a style="color:inherit;text-decoration:underline" href="#upload" onclick="document.getElementById('upload').open=true">Eigene CSV laden</a></div>
+<details id="updates"><summary>Datencheck</summary><dl></dl>
+  <p id="finals"></p>
+  <div class="planBackup">
+    <strong>Kaderpläne</strong>
+    <button id="planExport" type="button">Pläne sichern</button>
+    <label for="planImport">Sicherung öffnen</label>
+    <input class="sr" id="planImport" type="file" accept=".json,application/json">
+    <span id="planStatus" role="status"></span>
+    <button id="planApply" type="button" hidden>Pläne übernehmen</button>
+  </div>
+  <p>Einzelpunkte, xG und xA reichen bis Spieltag 13. Über die Desktop-Verknüpfung aktualisierst du Marktwerte, News, Aufstellungen und deine Ligen.</p>
+  <small class="dataLinks"><a href="https://kickbased.de/kickbase-marktwerte/">Kickbased</a>   <a href="https://www.ligainsider.de/bundesliga/verletzte-und-gesperrte-spieler/">LigaInsider</a>   <a href="https://www.kicker.de/bundesliga/startseite">kicker</a>   <a href="https://www.openligadb.de/lizenz">OpenLigaDB (ODbL)</a></small>
+</details>
+<div id="clubSquad" hidden>
+  <section class="kcPanel kcRoster">
+    <div class="kcHeading"><h1>Meine Spieler</h1><span id="clubSize"></span><button id="clubReset" hidden>Plan zurücksetzen</button></div>
+    <div id="clubSelection" hidden></div>
+    <div id="clubRows"></div>
+    <div id="clubMoves" hidden></div>
+  </section>
+  <section class="kcPanel kcLineup" aria-label="Aufstellung">
+    <div class="kcHeading"><h2>Aufstellung</h2><span id="clubCount"></span><button id="clubAuto" title="Offene Plätze aus deinem Kader nach xPts besetzen">Auffüllen</button></div>
+    <div id="clubPitch">
+      <svg class="kcLines" viewBox="0 0 340 530" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="10" y="10" width="320" height="510"/><path d="M10 265H330M82 10V84H258V10M128 10V38H212V10M82 520V446H258V520M128 520V492H212V520M140 84Q170 112 200 84M140 446Q170 418 200 446"/><circle cx="170" cy="265" r="44"/></g>
+      </svg>
+      <div id="clubSlots"></div>
+      <select id="clubFormation" aria-label="Formation im Ligakader"></select>
+    </div>
+    <div class="kcPitchFoot"><small id="clubPitchInfo"></small><button id="clubUndo" disabled>Zurück</button></div>
+  </section>
+</div>
+<section id="clubMarket" class="kcPanel" aria-label="Transfermarkt" hidden>
+  <div class="kcMarketBar">
+    <div id="dealViews" role="group" aria-label="Transferansicht"></div>
+    <div class="kcMarketTools">
+      <input id="dealSearch" type="search" placeholder="Spieler suchen" aria-label="Spieler oder Verein suchen">
+      <select id="dealPosition" aria-label="Position"><option value="">Position</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select>
+      <button id="dealFilter" aria-controls="dealFilters" aria-expanded="false">Filter ▾</button>
+    </div>
+  </div>
+  <div id="dealFilters" hidden>
+    <select id="dealClub" aria-label="Verein"></select>
+    <label>Max. Marktwert in Mio. € <input id="dealMax" type="number" min="0" step="0.1" placeholder="Alle"></label>
+    <select id="dealMatch" aria-label="Matchups"><option value="">Alle Matchups</option><option value="easy">Leicht (1–2)</option><option value="medium">Mittel (3)</option><option value="hard">Schwer (4–5)</option></select>
+    <label><input id="dealAffordable" type="checkbox"> Im Budget</label>
+    <button id="dealClear">Zurücksetzen</button>
+  </div>
+  <div id="dealInfo"></div><div id="dealRows"></div>
+  <button id="dealMore" hidden>Mehr anzeigen</button>
+</section>
+<div id="clubMessage" role="status" hidden></div>
+<div id="clubFunds" aria-live="polite" hidden></div>
+<section id="plan" class="workspace" hidden>
+  <div class="planHeading"><h1>Freie Planung</h1>
+    <div class="roomToggle"><button id="leagueMode" aria-pressed="true" aria-controls="league">Ligastart</button><button id="fieldMode" aria-pressed="false" aria-controls="xi">Spielfeld</button><button id="optimizerMode" aria-pressed="false" aria-controls="optimizer">Big Boys</button></div>
+    <small id="planPeriod"></small>
+  </div>
+  <div id="league">
+    <div class="leagueColumn">
+      <section class="leagueCard">
+        <div class="pair"><h3>Startkader</h3><b id="keepCount"></b></div>
+        <p>Behalte bis zu drei Spieler. Der Rest zählt als verkauft.</p>
+        <input id="keepSearch" type="search" aria-label="Spieler aus dem Startkader behalten" placeholder="Spieler zum Behalten suchen">
+        <div id="keepResults" class="leagueResults"></div>
+        <div id="keptPlayers"></div>
+        <div class="settlement">
+          <div class="pair"><span>Startkader</span><b>100 Mio. €</b></div>
+          <div class="pair"><span>Behalten</span><b id="keepCost"></b></div>
+          <label for="proceeds" class="pair"><span>Verkäufe in Mio. €<small id="salesType"></small></span><input id="proceeds" inputmode="decimal" aria-describedby="salesType"></label>
+          <div class="pair"><span>Startbudget</span><b>+ 50 Mio. €</b></div>
+          <div class="pair cashLine"><strong>Nach Verkäufen</strong><strong id="afterSales"></strong></div>
+        </div>
+      </section>
+      <section class="leagueCard" id="wishes" hidden><div class="pair"><h3>Wunschliste</h3><small id="wishCount"></small></div><div id="wishList"></div></section>
+    </div>
+    <section class="leagueCard squadCard">
+      <div class="pair"><h3>Mein Kader</h3><b id="squadCount"></b></div>
+      <div id="squadBudget" aria-live="polite"></div>
+      <div class="pair squadHeading"><h4>Startelf</h4><button id="toPitch">Zum Spielfeld ↗</button></div>
+      <div id="starters"></div>
+      <div class="pair squadHeading"><h4>Bank</h4><small id="benchCost"></small></div>
+      <input id="bankSearch" type="search" aria-label="Spieler für die Bank suchen" placeholder="Spieler für die Bank suchen">
+      <div id="bankResults" class="leagueResults"></div>
+      <div id="reserves"></div>
+      <p id="leagueNote" role="status"></p>
+    </section>
+  </div>
+  <div id="xi" hidden>
+    <div class="xiLeft">
+      <div class="xiToolbar">
+        <select id="xiFormation" aria-label="Formation"></select>
+        <span id="xiCount"></span>
+        <button id="xiUndo" disabled>Zurück</button><button id="xiClear" title="Startelf leeren. Bank und Startkader bleiben erhalten.">Leeren</button>
+        <button id="xiFill">Elf auffüllen</button>
+      </div>
+      <div id="xiPitch" aria-label="Startelf"></div>
+      <div id="xiBench" hidden></div>
+      <p id="xiStatus" role="status"></p>
+    </div>
+    <section class="xiRight" aria-label="Budget und Spielerauswahl">
+      <div class="xiAccount">
+        <div class="pair"><h3>Dein Budget</h3><button id="xiSettings" aria-label="Budget und Overpay ändern">Anpassen</button></div>
+        <div id="xiBudget" aria-live="polite"></div>
+      </div>
+      <div id="xiPicker">
+        <div id="xiSelected"></div>
+        <div class="xiSearchTools">
+          <input type="search" id="xiSearch" placeholder="Spieler oder Verein" aria-label="Spieler oder Verein suchen">
+          <select id="xiSort" aria-label="Spieler sortieren">
+            <option value="xp">xPts / ST</option><option value="value">xPts / Mio.</option>
+            <option value="mean">Ø Punkte</option><option value="adjusted">Ø xPts Saison</option><option value="expected">Σ xPts Saison</option>
+            <option value="rank">Spielplan</option>
+            <option value="marketAsc">Marktwert ↑</option><option value="marketDesc">Marktwert ↓</option>
+            <option value="cheap">Gebot ↑</option><option value="start">Startchance</option>
+          </select>
+        </div>
+        <div class="xiOnly">
+          <button id="xiToggleFilters" aria-expanded="false" aria-controls="xiFilterPanel">Filter</button>
+          <label><input id="xiAffordable" type="checkbox"> Nur bezahlbare</label>
+          <small id="xiMatches" aria-live="polite"></small>
+        </div>
+        <div id="xiFilterPanel" hidden>
+        <div class="xiRange">
+          <span>Marktwert in Mio. €</span>
+          <input id="xiMinMarket" inputmode="decimal" placeholder="Von" aria-label="Marktwert ab in Millionen Euro">
+          <input id="xiMaxMarket" inputmode="decimal" placeholder="Bis" aria-label="Marktwert bis in Millionen Euro">
+          <button id="xiResetMarket" aria-label="Marktwertfilter löschen" title="Marktwertfilter löschen" disabled>×</button>
+        </div>
+        <div class="matchTools" id="xiMatchups"></div>
+        </div>
+        <button id="xiActive" hidden title="Marktwert und Matchups zurücksetzen"></button>
+        <div class="xiEntry xiHeader"><span>Spieler</span><span>Start</span><span>xPts</span><button id="xiMarketSort" aria-label="Nach Marktwert sortieren">MW ↕</button><span>Gebot</span><span></span></div>
+        <div id="xiCandidates"></div>
+      </div>
+    </section>
+    <dialog id="xiBidDialog" aria-labelledby="xiBidTitle">
+      <form><div class="pair"><h3 id="xiBidTitle">Gebot ändern</h3><button type="button" id="xiBidCancel" aria-label="Schließen">×</button></div>
+        <small id="xiBidHint"></small>
+        <label>Eigenes Gesamtgebot in Mio. €<input inputmode="decimal" id="xiBid"></label>
+        <small>Leer lassen für die automatische Schätzung.</small>
+        <p id="xiBidError" role="alert" class="warn"></p>
+        <button id="xiSaveBid">Gebot übernehmen</button>
+      </form>
+    </dialog>
+    <dialog id="xiDialog" aria-labelledby="xiDialogTitle">
+      <form><div class="pair"><h3 id="xiDialogTitle">Budget & Gebote</h3><button type="button" id="xiCancel" aria-label="Schließen">×</button></div>
+        <div class="planInputs">
+          <label>Gesamt in Mio. €<input id="xiCapital" readonly></label>
+          <label>Trading in Mio. €<input inputmode="decimal" id="xiReserve" required></label>
+        </div>
+        <label class="priceMode">Overpay<select id="xiPressure"></select></label>
+        <label class="priceMode">Beim Auffüllen<select id="xiDepth"></select></label>
+        <small>Das Gesamtbudget ergibt sich aus dem Ligastart. Die Bank zählt zum Kader und kostet Budget.</small>
+        <p id="xiError" role="alert" class="warn"></p>
+        <button id="xiSaveSettings">Übernehmen</button>
+      </form>
+    </dialog>
+  </div>
+  <div class="planGrid" id="optimizer" hidden>
+    <div>
+      <div class="planInputs">
+        <label>Gesamt in Mio. €<input readonly id="capital" value="150"></label>
+        <label>Trading in Mio. €<input inputmode="decimal" id="reserve" value="0"></label>
+      </div>
+      <div class="pair subhead"><h3>Fixplätze</h3><select id="example" aria-label="Beispiel laden"><option value="two">Beispiel mit 2 Stars</option><option value="three">Beispiel mit 3 Stars</option><option value="free">Eigene Auswahl</option></select></div>
+      <div class="starLabels"><span>Spieler</span><span>Gebot in Mio. €</span></div>
+      <div id="core"></div>
+      <div id="balance" aria-live="polite"></div>
+      <details id="planSettings" class="rules"><summary>Overpay &amp; übrige Plätze</summary>
+      <label class="priceMode">Overpay<select id="pressure"><option value="market">Nur Marktwert</option><option value="normal" selected>Normal bis 10 Mio.</option><option value="hot">Hoch 1,5-fach, max. 10 Mio.</option></select></label>
+      <div class="pair"><label for="depth">Übrige Plätze</label><select id="depth"><option value="regular">Stammkräfte</option><option value="flex">Mehr Risiko</option></select></div>
+      <small id="threshold"></small>
+      </details>
+      <button id="undo" hidden></button>
+      <details class="rules"><summary>Gebote und Aufstellung</summary>
+        <p>Trag dein Gesamtgebot ein oder lass das Feld für die Schätzung frei.</p>
+        <p>Der geschätzte Aufpreis steigt mit den gewichteten xPts. Liegt der Marktwert unter dem Median vergleichbarer Stammspieler, kommt ein Viertel des Preisabstands hinzu. Insgesamt höchstens 10 Mio. € pro Spieler. Die Schätzung beruht auf einer Annahme. Gebote deiner Liga liegen noch nicht vor.</p>
+        <p>Der Planer prüft <a href="https://help.kickbase.com/help/spieler-symbole">zehn Formationen</a> und sucht die meisten gewichteten xPts pro Spieltag. Die Matchups und Einsatzchancen stecken bereits in der Prognose.</p>
+        <p>Alle Spieler gelten als verfügbar. Im Kader ist Platz für 18 Spieler. Mit × ersetzt du Spieler, die du nicht kaufen kannst. Fixplätze und Budget bleiben für die Standarddaten im Browser gespeichert. Ausschlüsse gelten für diese Sitzung.</p>
+      </details>
+    </div>
+    <div id="eleven"></div>
+  </div>
+</section>
+<section id="trades" class="workspace" hidden>
+  <div class="tradeControls">
+  <div class="pair"><h1>Trading</h1><small id="marketDate"></small></div>
+  <div class="tradeTools">
+    <select id="tradeFilter" aria-label="Trading-Signal">
+      <option value="rehab">Im Aufbautraining</option><option value="injured">Verletzt</option>
+      <option value="turn">Tagesplus bei Wochenminus</option><option value="rise">Tagesgewinner</option><option value="watch">Merkliste</option>
+    </select>
+    <select id="tradeSort" aria-label="Trading sortieren"><option value="dayRate">Tagesplus in %</option><option value="change">Tagesplus in €</option><option value="week">Wochenplus in €</option><option value="price">Günstigste zuerst</option><option value="mean">Ø Punkte</option><option value="adjusted">Ø xPts Saison</option></select>
+    <select id="tradeLimit" aria-label="Trading Preislimit"><option value="">Alle Preise</option><option value="2">Bis 2 Mio.</option><option value="5">Bis 5 Mio.</option><option value="10">Bis 10 Mio.</option><option value="15">Bis 15 Mio.</option></select>
+  </div>
+  <div class="pair tradeInfo"><small id="tradeNote"></small><small id="watchCount"></small></div>
+  </div>
+  <div id="market"></div>
+  <button id="tradeMore" hidden>Weitere Spieler anzeigen</button>
+</section>
+<section id="bundesligaNews" aria-label="Bundesliga-News" hidden>
+  <div class="poolTitle"><h1>Bundesliga-News</h1><small id="newsStamp"></small></div>
+  <div class="newsFilters">
+    <input id="newsSearch" type="search" aria-label="News durchsuchen" placeholder="Spieler oder Thema suchen">
+    <select id="newsClub" aria-label="Verein für News"></select>
+    <select id="newsSource" aria-label="Nachrichtenquelle"><option value="">Alle Quellen</option><option>LigaInsider</option><option>kicker</option></select>
+    <button id="newsTeam" hidden>Zur Aufstellung →</button>
+  </div>
+  <p id="newsNotice" role="status"></p>
+  <div id="newsList"></div>
+  <button id="newsMore" hidden>Mehr anzeigen</button>
+</section>
+<section id="teams" aria-label="Teams" hidden>
+  <div class="teamBoard">
+    <div class="poolTitle"><h1>Teams</h1><small id="teamPeriod"></small></div>
+    <div class="views"><button id="teamStats" aria-pressed="true">Statistiken</button><button id="teamMatchups" aria-pressed="false">Matchups</button><button id="teamLineups" aria-pressed="false" aria-controls="lineupPanel">Aufstellungen</button></div>
+    <div class="teamTools">
+      <select id="teamVenue" aria-label="Spielort"><option value="">Alle Spiele</option><option value="home">Heimspiele</option><option value="away">Auswärtsspiele</option></select>
+      <select id="teamSort" aria-label="Teams sortieren"><option value="points">Tabellenpunkte</option><option value="average">Ø Kickbase-Punkte</option><option value="gf">Meiste Tore</option><option value="ga">Wenigste Gegentore</option></select>
+      <select id="teamPosition" aria-label="Position für die Team-Matchups" hidden><option value="">Alle Positionen</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select>
+      <small id="teamScale" hidden>1 leicht, 5 schwer</small>
+    </div>
+    <div id="teamHead" class="teamLine"></div>
+    <div id="teamRows"></div>
+    <small id="teamSource"></small>
+  </div>
+  <section id="teamDetail" tabindex="-1" aria-live="polite"></section>
+  <section id="lineupPanel" aria-label="Voraussichtliche Aufstellung" hidden>
+    <div class="lineupControls">
+      <select id="lineupClub" aria-label="Bundesliga-Verein"></select>
+      <span id="lineupFixture"></span>
+      <select id="lineupMetric" aria-label="Spielerwert auf dem Feld">
+        <option value="mean">Ø Punkte</option><option value="adjusted">Ø xPts Saison</option>
+        <option value="next">xPts nächstes Spiel</option><option value="price">Marktwert in Mio.</option>
+        <option value="ppm">Ø Punkte / Mio.</option>
+      </select>
+    </div>
+    <div class="lineupLayout">
+      <div>
+        <div id="lineupPitch"></div>
+        <div id="lineupCredit"></div>
+        <div id="lineupOptions"></div>
+      </div>
+      <div class="lineupSide">
+        <section id="lineupMatches"></section>
+        <section id="lineupForm"></section>
+        <section><div class="pair"><h3>Vereinsnews</h3><button id="lineupNews">Alle News →</button></div><div id="lineupStories"></div></section>
+      </div>
+    </div>
+  </section>
+</section>
+<div class="layout" id="scout">
+<section id="pool" class="box" aria-label="Spielerauswahl">
+  <div class="poolTitle"><h1>Spieler</h1><span id="counter" aria-live="polite"></span><select id="window" aria-label="Beginn der Prognose"></select></div>
+  <div class="views"><button id="review" aria-pressed="true">Statistiken</button><button id="matchups" aria-pressed="false">Matchups</button></div>
+  <div class="tools">
+    <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" id="q" aria-label="Spieler oder Verein suchen" placeholder="Name oder Verein"></label>
+    <select id="order" aria-label="Sortieren nach">
+      <option value="delta">Größte Lücke</option><option value="start">Startelfchance</option><option value="chance">Einsatzchance</option><option value="ppm">Ø Pkt. / Mio.</option><option value="value">xPts / Mio.</option><option value="next">xPts nächster ST</option><option value="five">xPts nächste 5</option><option value="rank">Spielplan</option><option value="weighted">Gew. xPts</option><option value="eff">Bereinigt / Mio.</option><option value="adjusted">Ø xPts Saison</option><option value="expected">Σ xPts Saison</option><option value="mean">Ø Punkte</option><option value="raw">Ø Rohpunkte</option><option value="minutes">Minuten</option><option value="price">Marktwert</option>
+    </select>
+    <button id="filters" aria-expanded="false" aria-controls="quickFilters extraFilters poolMatchups" aria-label="Weitere Filter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg><span>Filter</span></button>
+  </div>
+  <div class="shortlist" id="quickFilters" hidden><select id="pos" aria-label="Position"><option value="">Position</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select><select id="availability" aria-label="Verfügbarkeit und Chancen">
+  <option value="">Verfügbarkeit</option><option value="targets">Ligastart</option><option value="starter">Startelfchance ≥ 75 %</option>
+  <option value="out">Ausfall eingeplant</option><option value="risk">Hohes Rotationsrisiko</option>
+  <option value="ban">Sperre an ST 14</option><option value="cards">Vier Gelbe nach ST 13</option>
+  <option value="medical">Verletzung / Aufbau / fraglich</option><option value="consensus">Beide Startelf-Tipps ST 14</option></select><select id="budget" aria-label="Maximaler Marktwert"><option value="">Budget</option><option value="5">Bis 5 Mio.</option><option value="10">Bis 10 Mio.</option><option value="15">Bis 15 Mio.</option><option value="18">Bis 18 Mio.</option><option value="20">Bis 20 Mio.</option><option value="25">Bis 25 Mio.</option><option value="30">Bis 30 Mio.</option><option value="40">Bis 40 Mio.</option></select></div>
+  <div class="filter" id="extraFilters" hidden><select id="club" aria-label="Verein"></select><select id="min" aria-label="Mindestminuten"><option value="0">Alle Minuten</option><option value="180">Ab 180 Min.</option><option value="450">Ab 450 Min.</option><option value="750">Ab 750 Min.</option></select><button id="clear" type="button">Zurücksetzen</button></div>
+  <div class="matchTools" id="poolMatchups" hidden></div>
+  <button id="appliedFilters" hidden></button>
+  <div id="criteria"></div><div id="key" class="sr"></div>
+  <div id="head" class="trackrow head"></div>
+  <div id="list"></div>
+  <div class="period"><strong id="period"></strong><small id="stand"></small></div>
+</section>
+<article id="profile" class="box" tabindex="-1" aria-label="Spielerprofil"></article>
+</div>
+<dialog id="pointsRadar" aria-labelledby="radarTitle">
+  <div class="radarBar">
+    <h2 id="radarTitle">Punkteprofil</h2>
+    <select id="radarMode" aria-label="Ansicht des Punkteprofils">
+      <option value="actions">Punktequellen</option><option value="results">Punkteausbeute</option>
+    </select>
+    <button id="closeRadar" aria-label="Punkteprofil schließen" autofocus>×</button>
+  </div>
+  <small id="radarGroup"></small>
+  <div id="radarTable"></div>
+  <div class="radarTop">
+    <h3 id="radarSubtitle"></h3>
+    <div class="roomToggle"><button id="radarRanks" aria-pressed="true">Perzentile</button><button id="radarValues" aria-pressed="false">Werte</button></div>
+  </div>
+  <div id="radarPlot"></div>
+  <div id="radarPeers"></div>
+  <details id="radarHelp"><summary>Wie lese ich das Profil?</summary>
+    <p>Je weiter außen, desto höher der Wert im Positionsvergleich. Der gestrichelte Ring markiert das 50. Perzentil. Bei Gleichstand zählt die Mitte der Gruppe.</p>
+    <p>Die Tabelle zeigt Punkte pro Einsatz. <a href="https://kickbased.de/kickbase-statistiken/rohpunkte/alle/" target="_blank" rel="noopener noreferrer">Rohpunkte laut Kickbased</a> umfassen technische Aktionen samt Abzügen. Bei lückenhafter Abdeckung bleiben Rohpunkte und Rest offen.</p>
+    <p>≈ kennzeichnet Schätzungen. Für Tore und Vorlagen verwenden wir die <a href="https://www.kickbase.com/de/points-table" target="_blank" rel="noopener noreferrer">Grundwerte der gelisteten Position</a>. Die tatsächliche Rolle, Elfmeter und Sonderregeln können abweichen. Der Rest enthält unter anderem Einsatzzeit, Teamwertung, Karten und Abweichungen der Schätzung. Er kann negativ sein.</p>
+    <p>Das Radar zeigt die Häufigkeit von Aktionen je 90 Minuten. Pässe sind erfolgreiche Pässe, Luftduelle gewonnene Kopfballduelle und Torschussvorlagen die letzten Pässe vor Abschlüssen. Die Aktionen können sich überschneiden. Einzelne Kickbase-Punktwerte liegen dafür nicht vor.</p>
+    <p>Die Fläche zeigt immer Perzentile. Wir vergleichen Spieler derselben Position ab fünf Einsätzen. Pro Achse brauchen wir mindestens fünf Werte. Ähnlichkeit ist 100 minus der mittlere Abstand der Aktionsperzentile.</p>
+    <p>„Punkteausbeute“ zeigt den bisherigen Schnitt und die Häufigkeit hoher Punktzahlen. Die Ähnlichkeit richtet sich hier nach den Quoten für 0+, 50+, 100+, 150+ und 200+ Punkte.</p>
+  </details>
+</dialog>
+<details id="method"><summary>Wie rechnen wir?</summary>
+  <details><summary>Punkte pro Million</summary>
+    <p>Ø Pkt./Mio. teilt den Punkteschnitt pro Einsatz durch den Marktwert in Millionen. xPts/Mio. nutzt den gewichteten Ausblick pro Spieltag. Bei 5 Mio. Marktwert und 60 xPts sind das <strong>12 xPts/Mio.</strong> Im Kaderplan und bei der Kaufplanung zählen die geschätzten Kaufpreise oder deine eigenen Gebote.</p>
+  </details>
+  <details><summary>Punktelücke und ähnliche Spieler</summary>
+    <p>Die Lücke ist die Differenz zwischen bereinigten und erzielten Punkten. <strong class="positive">+40</strong> heißt, dass der Spieler 40 Punkte unter der Erwartung blieb.</p>
+    <p>Für die Saison-xPts ersetzen wir Tore und Vorlagen durch xG und xA. Der Schnitt zählt jeden Einsatz, auch nach einer Einwechslung. Spiele ohne Einsatz bleiben außen vor. Pro Tor und Vorlage gelten diese Basiswerte.</p>
+    <dl class="weights"><dt>Torwart</dt><dd>120 / 55</dd><dt>Abwehr</dt><dd>100 / 45</dd><dt>Mittelfeld</dt><dd>90 / 35</dd><dt>Sturm</dt><dd>80 / 35</dd></dl>
+    <p>Die gelistete Position kann von der Rolle im Spiel abweichen. Elfmeter, Team- und Aktionsboni sowie Abzüge bleiben unverändert. Sonderwertungen können abweichen.</p>
+    <p>Für ähnliche Spielweisen vergleichen wir die Aktionsperzentile je Position. In der Ansicht „Punkteausbeute“ vergleichen wir stattdessen, wie oft Spieler 0, 50, 100, 150 oder 200 Punkte erreichen. Für beide Vergleiche ziehen wir den mittleren absoluten Abstand von 100 ab.</p>
+  </details>
+  <details><summary>Expected Points und Einsatzzeit</summary>
+    <p>Die Hälfte der Punktelücke fließt in die Prognose ein. Für den Schnitt pro 90 Minuten rechnen wir 450 Minuten mit dem Durchschnitt der Position hinzu. Das dämpft Ausreißer bei wenigen Einsätzen.</p>
+    <p>Für Startelf und Einsatz zählen die Saison zu <strong>55 %</strong> und die letzten fünf Spieltage zu <strong>45 %</strong>. Die Spielzeit schätzen wir für Starts und Einwechslungen getrennt.</p>
+    <p>Für ST 14 machen zwei Startelf-Tipps zusammen 65 % der Startchance aus. Sperren haben Vorrang. Ab ST 15 zählen die bisherigen Einsätze. Kurze Pausen und unsichere Rückkehrtermine senken die Prognose.</p>
+    <p>Die Aufstellungen sind offen. Bei längeren Ausfällen rechnen wir im angegebenen Zeitraum mit null Minuten. Der tatsächliche Rückkehrtermin kann abweichen. <span class="warn">Vier Gelbe</span> bedeuten Sperrgefahr.</p>
+  </details>
+  <details><summary>Matchups und Gewichtung</summary>
+    <p>Wähle einen Spieltag oder den ganzen Zeitraum. Für den Zeitraum gilt die Schwierigkeit des gewichteten Spielplans. Wählst du einen Verein, reicht eine Partie gegen ihn.</p>
+    <p>Die Schwierigkeit reicht von <strong class="positive">1 leicht</strong> bis <strong class="negative">5 schwer</strong>. Je höher der Spielplanwert, desto leichter die Gegner. Jeder Wertungspunkt verändert die persönliche Prognose um 0,3 %. Für die Rangfolge zählen ungerundete Werte.</p>
+    <dl class="weights"><dt>Zugelassene Punkte der Position</dt><dd>±35</dd><dt>Torbilanz des Gegners</dt><dd>±25</dd><dt>Spielort und Heim-/Auswärtsform</dt><dd>±20</dd><dt>Form der letzten fünf Spiele</dt><dd>±10</dd><dt>Spielstil</dt><dd>±10</dd></dl>
+    <p>Gegnerische Flanken helfen kopfballstarken Verteidigern. Wenig Ballbesitz des Gegners kann passstarken Spielern in Abwehr und Mittelfeld helfen. Fehlende Stilwerte zählen neutral.</p>
+    <p>Für den Spielplan und den gewichteten xPts-Schnitt zählen die nächsten Spiele mit <strong>30 / 25 / 20 / 15 / 10 %</strong>. Die xPts-Summe zählt jedes Spiel gleich. Bleiben weniger als fünf Spiele, entfällt die Summe. Die Gewichte verteilen sich auf die übrigen Partien.</p>
+  </details>
+  <details><summary>Wie genau war die Prognose?</summary>
+    <p>Im Test über ST 7–13 lag das Rollenmodell im Schnitt um <strong>46,55 Punkte</strong> und 24,8 Minuten daneben. Das frühere Modell verfehlte die Punktzahl um 46,60 Punkte, der bisherige Spieltagsschnitt um 48,25.</p>
+    <p>In den 2.424 Fällen fehlten historische Startelf-Tipps, Personalnachrichten, xG, xA und Stilwerte. Einzelspiele bleiben schwer vorherzusagen, gerade bei wenigen Einsätzen.</p>
+  </details>
+  <details><summary>Datenstand und Quellen</summary>
+    <p>Die mitgelieferten Spielerwerte und Profile sind simuliert. Die Beispielsaison reicht bis ST 13. Neuere Summen aus der Marktübersicht stehen separat im Profil. Marktwerte, Personal und Termine findest du im Datencheck.</p>
+    <p>Aufstellungen und Karten stammen aus den <a href="https://datencenter.dfb.de/datencenter/bundesliga/2026-2027/13">DFB-Spielberichten</a>. Für Rohpunkte gilt die <a href="https://kickbased.de/kickbase-statistiken/rohpunkte/alle/">Definition von Kickbased</a>. Spieltagsminuten enthalten teils Nachspielzeit. Die Quelle meldet Saisonminuten separat.</p>
+    <p>Bei einem Import vor ST 13 entfällt der Stilfaktor. Unveränderte Zeilen behalten die lokalen Zusatzdaten. Fehlen in geänderten Zeilen Spieltagsminuten, zählt die durchschnittliche Einsatzdauer.</p>
+  </details>
+</details>
+<details id="upload"><summary>CSV öffnen oder herunterladen</summary>
+  <p><a href="daten/spieler-2026-27-st13.csv" download>Vorlage 475 Spieler</a>   <a href="daten/bundesliga-2026-27-st13.csv" download>Beispiel mit 17 Spieler</a></p>
+  <p><label for="file">Lokale CSV</label> <input type="file" id="file" accept=".csv,text/csv"> <button id="reset" type="button">Beispielsaison laden</button></p>
+  <p id="status" role="status"></p><button hidden id="confirm">Saisonwerte bestätigen und ST 14 laden</button>
+  <small>Die CSV bleibt in diesem Profil gespeichert. Mit „Beispielsaison laden“ entfernst du sie.</small>
+  <details><summary>Spieltag ergänzen</summary>
+    <p>Ergänze die Spalte <code>st14</code>, dann <code>st15</code> bis höchstens <code>st34</code>. Lass das Feld bei einem fehlenden Einsatz leer. Hat der Spieler mitgespielt und keine Punkte geholt, trage <strong>0</strong> ein.</p>
+    <p>Aktualisiere nach Spieltagsende alle Saisonwerte der Bundesliga 2026/27, auch Punkte, Einsätze, Minuten, xG, xA und Datum. Der Import erkennt veraltete Werte nur teilweise.</p>
+    <p>UTF-8 mit Semikolon als Trennzeichen, ohne Anführungszeichen</p>
+  </details>
+  <details><summary>Beispieldaten herunterladen</summary>
+    <div class="downloads">
+      <a href="daten/kandidaten-st15-2026-27.csv" download>Kandidaten ST 15</a>
+      <a href="daten/ligastart-st15-19-2026-27.csv" download>Ligastart ST 15–19</a>
+      <a href="daten/ausblick-st14-18-2026-27.csv" download>Ausblick ST 14–18</a>
+      <a href="daten/marktwerte-st13-2026-27.csv" download>Marktwerte und Trends</a>
+      <a href="daten/personal-st14-2026-27.csv" download>Personalcheck</a>
+      <a href="daten/spielberichte-st1-13-2026-27.csv" download>Spielberichte</a>
+      <a href="daten/einsaetze-2026-27-st13.csv" download>Einsätze</a>
+      <a href="daten/prognosen-2026-27-st14-18.csv" download>Beispielprognosen</a>
+    </div>
+  </details>
+</details>
+<footer>Unabhängige lokale Auswertung   <a href="https://kickbased.de/kickbase-marktwerte/">Marktwerte von Kickbased</a>   <a href="https://www.kickbase.com/de/points-table">Punktetabelle</a>   <a href="https://www.bundesliga.com/de/bundesliga/statistiken/clubs">Bundesliga</a>   <a href="https://openligadb.de/lizenz">Spielplan von OpenLigaDB (ODbL 1.0)</a></footer>
+</main>
+<script src="snapshot.js"></script><script src="fixtures.js"></script><script src="schedule.js"></script>
+<script src="strategy.js"></script><script src="leagues.local.js"></script><script src="club.js"></script><script src="club-view.js"></script><script src="profile-drawer.js"></script>
+<script src="styles-data.js"></script><script src="model.js"></script><script src="history.js"></script><script src="events.js"></script><script src="team-news.js"></script><script src="season-import.js"></script><script src="daily.local.js"></script><script src="daily.js"></script><script src="availability.js"></script><script src="forecast.js"></script><script src="league.js"></script><script src="pitch.js"></script><script src="planner.js"></script><script src="radar.js"></script><script src="bundesliga.js"></script><script src="teams.js"></script><script src="dashboard.js"></script><script src="plans.js"></script>
+</body></html>
