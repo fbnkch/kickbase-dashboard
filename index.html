@@ -43,7 +43,7 @@
 </header>
 <main>
 <div id="sampleNotice" role="status">
-<strong>Beispielsaison</strong> · Spielerleistungen und xPts sind simuliert. <a style="color:inherit;text-decoration:underline" href="#upload" onclick="document.getElementById('upload').open=true">Eigene CSV laden</a></div>
+<strong>Beispielsaison</strong> Spielerleistungen und xPts sind simuliert. <a style="color:inherit;text-decoration:underline" href="#upload" onclick="document.getElementById('upload').open=true">Eigene CSV laden</a></div>
 <details id="updates"><summary>Datencheck</summary><dl></dl>
   <p id="finals"></p>
   <div class="planBackup">
@@ -82,7 +82,7 @@
     <div class="kcMarketTools">
       <input id="dealSearch" type="search" placeholder="Spieler suchen" aria-label="Spieler oder Verein suchen">
       <select id="dealPosition" aria-label="Position"><option value="">Position</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select>
-      <button id="dealFilter" aria-controls="dealFilters" aria-expanded="false">Filter ▾</button>
+      <button id="dealFilter" aria-controls="dealFilters" aria-expanded="false">Filter</button>
     </div>
   </div>
   <div id="dealFilters" hidden>
@@ -123,7 +123,7 @@
     <section class="leagueCard squadCard">
       <div class="pair"><h3>Mein Kader</h3><b id="squadCount"></b></div>
       <div id="squadBudget" aria-live="polite"></div>
-      <div class="pair squadHeading"><h4>Startelf</h4><button id="toPitch">Zum Spielfeld ↗</button></div>
+      <div class="pair squadHeading"><h4>Startelf</h4><button id="toPitch">Zum Spielfeld</button></div>
       <div id="starters"></div>
       <div class="pair squadHeading"><h4>Bank</h4><small id="benchCost"></small></div>
       <input id="bankSearch" type="search" aria-label="Spieler für die Bank suchen" placeholder="Spieler für die Bank suchen">
@@ -171,7 +171,7 @@
           <span>Marktwert in Mio. €</span>
           <input id="xiMinMarket" inputmode="decimal" placeholder="Von" aria-label="Marktwert ab in Millionen Euro">
           <input id="xiMaxMarket" inputmode="decimal" placeholder="Bis" aria-label="Marktwert bis in Millionen Euro">
-          <button id="xiResetMarket" aria-label="Marktwertfilter löschen" title="Marktwertfilter löschen" disabled>×</button>
+          <button id="xiResetMarket" aria-label="Marktwertfilter löschen" title="Marktwertfilter löschen" disabled><i class="ico ico-x" aria-hidden="true"></i></button>
         </div>
         <div class="matchTools" id="xiMatchups"></div>
         </div>
@@ -181,7 +181,7 @@
       </div>
     </section>
     <dialog id="xiBidDialog" aria-labelledby="xiBidTitle">
-      <form><div class="pair"><h3 id="xiBidTitle">Gebot ändern</h3><button type="button" id="xiBidCancel" aria-label="Schließen">×</button></div>
+      <form><div class="pair"><h3 id="xiBidTitle">Gebot ändern</h3><button type="button" id="xiBidCancel" aria-label="Schließen"><i class="ico ico-x" aria-hidden="true"></i></button></div>
         <small id="xiBidHint"></small>
         <label>Eigenes Gesamtgebot in Mio. €<input inputmode="decimal" id="xiBid"></label>
         <small>Leer lassen für die automatische Schätzung.</small>
@@ -190,7 +190,7 @@
       </form>
     </dialog>
     <dialog id="xiDialog" aria-labelledby="xiDialogTitle">
-      <form><div class="pair"><h3 id="xiDialogTitle">Budget & Gebote</h3><button type="button" id="xiCancel" aria-label="Schließen">×</button></div>
+      <form><div class="pair"><h3 id="xiDialogTitle">Budget & Gebote</h3><button type="button" id="xiCancel" aria-label="Schließen"><i class="ico ico-x" aria-hidden="true"></i></button></div>
         <div class="planInputs">
           <label>Gesamt in Mio. €<input id="xiCapital" readonly></label>
           <label>Trading in Mio. €<input inputmode="decimal" id="xiReserve" required></label>
@@ -328,7 +328,7 @@
     <select id="radarMode" aria-label="Ansicht des Punkteprofils">
       <option value="actions">Punktequellen</option><option value="results">Punkteausbeute</option>
     </select>
-    <button id="closeRadar" aria-label="Punkteprofil schließen" autofocus>×</button>
+    <button id="closeRadar" aria-label="Punkteprofil schließen" autofocus><i class="ico ico-x" aria-hidden="true"></i></button>
   </div>
   <small id="radarGroup"></small>
   <div id="radarTable"></div>

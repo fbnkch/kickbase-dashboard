@@ -53,12 +53,14 @@
     caption.textContent=pending?'Stand laden':'Kader aktualisieren';
     league.title=pending?'Neue Daten übernehmen':'Kader und Transfers aller Ligen aktualisieren';
     league.setAttribute('aria-label',league.title);
-    status.textContent=state.status||'';
+    // Older app versions still send middle dots as separators.
+    const plain=text=>(text||'').replaceAll(' · ',', ');
+    status.textContent=plain(state.status);
     status.classList.toggle('warn',!!state.error);
     dock.classList.toggle('syncing',!!state.busy);
     version.hidden=!state.version;
-    version.textContent=state.version||'';
-    version.setAttribute('aria-label',version.textContent+' · Auf Updates prüfen');
+    version.textContent=plain(state.version);
+    version.setAttribute('aria-label',version.textContent+', auf Updates prüfen');
   }
   render({busy:true});
   host.addEventListener('message',event=>render(event.data));

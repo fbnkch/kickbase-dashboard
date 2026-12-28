@@ -33,7 +33,7 @@ const SeasonImport=(()=>{
       for(const slug of Object.keys(historyData))delete historyData[slug];
       snapshot.splice(0,snapshot.length,...players);
       rounds=imported.rounds;
-      document.getElementById('sampleNotice').textContent='Eigene CSV · Gegner nach Vereinszuordnung, Minuten je Einsatz geschätzt.';
+      document.getElementById('sampleNotice').textContent='Eigene CSV. Gegner nach Vereinszuordnung, Minuten je Einsatz geschätzt.';
     }
   } catch {
     document.getElementById('sampleNotice').textContent='CSV konnte nicht geladen werden. Die App lädt die verfügbaren Daten.';

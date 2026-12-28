@@ -13,10 +13,12 @@ from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
 from history import ALIASES, CLUBS, norm
-from bundesliga_news import fetch_news
+from bundesliga_news import article_text, fetch_news
 from lineups import fetch_lineups
 
 ROOT = Path(__file__).resolve().parents[1]
+# Local opt-in. The file is never part of a package or the repository.
+FULL_TEXTS = (ROOT/'volltexte.local.txt').exists()
 SOURCES = {
     'market': 'https://kickbased.de/kickbase-marktwerte/',
     'medical': 'https://www.ligainsider.de/bundesliga/verletzte-und-gesperrte-spieler/',
@@ -80,6 +82,8 @@ def setup(db):
         source TEXT, day TEXT, checked TEXT, payload TEXT NOT NULL, PRIMARY KEY(source,day));
       CREATE TABLE IF NOT EXISTS player_news(
         profile TEXT PRIMARY KEY, checked TEXT NOT NULL, items TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS news_texts(
+        path TEXT PRIMARY KEY, body TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS runs(
         checked TEXT, source TEXT, error TEXT, PRIMARY KEY(checked,source));
     ''')
@@ -272,6 +276,47 @@ def news(db, players, profiles, now):
                 failed=len(failures), unmapped=len(players)-len(rows))
 
 
+def opening(parts, size=300):
+    """First paragraph only, cut at a word boundary."""
+    text = next((part for part in parts if not part.startswith('# ')), '')
+    if len(text) > size:
+        text = text[:size].rsplit(' ', 1)[0].rstrip(' ,;:–') + ' …'
+    return [text] if text else []
+
+
+def story_texts(db, state, limit=30, full=False):
+    """Opening of listed LigaInsider stories; newest first, each story fetched once.
+
+    Complete texts are never stored unless this computer opted in locally.
+    """
+    stories = {}
+    for item in (state['headlines']['data'] or {}).get('items', []):
+        if item['source'] == 'LigaInsider':
+            stories[item['url'].removeprefix(SOURCES['news'])] = item['published']
+    for row in (state['news']['data'] or {}).get('rows', {}).values():
+        for item in row['items']:
+            stories.setdefault(item['path'], item['published'])
+    texts = {path: json.loads(body) for path, body in db.execute('SELECT path,body FROM news_texts')}
+    newest = sorted((path for path in stories if ARTICLE.fullmatch(path)),
+                    key=lambda path: dt.datetime.fromisoformat(stories[path]), reverse=True)
+    deadline, errors = time.monotonic()+45, 0
+    for path in [path for path in newest if path not in texts][:limit]:
+        if time.monotonic() >= deadline or errors >= 3:
+            break
+        try:
+            parts = article_text(news_page(path))
+            texts[path] = parts if full else opening(parts)
+        except (OSError, ValueError) as exc:
+            errors = 3 if isinstance(exc, HTTPError) and exc.code in (403, 429) else errors+1
+            continue
+        with db:
+            db.execute('INSERT OR REPLACE INTO news_texts VALUES(?,?)', (path, json.dumps(texts[path], ensure_ascii=False)))
+    if state['headlines']['data'] and state['news']['data']:
+        with db:
+            db.executemany('DELETE FROM news_texts WHERE path=?', [(path,) for path in texts if path not in stories])
+    return {path: texts[path] for path in newest if texts.get(path)}
+
+
 def medical(html, players, now):
     soup = BeautifulSoup(html, 'html.parser')
     known = {}
@@ -441,7 +486,7 @@ def refresh():
             if key=='market' and '--launch' in sys.argv and state[key]['data'] and not previous:
                 # A first launch can use prices and points while the news readers finish.
                 publish(ROOT/'daily.local.js',dict(at=now.isoformat(),**state))
-        publish(ROOT/'daily.local.js',dict(at=now.isoformat(),**state))
+        publish(ROOT/'daily.local.js',dict(at=now.isoformat(),fullTexts=FULL_TEXTS,texts=story_texts(db,state,full=FULL_TEXTS),**state))
         for key,item in state.items():
             data=item['data'] or {}
             print(key,item['error'] or 'OK',data.get('asOf','–'),len(data.get('rows',data.get('games',data.get('items',[])))),

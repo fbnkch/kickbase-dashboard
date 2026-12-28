@@ -150,7 +150,7 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
     const lineup=best.players.slice().sort((a,b)=>order.indexOf(a.pos)-order.indexOf(b.pos)||b.weighted-a.weighted);
     $('eleven').innerHTML=`<div class="pair resultTitle"><h3>Deine Elf im ${best.formation}</h3><span><b>${number(best.xp,1)}</b> xPts / ST</span></div>
       <div class="pair spend"><span>${euro(best.cost)} gesamt${best.bench.length?' inkl. Bank ('+best.bench.length+')':''}</span><span>${euro(budget-reserve-best.cost)} übrig</span></div>
-      <button id="xiTake">Elf aufs Spielfeld übernehmen ↗</button>
+      <button id="xiTake">Elf aufs Spielfeld übernehmen</button>
       <small class="totalPremium">Gegenüber Marktwert <b class="${extra>0?'warn':'positive'}">${extra>0?'+':''}${euro(extra)}</b></small>
       <div class="pickHeading pickCells"><span>Spieler</span><span>Gebot in M</span><span>Start</span><span title="Anteil der Einsätze mit mindestens 50 Punkten">50+</span><span>xPts</span><span>Pro Mio.</span></div>
       ${lineup.map(p=>{
@@ -160,7 +160,7 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
         const tag=held.has(p.slug)?'<span class="accent">Startkader</span>':i>=0?'<span class="accent">Fix</span>':'';
         return `<div class="pickRow"><button class="pickCells" data-player="${p.slug}">${name(p,position(p)+' '+tag+(status?` <span class="warn">${status}</span>`:''))}
           <span title="Marktwert ${euro(p.price)}, Gebot ${euro(price)}">${number(price/1e6,2)}${price!==p.price?`<small class="bidDelta">${price>p.price?'+':''}${number((price-p.price)/1e6,2)}</small>`:''}</span><span>${pct(p.start)}</span><span>${pct(p.rates[1])}</span><b>${number(p.weighted,0)}</b><b class="${p.weighted>0?'positive':''}">${number(p.weighted*1e6/price)}</b></button>
-          ${i<0?`<button class="exclude" data-exclude="${p.slug}" aria-label="${safe(p.name)} ersetzen">×</button>`:''}</div>`;
+          ${i<0?`<button class="exclude" data-exclude="${p.slug}" aria-label="${safe(p.name)} ersetzen"><i class="ico ico-x" aria-hidden="true"></i></button>`:''}</div>`;
       }).join('')}
       <small class="planFoot">Startchance an ST ${first}, 50+ = Einsätze mit mindestens 50 Punkten, xPts pro Spieltag</small>`;
   }
@@ -189,7 +189,7 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
           <span class="${p.change===0?'flat':''}">${difference(p.change)}${rate?'<small>'+difference(rate)+' %</small>':''}</span>
           <span class="${p.week===0?'flat':''}">${difference(p.week)}</span>
           <span>${number(p.mean)}</span><span>${number(p.adjusted)}</span></button>
-          <button class="watch" data-watch="${p.slug}" aria-label="${safe(p.name)} merken" aria-pressed="${watch.has(p.slug)}">${watch.has(p.slug)?'★':'☆'}</button></div>`;
+          <button class="watch" data-watch="${p.slug}" aria-label="${safe(p.name)} merken" aria-pressed="${watch.has(p.slug)}"><i class="ico ico-star" aria-hidden="true"></i></button></div>`;
       }).join('')||'<p class="planMessage">Keine passenden Spieler.</p>');
     $('tradeMore').hidden=rows.length<=tradingLimit;
   }
@@ -236,7 +236,7 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
     const back=$('profile').querySelector('.back');
     back.id='backToSelection';
     back.className='origin';
-    back.textContent=origin==='lineup'?'‹ Aufstellung':market?'‹ Trading':origin==='club'?'‹ Kader':'‹ Kaderplan';
+    back.innerHTML='<i class="ico ico-back" aria-hidden="true"></i>'+(origin==='lineup'?'Aufstellung':market?'Trading':origin==='club'?'Kader':'Kaderplan');
     back.setAttribute('aria-label',origin==='lineup'?'Zurück zur Aufstellung':market?'Zurück zum Trading':origin==='club'?'Zurück zum Kader':'Zurück zum Kaderplan');
     back.onclick=()=>{
       if(history.state?.profileFrom===returnHash){history.back();return}

@@ -41,7 +41,7 @@ function createPointsRadar({$,number,safe,crest,portrait}){
   function identity(p){
     return `<div class="radarPlayer">${portrait(p)}<span>${safe(p.name)}<small>${safe(p.club)}, ${p.apps} Sp.${actions?', '+number(p.minutes,0)+' Min.':''}</small></span></div>`;
   }
-  const remove='<button id="radarRemove" aria-label="Vergleich entfernen">×</button>';
+  const remove='<button id="radarRemove" aria-label="Vergleich entfernen"><i class="ico ico-x" aria-hidden="true"></i></button>';
   function sources(profiles){
     const labels={total:'Ø Pkt.',raw:'Roh',goals:'Tore ≈',assists:'Vorlagen ≈',rest:'Rest ≈'};
     return profiles.map(({p},i)=>{

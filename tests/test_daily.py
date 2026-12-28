@@ -84,6 +84,33 @@ class DailyTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 daily.news(db,[PLAYER],profiles,NOW)
 
+    def test_story_texts_load_once_newest_first_and_stop_when_blocked(self):
+        db=sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        daily.setup(db)
+        def item(n):
+            return dict(path=f'/test_123/fit-{n}/',published=f'2026-12-{n}T12:00:00+01:00')
+        state=dict(headlines=dict(data=dict(items=[dict(item(16),source='LigaInsider',url='https://www.ligainsider.de/test_123/fit-16/'),
+                                                   dict(source='kicker',url='https://www.kicker.de/a',published=NOW.isoformat())])),
+                   news=dict(data=dict(rows=dict(test=dict(items=[item(14),item(15)])))))
+        page='<div class="news_content_holder"><p>Text</p></div>'
+        with patch.object(daily,'news_page',return_value=page) as call:
+            self.assertEqual(list(daily.story_texts(db,state,2)),['/test_123/fit-16/','/test_123/fit-15/'])
+            self.assertEqual(call.call_count,2)
+        long='<div class="news_content_holder"><h3>Titel</h3><p>'+'Wort '*100+'</p><p>Mehr</p></div>'
+        parts=daily.article_text(long)
+        self.assertEqual(len(daily.opening(parts)),1)
+        self.assertLess(len(daily.opening(parts)[0]),303)
+        self.assertNotIn('Mehr',daily.opening(parts)[0])
+        denied=daily.HTTPError('u',403,'x',{},None)
+        with patch.object(daily,'news_page',side_effect=denied) as call:
+            self.assertEqual(len(daily.story_texts(db,state)),2)
+            self.assertEqual(call.call_count,1)
+        state['headlines']['data']['items']=[]
+        with patch.object(daily,'news_page',return_value=page):
+            self.assertEqual(list(daily.story_texts(db,state)),['/test_123/fit-15/','/test_123/fit-14/'])
+        self.assertEqual(db.execute('SELECT count(*) FROM news_texts').fetchone()[0],2)
+
     def test_partial_news_failure_publishes_cache_but_requests_a_retry(self):
         db=sqlite3.connect(':memory:')
         self.addCleanup(db.close)

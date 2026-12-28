@@ -70,7 +70,7 @@ const Daily=(()=>{
         const extra=data.unmapped?', '+data.unmapped+' ohne Zuordnung':'';
         value.textContent=date(data.asOf,true)+', '+note+extra;
         if(data.missing){
-          value.textContent+=' · '+data.missing+(data.missing===1?' Preis fehlt':' Preise fehlen');
+          value.textContent+=', '+data.missing+(data.missing===1?' Preis fehlt':' Preise fehlen');
           if(key==='market'&&missingPrices.length>0&&missingPrices.length<=3)value.textContent+=' ('+missingPrices.join(', ')+')';
         }
         if(key==='market')value.textContent+=', geprüft '+date(source.checked,true);
@@ -94,13 +94,13 @@ const Daily=(()=>{
       const label=document.createElement('dt'),value=document.createElement('dd');
       label.textContent=league.name;
       const [day,clock]=league.stamp.split(' ');
-      value.textContent=day.split('-').reverse().join('.')+', '+clock+' Uhr · '+league.squad.length+' Spieler · '+league.market.length+' Angebote';
+      value.textContent=day.split('-').reverse().join('.')+', '+clock+' Uhr, '+league.squad.length+' Spieler, '+league.market.length+' Angebote';
       const failed=privateData.sync?.failed?.includes(league.id);
       if(failed||Date.now()-Date.parse(league.stamp.replace(' ','T'))>24*3600000){
         failures.push(league.name);
         value.className='warn';
         const issue=privateData.sync?.issues?.[league.id];
-        value.textContent+=failed?' · '+(issue||'Abgleich fehlgeschlagen'):', älter als 24 Stunden';
+        value.textContent+=failed?', '+(issue||'Abgleich fehlgeschlagen'):', älter als 24 Stunden';
       }
       list.append(label,value);
     }
@@ -110,12 +110,12 @@ const Daily=(()=>{
       label.textContent='Kickbase';
       value.className='warn';
       value.textContent=privateData.sync.failed.includes('anmeldung')?'Melde dich beim nächsten Abgleich im Kickbase-Fenster an.':
-        [...new Set(Object.values(privateData.sync.issues||{}))].join(' · ')||'Liga nicht eindeutig zugeordnet oder unvollständig geladen.';
+        [...new Set(Object.values(privateData.sync.issues||{}))].join(', ')||'Liga nicht eindeutig zugeordnet oder unvollständig geladen.';
       list.append(label,value);
     }
     summary.textContent='Datencheck';
     if(failures.length){
-      summary.textContent+=' · '+failures.length+(failures.length===1?' Hinweis':' Hinweise');
+      summary.textContent+=', '+failures.length+(failures.length===1?' Hinweis':' Hinweise');
       summary.title=failures.join(', ');
       summary.classList.add(list.querySelector('.warn')?'warn':'partial');
     }
@@ -124,5 +124,5 @@ const Daily=(()=>{
     document.getElementById('finals').textContent='ST '+last+', '+scores.map(g=>g.home+' '+g.hg+'∶'+g.ag+' '+g.away).join(', ');
   }
   status();
-  return {roster,live,newsFor,headlines:feed?.headlines,lineups:feed?.lineups,articles,articlesLoaded:!!articles,newsError:!!feed?.news?.error&&feed.news.checked!==feed.at,news:{...teamNews,signals},marketDate,medicalDate,games,closed};
+  return {roster,live,newsFor,headlines:feed?.headlines,lineups:feed?.lineups,articles,texts:feed?.texts||{},fullTexts:!!feed?.fullTexts,articlesLoaded:!!articles,newsError:!!feed?.news?.error&&feed.news.checked!==feed.at,news:{...teamNews,signals},marketDate,medicalDate,games,closed};
 })();

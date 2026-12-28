@@ -1,21 +1,21 @@
 #desktopDock{display:grid;grid-template-columns:1fr auto;align-items:start;position:relative;min-width:0}
-#desktopDock #updates{grid-area:1/1/2/3;padding:6px 0;min-width:0}
-#desktopDock #updates summary{width:fit-content;display:flex;align-items:center;gap:8px;min-height:34px;font-size:12px;cursor:pointer}
-#updates summary::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green,#20dc88)}
-#updates summary.warn::before{background:currentColor}
+#desktopDock #updates{grid-area:1/1/2/3;padding:8px 0;min-width:0}
+#desktopDock #updates summary{width:fit-content;display:flex;align-items:center;gap:8px;min-height:36px;font-size:13px;cursor:pointer}
+#updates summary::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green)}
+#updates summary.warn::before{background:var(--red)}
 #updates summary::after{content:'';display:inline-block;width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-1px) rotate(45deg)}
 #updates[open] summary::after{transform:translateY(1px) rotate(225deg)}
 #updates summary:hover{color:var(--white)}
-#updates dl{grid-template-columns:minmax(90px,min(32%,220px)) minmax(0,1fr);gap:0 12px}
-#updates dt,#updates dd{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#updates dl{grid-template-columns:minmax(90px,min(32%,200px)) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+#updates dt,#updates dd{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 #updates dd.warn,#syncState.warn{color:var(--red)}
 #desktopActions,#syncOptions{display:flex;align-items:center;gap:4px}
-#desktopActions{grid-area:1/2/2/3;z-index:1;align-self:start;padding:6px 0;justify-self:end}
-#desktopDock :is(#desktopActions,#syncOptions) button{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;min-width:32px;background:transparent;color:var(--sub);border:0;border-radius:5px;font:500 12px/1.2 var(--type);padding:0 7px}
-#desktopDock :is(#desktopActions,#syncOptions) button:hover:not(:disabled){background:var(--raised);color:white}
+#desktopActions{grid-area:1/2/2/3;z-index:1;align-self:start;padding:8px 0;justify-self:end}
+#desktopDock :is(#desktopActions,#syncOptions) button{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;min-width:34px;background:transparent;color:var(--sub);border:0;border-radius:var(--rs);font:500 13px/1.2 var(--type);padding:0 7px}
+#desktopDock :is(#desktopActions,#syncOptions) button:hover:not(:disabled){background:var(--raised);color:var(--white)}
 #desktopDock :is(#desktopActions,#syncOptions) button:disabled{opacity:.42;cursor:default}
-#desktopDock #desktopActions #updateLeagues{color:var(--green);background:var(--raised);padding:0 12px;margin:0 5px}
-#desktopDock #desktopActions #updateLeagues:hover:not(:disabled){background:#303033}
+#desktopDock #desktopActions #updateLeagues{color:var(--bg);background:var(--white);font-weight:600;padding:0 14px;margin:0 6px}
+#desktopDock #desktopActions #updateLeagues:hover:not(:disabled){background:#fff;color:var(--bg)}
 #desktopActions svg{width:17px;height:17px}
 #syncState{color:var(--sub);font-size:12px;margin-right:10px}
 #syncOptions{flex-wrap:wrap;margin-top:8px;gap:8px}
@@ -40,5 +40,5 @@
   #desktopDock #desktopActions #updateLeagues{padding:0 7px;margin:0}
 }
 
-#updates .partial{color:#eac379}
-#updates summary.partial::before{background:currentColor}
+#updates summary.partial::before{background:var(--amber)}
+#updates dd.partial{color:var(--amber)}

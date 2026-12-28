@@ -4,48 +4,48 @@
 .newsFilters,.lineupControls,.lineupLayout,.lineupSide,.lineupStrip,.leagueGraph,.squadLine,.forecastField{display:grid}
 .newsFilters{grid-template-columns:minmax(170px,2fr) minmax(145px,1fr) minmax(145px,1fr) auto;gap:10px;margin:18px 0}
 .newsFilters :is(input,select),.lineupControls select{font-size:13px;width:100%;min-height:40px}
-#newsSearch{background:var(--raised);border-radius:4px;padding:0 12px}
+#newsSearch{background:var(--raised);border-radius:var(--rs);padding:0 12px}
 #newsSearch::placeholder{color:var(--sub)}
-#newsTeam,#lineupNews{color:var(--green);font-size:13px;min-height:34px;padding-inline:6px}
+#newsTeam,#lineupNews{color:var(--white);font-size:13px;font-weight:500;min-height:34px;padding-inline:12px;background:var(--raised);border-radius:var(--rs)}
 #newsNotice{font-size:13px;color:var(--sub)}
 #newsNotice:not(:empty){margin:12px 0}
-.leagueStory{display:flex;align-items:center;text-decoration:none;gap:16px;padding:16px 10px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.leagueStory{display:flex;align-items:center;text-decoration:none;gap:16px;padding:14px 10px;border-bottom:1px solid var(--line);font-size:15px;font-weight:500;overflow-wrap:anywhere}
 .leagueStory small{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:4px;font-size:12px}
 .leagueStory small b{color:var(--white);font-weight:500}
-.leagueStory:hover,.leagueStory:focus-visible,#lineupOptions button:hover{background:var(--raised);color:white}
+.leagueStory:hover,.leagueStory:focus-visible,#lineupOptions button:hover{background:var(--hover);color:var(--white);border-radius:var(--rs)}
 .newsBadge{flex:none;width:36px;display:grid;place-items:center}
 .newsBadge .crest{object-fit:contain}
 body:has(#newsList .crest) .newsBadge:empty{visibility:hidden}
 body:not(:has(#newsList .crest)) .newsBadge{display:none}
 .pointTrend{display:flex;align-items:end;gap:2px;height:7px}
-.pointTrend i{width:7px;height:2px;background:#95aba9}
-.pointTrend .trend1{height:3px;background:#fd7753}
-.pointTrend .trend2{height:4px;background:#f9b679}
+.pointTrend i{width:6px;height:2px;border-radius:1px;background:#e9f3ec66}
+.pointTrend .trend1{height:3px;background:var(--red)}
+.pointTrend .trend2{height:4px;background:var(--amber)}
 .pointTrend .trend3{height:5px;background:#e6e9e9}
-.pointTrend .trend4{height:6px;background:#7ad69c}
+.pointTrend .trend4{height:6px;background:var(--green)}
 .pointTrend .trend5{height:7px;background:var(--green)}
 #lineupOptions>div{display:flex;gap:10px;justify-content:space-between;align-items:center;min-height:42px;font-size:13px;border-bottom:1px solid var(--line)}
 #lineupOptions small{text-align:right}
 #lineupOptions>small{text-align:left}
 #lineupOptions button small{min-width:0}
 .launchIcon{color:var(--sub);margin-left:auto;font-size:16px}
-#newsMore{display:block;margin:20px auto;background:var(--raised);border-radius:4px;padding:12px 24px}
+#newsMore{display:block;margin:20px auto;background:var(--raised);border-radius:var(--rs);padding:12px 24px}
 #teams.lineupOpen{display:block}
 .lineupOpen .teamBoard>:not(.poolTitle,.views){display:none}
-.lineupControls{grid-template-columns: minmax(155px,220px) minmax(0,1fr) minmax(150px,195px);align-items:center;gap:16px;margin-bottom:14px}
+.lineupControls{grid-template-columns:minmax(155px,220px) minmax(0,1fr) minmax(150px,195px);align-items:center;gap:16px;margin-bottom:14px}
 #lineupFixture,.pitchHeading,#lineupCredit,.resultCounts,#lineupOptions button{display:flex;align-items:center;gap:9px}
 #lineupFixture{font-size:13px;flex-wrap:wrap}
 #lineupFixture .crest{width:24px;height:24px;object-fit:contain}
 #lineupFixture small{margin-left:5px}
-.lineupLayout{grid-template-columns:minmax(0,1.52fr) minmax(330px,1fr);align-items:start;gap:var(--edge,24px)}
+.lineupLayout{grid-template-columns:minmax(0,1.52fr) minmax(330px,1fr);align-items:start;gap:20px}
 .lineupLayout>*,.lineupSide>*{min-width:0}
-#lineupPitch{border-radius:8px;overflow:hidden;background:#142b29}
+#lineupPitch{border-radius:var(--r);overflow:hidden;background:var(--panel)}
 #lineupPitch>p{padding:50px 18px;text-align:center}
-.pitchHeading{justify-content:space-between;padding:12px 20px;background:#1a3230}
-.pitchHeading h2,.lineupSide h3,#lineupOptions h3{font-size:16px;letter-spacing:-.01em}
-.pitchHeading span{color:#bbd7cd;font-size:13px;font-weight:500}
-.forecastField{position:relative;isolation:isolate;grid-auto-rows:minmax(104px,1fr);padding:14px 2% 12px;min-height:clamp(460px,100dvh - 336px,700px)}
-.pitchLines{position:absolute;inset:0 6%;z-index:-1;overflow:hidden;pointer-events:none;color:#31504d;border-inline:1px solid currentColor}
+.pitchHeading{justify-content:space-between;padding:16px 20px}
+.pitchHeading h2,.lineupSide h3,#lineupOptions h3{font-size:16px}
+.pitchHeading span{color:var(--sub);font-size:14px;font-weight:500}
+.forecastField{position:relative;isolation:isolate;grid-auto-rows:minmax(104px,1fr);padding:14px 2% 12px;min-height:clamp(460px,100dvh - 336px,700px);margin:0 12px 12px;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(180deg,var(--turf) 0 8.333%,var(--turf2) 8.333% 16.666%)}
+.pitchLines{position:absolute;inset:0 6%;z-index:-1;overflow:hidden;pointer-events:none;color:var(--chalk);border-inline:1px solid currentColor}
 .pitchLines:before,.pitchLines:after,.pitchLines i,.pitchLines i:before,.pitchLines i:after{content:"";position:absolute;left:50%;transform:translateX(-50%);border:1px solid currentColor}
 .pitchLines:before,.pitchLines:after{width:48%;height:15%}
 .pitchLines:before{top:-1px}
@@ -55,32 +55,32 @@ body:not(:has(#newsList .crest)) .newsBadge{display:none}
 .pitchLines i:after{width:4px;height:4px;transform:translate(-50%,-50%);background:currentColor;border-radius:50%}
 .squadLine{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;justify-items:center}
 .squadLine button{transform:translateY(calc(var(--offset)*10px));display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:4px 0}
-.squadLine button:hover .pitchName,.squadLine button:focus-visible .pitchName{color:var(--green);text-decoration:underline}
+.squadLine button:hover .pitchName,.squadLine button:focus-visible .pitchName{color:var(--accent);text-decoration:underline}
 .pitchPortrait{position:relative;display:block}
-#lineupPitch .portrait{width:clamp(50px,4.7vw,72px);height:clamp(50px,4.7vw,72px);display:grid;place-items:center;border-radius:50%;background:#2c4945;overflow:hidden;font:400 22px/1 var(--display)}
+#lineupPitch .portrait{width:clamp(50px,4.7vw,72px);height:clamp(50px,4.7vw,72px);display:grid;place-items:center;border-radius:50%;background:#e9f3ec24;overflow:hidden;font:600 18px/1 var(--type);font-stretch:var(--wide)}
 #lineupPitch .portrait img{width:100%;height:100%;object-fit:cover;object-position:top}
-.pitchPortrait b{position:absolute;top:0;left:74%;padding:3px 5px;background:#ddf0e9;color:#122724;border-radius:4px;font-size:12px;font-weight:600;line-height:1.15}
+.pitchPortrait b{position:absolute;top:0;left:74%;padding:3px 5px;background:var(--plate);color:var(--white);border-radius:4px;font-size:12px;font-weight:600;line-height:1.15}
 .pitchName{font-size:13px;font-weight:500;text-align:center;line-height:1.2;overflow-wrap:anywhere}
-#lineupCredit{justify-content:space-between;flex-wrap:wrap;font-size:11px;color:var(--sub);margin:10px 0 16px}
+#lineupCredit{justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:10px 0 16px}
 #lineupCredit a{color:var(--white);margin-right:5px}
-#lineupOptions h3{margin:18px 0 6px}
+#lineupOptions h3{margin:20px 0 6px}
 #lineupOptions button{width:100%;min-height:42px;border-bottom:1px solid var(--line);font-size:13px;justify-content:space-between;text-align:left}
 .lineupSide{gap:16px}
-.lineupSide>section{padding:18px;background:var(--panel);border-radius:8px}
+.lineupSide>section{padding:18px;background:var(--panel);border-radius:var(--r)}
 .lineupSide>section:empty{display:none}
 .lineupStrip{grid-auto-flow:column;grid-auto-columns:1fr;margin-top:16px;gap:6px}
-.lineupStrip>div{display:grid;justify-items:center;gap:6px;font-size:11px;white-space:nowrap}
-.lineupStrip small,.resultColumn small{font-size:11px}
-.lineupStrip b{color:var(--level);font:400 22px/1 var(--display)}
+.lineupStrip>div{display:grid;justify-items:center;gap:6px;font-size:12px;white-space:nowrap}
+.lineupStrip small,.resultColumn small{font-size:12px}
+.lineupStrip b{color:var(--level);font:600 18px/1 var(--type);font-stretch:var(--wide)}
 .lineupStrip .crest{width:28px;height:28px;object-fit:contain}
 .resultCounts{font-size:12px}
 .leagueGraph{position:relative;grid-template-columns:repeat(var(--results),minmax(0,1fr));margin-top:16px}
-.leagueGraph svg{position:absolute;width:100%;height:92px;fill:none;stroke:#879995;stroke-width:1.5}
-.resultColumn{text-align:center;display:grid;position:relative;padding-top:100px;gap:3px;font-size:10px;color:var(--sub)}
-.resultColumn b{font-size:11px;color:var(--white);font-weight:500}
-.graphPoint{position:absolute;display:grid;place-items:center;width:22px;height:22px;left:50%;transform:translate(-50%,-50%);background:var(--panel);font-weight:600;font-size:11px;border:1px solid currentColor;border-radius:4px}
+.leagueGraph svg{position:absolute;width:100%;height:92px;fill:none;stroke:var(--rule);stroke-width:1.5}
+.resultColumn{text-align:center;display:grid;position:relative;padding-top:100px;gap:3px;font-size:12px;color:var(--sub)}
+.resultColumn b{font-size:12px;color:var(--white);font-weight:500}
+.graphPoint{position:absolute;display:grid;place-items:center;width:22px;height:22px;left:50%;transform:translate(-50%,-50%);background:var(--panel);font-weight:600;font-size:12px;border:1px solid currentColor;border-radius:4px}
 #lineupStories .leagueStory{font-size:13px;padding:12px 0;gap:6px}
-#lineupStories .leagueStory small{font-size:11px}
+#lineupStories .leagueStory small{font-size:12px}
 #lineupStories .leagueStory:last-child{border-bottom:0;padding-bottom:0}
 #lineupStories>small{margin-top:12px}
 @media(min-width:980px) and (max-width:1180px){
@@ -114,12 +114,12 @@ body:not(:has(#newsList .crest)) .newsBadge{display:none}
   .pitchName{font-size:11px}
   .pointTrend i{width:6px}
   .squadLine button{gap:3px;transform:translateY(calc(var(--offset)*6px))}
-  .pitchPortrait b{font-size:10px;left:62%;padding:2px 3px}
+  .pitchPortrait b{font-size:11px;left:62%;padding:2px 3px}
   .lineupSide>section,.pitchHeading{padding:13px}
-  .lineupStrip>div{font-size:10px}
+  .lineupStrip>div{font-size:11px}
   .lineupStrip .crest{width:23px;height:23px}
   .pitchHeading h2,.lineupSide h3,#lineupOptions h3{font-size:15px}
-  body:not(.kcApp) #bundesligaNews{padding-inline:12px}
+  
   .kcApp .top .sections{gap:14px}
   .kcApp .top .sections button{font-size:12px}
 }
@@ -132,12 +132,28 @@ body:not(:has(#newsList .crest)) .newsBadge{display:none}
 }
 @media(max-width:360px){
   .kcApp .top .sections{gap:4px}
-  .pitchPortrait b{left:54%;font-size:9px}
+  .pitchPortrait b{left:54%;font-size:11px}
   .squadLine button{padding-inline:1px}
   .lineupSide>section{padding:10px}
-  .pitchName{font-size:10px}
-  .resultColumn{font-size:9px}
+  .pitchName{font-size:11px}
+  .resultColumn{font-size:11px}
   #teams .views{gap:16px}
   .lineupStrip{gap:3px}
-  .lineupStrip>div{font-size:9px}
+  .lineupStrip>div{font-size:11px}
 }
+.lineupOpen .teamBoard{background:none;padding:0}
+.lineupOpen .teamBoard .views{margin-bottom:0}
+#lineupPanel{margin-top:16px}
+.newsFilters:has(#newsTeam[hidden]){grid-template-columns:minmax(170px,2fr) minmax(145px,1fr) minmax(145px,1fr)}
+@media(max-width:680px){.newsFilters:has(#newsTeam[hidden]){grid-template-columns:1fr 1fr}}
+.leagueStory{width:100%;text-align:left;color:var(--white)}
+#newsReader .drawerContent{max-width:68ch;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+#newsReader h2{font-size:28px;line-height:1.2;margin:8px 0 20px;text-wrap:balance}
+#newsReader h3{font-size:18px;line-height:1.3;margin:28px 0 8px}
+#newsReader p{margin:0 0 16px}
+#newsReader .readerMeta{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--sub)}
+.readerMeta .crest{width:24px;height:24px;object-fit:contain}
+.readerMeta b{margin-right:4px;font-weight:500;color:var(--white)}
+#newsReader .drawerNote{font-size:13px}
+.readerSource{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:8px;padding:0 14px;border-radius:var(--rs);background:var(--raised);color:var(--white);font-size:14px;font-weight:500;text-decoration:none}
+.readerSource:hover{background:var(--selected)}

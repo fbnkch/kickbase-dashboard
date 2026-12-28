@@ -37,6 +37,14 @@ class BundesligaNewsTest(unittest.TestCase):
         result.geturl = lambda: url
         return result
 
+    def test_article_text_keeps_story_and_headings_only(self):
+        html = '''<p>Menü</p><div class="news_content_holder"><div class="news_banner_info"><p>Gemeldet von</p></div>
+          <div><p>Nach <a>BILD</a>-Informationen fit.</p></div><div></div><h3>Aus&shy;blick</h3><ul><li><p>Bereit</p></li></ul>
+          <div class="quelle"><p>Quelle</p></div></div><p>Werbung</p>'''
+        self.assertEqual(bundesliga_news.article_text(html), ['Nach BILD-Informationen fit.', '# Ausblick', 'Bereit'])
+        with self.assertRaises(ValueError):
+            bundesliga_news.article_text('<html>Fehler</html>')
+
     @patch('urllib.request.urlopen')
     def test_combines_all_clubs_and_league_news_with_exact_dates(self, get):
         get.side_effect = self.response

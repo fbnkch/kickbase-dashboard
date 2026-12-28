@@ -1,4 +1,6 @@
-﻿"""Public league-wide headlines; article bodies and images are never retained.
+﻿"""Public league-wide headlines. Article texts stay on this computer, images are never retained.
+
+kicker refuses article requests, so only the teaser from its own feed is used.
 
 LigaInsider's overview covers all clubs and general league stories. Its relative
 ages are unsuitable for ordering: retrieve only exact publication metadata for
@@ -114,12 +116,30 @@ def _kicker(now):
             item = dict(title=title, url=urlunsplit((url.scheme, url.netloc, url.path, '', '')),
                         club=_club([c.text or '' for c in entry.findall('category')]),
                         published=_published(published.isoformat(), now), source='kicker')
+            teaser = _title(BeautifulSoup(entry.findtext('description') or '', 'html.parser').get_text(' '))
+            if teaser:
+                item['teaser'] = teaser[:2000]
             items[item['url']] = item
         except (ValueError, TypeError, OverflowError):
             continue
     if not items:
         raise ValueError('kicker-Feed enthält keine gültigen Meldungen')
     return list(items.values()), 0
+
+
+def article_text(html):
+    """Paragraphs of a LigaInsider story. Headings start with '# '."""
+    body = BeautifulSoup(html, 'html.parser').select_one('.news_content_holder')
+    if not body:
+        raise ValueError('Artikeltext fehlt')
+    parts = []
+    for node in body.find_all(['h2', 'h3', 'h4', 'p', 'li']):
+        if node.find_parent(['p', 'li', 'script', 'style']) or node.find_parent(class_=['news_banner_info', 'quelle']):
+            continue
+        text = _title(node.get_text(''))
+        if text:
+            parts.append(('# ' if node.name.startswith('h') else '') + text)
+    return parts
 
 
 def fetch_news(now, previous=()):

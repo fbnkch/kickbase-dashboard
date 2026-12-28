@@ -4,121 +4,120 @@
 .planHeading{gap:20px;flex-wrap:wrap;margin:8px 0 16px}
 .planHeading .roomToggle{min-width:215px}
 .planHeading>small{margin-left:auto;text-align:right}
-.planHeading button:hover{color:var(--green)}
+.planHeading button:hover{color:var(--accent)}
 #xi{display:grid;grid-template-columns:1.16fr 1fr;align-items:start;gap:14px;--xiHeight:clamp(485px,calc(100dvh - 295px),710px)}
 .xiLeft,.xiRight,.xiAccount,#xiPicker{min-width:0}
-.xiLeft,.xiAccount,#xiPicker,#xiDialog{background:var(--panel);border-radius:5px;padding:18px}
+.xiLeft,.xiAccount,#xiPicker{background:var(--panel);border-radius:var(--r);padding:20px}
 .xiRight{display:flex;flex-direction:column;gap:12px}
 .xiToolbar{margin-bottom:14px;gap:9px}
 .xiToolbar select{font:500 15px/1.3 var(--type);min-width:95px;background-color:var(--raised);cursor:pointer}
 .xiToolbar select option{font:400 15px var(--type)}
 #xiCount{margin-right:auto;white-space:nowrap;font-size:12px;color:var(--sub)}
-.xiToolbar button,#xiTake,#xiSettings,#xiSaveSettings,#xiRemove{font:500 12px var(--type);padding:9px 13px;border-radius:3px;background:#303030;border:1px solid #444}
-.xiToolbar button:enabled:hover,#xiSettings:hover,#xiTake:hover{border-color:var(--green)}
-#xiSettings,#xiTake{color:var(--white);border-color:var(--line);background:transparent}
-#xiSettings{font-size:11px;padding:6px 10px}
+.xiToolbar button,#xiTake,#xiSettings,#xiSaveSettings,#xiRemove{font:500 13px/1.2 var(--type);padding:9px 14px;border-radius:var(--rs);background:var(--raised);color:var(--white)}
+.xiToolbar button:enabled:hover,#xiSettings:hover,#xiTake:hover{background:var(--selected)}
+
+#xiSettings{padding:7px 12px}
 #xiTake{margin-bottom:6px}
-#xiFill,#xiSaveSettings,#xiSaveBid{background:var(--green);color:#111;border-color:transparent;font-weight:600}
-#xiFill:enabled:hover,#xiSaveSettings:hover{filter:brightness(1.1)}
+#xiFill,#xiSaveSettings,#xiSaveBid{background:var(--white);color:var(--bg);font-weight:600}
 #xi button:disabled{opacity:.42;cursor:default}
-#xiPitch{position:relative;isolation:isolate;overflow:hidden;height:var(--xiHeight);display:grid;grid-template-rows:repeat(4,1fr);padding:2% 2.5%;scroll-margin-top:10px;border-radius:4px;background:#205d49}
-#xiPitch:before{content:"";position:absolute;inset:2.6% 2.4%;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 620' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23e4fff5' stroke-width='1.8'%3E%3Cpath d='M0 310H600M152 0v92h296V0M226 0v34h148V0M152 620v-92h296v92M226 620v-34h148v34M246 92q54 54 108 0M246 528q54-54 108 0M0 14Q14 14 14 0M586 0q0 14 14 14M0 606q14 0 14 14M586 620q0-14 14-14'/%3E%3Ccircle cx='300' cy='310' r='73'/%3E%3C/g%3E%3Cg fill='%23e4fff5'%3E%3Ccircle cx='300' cy='310' r='3'/%3E%3Ccircle cx='300' cy='61' r='3'/%3E%3Ccircle cx='300' cy='559' r='3'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;border:2px solid #e4fff5;opacity:.38}
+#xiPitch{position:relative;isolation:isolate;overflow:hidden;height:var(--xiHeight);display:grid;grid-template-rows:repeat(4,1fr);padding:2% 2.5%;scroll-margin-top:10px;border-radius:10px;background:repeating-linear-gradient(180deg,var(--turf) 0 8.333%,var(--turf2) 8.333% 16.666%)}
+#xiPitch:before{content:"";position:absolute;inset:2.6% 2.4%;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 620' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23e4fff5' stroke-width='1.8'%3E%3Cpath d='M0 310H600M152 0v92h296V0M226 0v34h148V0M152 620v-92h296v92M226 620v-34h148v34M246 92q54 54 108 0M246 528q54-54 108 0M0 14Q14 14 14 0M586 0q0 14 14 14M0 606q14 0 14 14M586 620q0-14 14-14'/%3E%3Ccircle cx='300' cy='310' r='73'/%3E%3C/g%3E%3Cg fill='%23e4fff5'%3E%3Ccircle cx='300' cy='310' r='3'/%3E%3Ccircle cx='300' cy='61' r='3'/%3E%3Ccircle cx='300' cy='559' r='3'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;border:1.5px solid #e9f3ec;opacity:.28}
 .xiLine{display:grid;align-items:center;justify-items:center;grid-template-columns:repeat(var(--places),minmax(0,1fr));min-height:0;gap:4px;padding-inline:1%}
 .xiLine[style="--places:3"]{padding-inline:6%}
 .xiLine[style="--places:2"]{padding-inline:15%}
-.xiLine button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;min-width:0;max-width:100%;width:115px;padding:1px;border-radius:4px;font-size:12px}
-.xiLine .xiPlus{display:grid;place-items:center;background:#1556406e;color:#fff;width:clamp(45px,5vw,63px);aspect-ratio:1;border:1.5px dashed #e2fff3bb;border-radius:50%;font:400 30px/1 var(--type);padding-bottom:2px}
-.xiLine button strong{font:500 12px/1.3 var(--type);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;z-index:1;border-radius:3px;padding:3px 8px;background:#12392f;color:#fff;margin-top:-3px}
-.xiLine button:not([data-slug]) strong{margin-top:5px;font:600 10px/1.3 var(--type);letter-spacing:0}
-.xiLine button[aria-pressed=true] .xiPlus,.xiLine button:hover .xiPlus{background:#ecfff6;color:#0b563c;border-color:#153e32}
-.xiLine button[aria-pressed=true] strong,.xiLine button:hover strong{background:#fff;color:#161616}
+.xiLine button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;min-width:0;max-width:100%;width:115px;padding:1px;border-radius:var(--rs);font-size:12px}
+.xiLine .xiPlus{display:grid;place-items:center;color:var(--white);width:clamp(40px,3.6vw,50px);aspect-ratio:1;border:1px solid #e9f3ec59;border-radius:50%;font-size:18px}
+.xiLine button strong{font:500 12px/1.3 var(--type);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;z-index:1;border-radius:5px;padding:3px 8px;background:var(--plate);color:var(--white);margin-top:-3px}
+.xiLine button:not([data-slug]) strong{margin-top:4px;background:none;color:#d5e4da}
+.xiLine button[aria-pressed=true] .xiPlus,.xiLine button:hover .xiPlus{background:var(--white);color:var(--plate);border-color:var(--white)}
+.xiLine button[aria-pressed=true] strong,.xiLine button:hover strong{background:var(--white);color:var(--plate)}
 #xiPitch button:focus-visible{outline:2px solid white;outline-offset:1px}
 .xiFace{display:block;position:relative;width:min(95%,clamp(60px,calc(var(--xiHeight) * .13),86px))}
-#xi #xiPitch .portrait{width:100%;aspect-ratio:1;border-radius:0;background:transparent;color:#f3fff9;font-size:28px;filter:drop-shadow(0 3px 5px #0e4b3838)}
+#xi #xiPitch .portrait{width:100%;aspect-ratio:1;border-radius:0;background:none;color:var(--white);font-size:22px}
 #xiPitch .xiFace .crest{position:absolute;width:31%;height:auto;max-height:37%;right:-2%;bottom:4%;filter:drop-shadow(0 1px 2px #1235)}
-.xiLine button>small{color:white;background:#0b3529dd;margin-top:1px;padding:1px 5px;font-size:10px;border-radius:2px;white-space:nowrap}
+.xiLine button>small{color:#d5e4da;margin-top:2px;font-size:12px;white-space:nowrap}
 #xiStatus{color:var(--sub);font-size:12px;margin:12px 0 0;overflow-wrap:anywhere}
 #xiStatus:empty{display:none}
 #xiBench{flex-wrap:wrap;gap:6px;margin-top:10px}
 #xiBench small{margin-right:4px}
-#xiBench button{padding:6px 10px;border-radius:3px;font-size:12px;background:#313131}
-#xiBench button:hover{color:var(--green)}
+#xiBench button{padding:7px 12px;border-radius:var(--rs);font-size:13px;background:var(--raised)}
+#xiBench button:hover{color:var(--accent)}
 .xiAccount{padding:16px 19px}
 #xiBudget{scroll-margin:10px}
 .xiTotals{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:9px;margin:12px 0 10px}
 .xiTotals>div+div{padding-left:clamp(8px,1.3vw,24px)}
-.xiTotals small,.xiHeader,.xiCosts{font-size:11px;color:var(--sub)}
-.xiTotals b{font:400 clamp(22px,2.1vw,33px)/1.15 var(--display);text-transform:uppercase;display:block;margin-top:3px}
-.xiMeter{height:4px;background:#454545;margin-bottom:8px}
+.xiTotals small,.xiHeader,.xiCosts{font-size:12px;color:var(--sub)}
+.xiTotals b{font:600 clamp(18px,1.76vw,28px)/1.15 var(--type);font-stretch:var(--wide);display:block;margin-top:3px}
+.xiMeter{height:4px;border-radius:2px;background:var(--raised);margin-bottom:8px;overflow:hidden}
 .xiMeter i{display:block;height:100%}
-.xiCosts small{font-size:11px}
+.xiCosts small{font-size:12px}
 .xiCosts small+small{text-align:right}
 #xiPicker{display:flex;flex-direction:column;height:calc(var(--xiHeight) - 87px);min-height:535px}
 #xiSelected>div:first-child{min-height:28px}
-#xiSelected small{text-align:right;font-size:11px}
-.xiCurrent{margin:8px 0 0;padding:5px 9px;border-radius:3px;gap:8px;background:#303030;justify-content:space-between}
+#xiSelected small{text-align:right;font-size:12px}
+.xiCurrent{margin:8px 0 0;padding:8px 10px;border-radius:var(--rs);gap:8px;background:var(--raised);justify-content:space-between}
 .xiCurrent button{gap:7px;text-align:left;font-size:13px;font-weight:500;overflow-wrap:anywhere}
-.xiCurrent button:hover{color:var(--green)}
+.xiCurrent button:hover{color:var(--accent)}
 #xiSelected .xiCurrent small{text-align:left}
-#xiRemove{font-size:11px;color:#ff8b79;padding:7px 10px;flex:none}
-#xiRemove:hover{border-color:#ff8b79}
+#xiRemove{color:var(--red);flex:none;padding:7px 12px}
+#xiRemove:hover{background:var(--selected)}
 .xiSearchTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,32%);gap:8px;margin:12px 0 8px}
 #xiMatchups{margin:4px 0 3px}
 .xiRange{display:grid;grid-template-columns:auto 1fr 1fr 30px;align-items:center;gap:7px;color:var(--sub);font-size:12px;margin-bottom:3px}
 #xi .xiRange input{min-height:32px;min-width:0;padding:5px 9px;font-size:13px;font-variant-numeric:tabular-nums}
-#xiResetMarket{height:32px;font-size:21px;border-radius:4px}
+#xiResetMarket{height:32px;font-size:21px;border-radius:var(--rs)}
 #xiResetMarket:disabled{opacity:.35}
-#xiResetMarket:enabled:hover{background:var(--raised);color:var(--green)}
+#xiResetMarket:enabled:hover{background:var(--raised);color:var(--accent)}
 #xiSearch,#xiSort{font-size:13px;min-height:37px}
-#xiSearch{border:1px solid #555;background:transparent}
-.xiOnly,.xiOnly small{font-size:11px;color:var(--sub)}
+#xiSearch{background:var(--raised)}
+.xiOnly,.xiOnly small{font-size:12px;color:var(--sub)}
 .xiOnly{display:flex;align-items:center;gap:14px;margin-bottom:5px}
 #xiMatches{margin-left:auto}
-#xiToggleFilters{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 10px;color:var(--white);border-radius:4px;background:var(--raised);font-size:12px}
+#xiToggleFilters{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 10px;color:var(--white);border-radius:var(--rs);background:var(--raised);font-size:12px}
 #xiToggleFilters:after{content:"";width:9px;height:7px;background:var(--arrow) center / contain no-repeat}
 #xiToggleFilters[aria-expanded=true]:after{transform:rotate(180deg)}
-#xiToggleFilters[aria-expanded=true],#xiToggleFilters:hover{color:var(--green)}
+#xiToggleFilters[aria-expanded=true],#xiToggleFilters:hover{color:var(--accent)}
 #xiFilterPanel{padding:4px 0}
-#xiActive{align-self:flex-start;text-align:left;color:var(--green);font-size:11px;padding:4px 0 7px;overflow-wrap:anywhere}
+#xiActive{align-self:flex-start;text-align:left;color:var(--accent);font-size:12px;padding:4px 0 7px;overflow-wrap:anywhere}
 .xiOnly label{gap:7px;min-height:29px;cursor:pointer}
-#xi .xiOnly input{min-height:0;width:14px;height:14px;margin:0;padding:0;accent-color:var(--green)}
+#xi .xiOnly input{min-height:0;width:14px;height:14px;margin:0;padding:0;accent-color:var(--accent)}
 .xiEntry{display:grid;grid-template-columns:minmax(0,1fr) 9% 9% minmax(51px,15%) minmax(51px,15%) 24px;align-items:center;gap:6px;width:100%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .xiMarket{color:var(--sub)}
 #xiMarketSort{text-align:right;font:inherit;margin-block:-7px;padding-block:7px}
-#xiMarketSort.sorted,#xiMarketSort:hover{color:var(--green)}
+#xiMarketSort.sorted,#xiMarketSort:hover{color:var(--accent)}
 .xiEntry>span:first-child{text-align:left}
-.xiHeader{padding:10px 0;font-size:11px}
-#xiCandidates{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#555 transparent}
-#xiCandidates .xiEntry{border-top:1px solid #353535;min-height:78px;font-size:12px;font-weight:500;row-gap:4px;padding-block:6px}
+.xiHeader{padding:10px 0;font-size:12px}
+#xiCandidates{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+#xiCandidates .xiEntry{border-top:1px solid var(--line);min-height:78px;font-size:12px;font-weight:500;row-gap:4px;padding-block:6px}
 .xiDetails{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
 .xiSeason{display:inline-flex;gap:12px;color:var(--sub);font:400 12px/1.5 var(--type);white-space:nowrap}
 .xiSeason strong{font-weight:600;color:var(--white)}
-#xiPicker[data-sort="mean"] .xiSeason>span:first-child strong,#xiPicker[data-sort="adjusted"] .xiSeason>span:last-child strong{color:var(--green)}
+#xiPicker[data-sort="mean"] .xiSeason>span:first-child strong,#xiPicker[data-sort="adjusted"] .xiSeason>span:last-child strong{color:var(--accent)}
 #xiPicker:is([data-sort="mean"],[data-sort="adjusted"]) .xiEntry>b{color:var(--white)}
-.xiGames{display:flex;gap:4px;font-size:10px}
+.xiGames{display:flex;gap:4px;font-size:12px}
 .xiGames span{color:var(--sub);padding:2px 4px}
 .xiGames b{color:var(--level);font-weight:500}
-#xiCandidates .xiEntry:hover{background:#2b2b2b}
+#xiCandidates .xiEntry:hover{background:var(--hover)}
 .xiEntry>b{color:var(--white)}
-.xiEntry i{font:500 17px/1 var(--type);border-radius:50%;color:var(--green);background:#304a40;width:24px;height:24px;display:grid;place-items:center;justify-self:end}
-.xiEntry:hover i{color:#151515;background:var(--green)}
+.xiEntry i{font-size:15px;border-radius:7px;color:var(--white);background:var(--raised);width:26px;height:26px;display:grid;place-items:center;justify-self:end}
+.xiEntry:hover i{color:var(--bg);background:var(--white)}
 #xiCandidates .xiPlayer{gap:9px;min-width:0}
-#xi .portrait{display:grid;flex:none;width:40px;border-radius:0;background:transparent}
+#xi .portrait{display:grid;flex:none;width:40px}
 .xiPlayer>span:last-child{min-width:0}
 .xiPlayer b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 14px/1.3 var(--type)}
-.xiPlayer small{gap:4px;font-size:10px;overflow:hidden;white-space:nowrap}
+.xiPlayer small{gap:4px;font-size:12px;overflow:hidden;white-space:nowrap}
 #xi .xiPlayer .crest{width:14px;height:14px}
-#xiBidDialog,#xiDialog{color:var(--white);width:min(410px,94vw);padding:22px;border:1px solid #555}
-#xiBidDialog::backdrop,#xiDialog::backdrop{background:#000a}
+#xiBidDialog,#xiDialog{color:var(--white);background:var(--panel);width:min(420px,94vw);padding:24px;border:0}
+#xiBidDialog::backdrop,#xiDialog::backdrop{background:#0009}
 #xiBidDialog form,#xiDialog form{display:grid;gap:15px}
 #xiDialog .priceMode{margin:0}
-#xiOffer,#xiSaveBid{font-weight:500;border-radius:3px;padding:8px 10px}
-#xiOffer{margin-left:auto;font-size:11px;color:var(--green);border:1px solid #547461;flex-shrink:0}
+#xiOffer,#xiSaveBid{font-weight:500;border-radius:var(--rs);padding:8px 10px}
+#xiOffer{margin-left:auto;font-size:13px;color:var(--white);background:var(--selected);flex-shrink:0}
 #xiBidDialog h3{overflow-wrap:anywhere}
 #xiBidDialog{background:var(--panel)}
 #xiBidDialog label{font-size:13px;color:var(--sub)}
 #xiBidDialog input{margin-top:7px;color:var(--white)}
-@media(max-width:450px){.xiCurrent{gap:4px;padding-inline:4px}.xiCurrent button{font-size:11px;gap:4px}#xi .xiCurrent .portrait{width:26px}#xiRemove,#xiOffer{font-size:10px;padding:7px 5px}}
+@media(max-width:450px){.xiCurrent{gap:4px;padding-inline:4px}.xiCurrent button{font-size:11px;gap:4px}#xi .xiCurrent .portrait{width:26px}#xiRemove,#xiOffer{font-size:11px;padding:7px 5px}}
 @media(max-width:365px){#xi .xiCurrent .portrait{display:none}}
 #xiBidCancel,#xiCancel{font-size:24px;padding:0 6px}
 #xiBidError:empty,#xiError:empty{display:none}
@@ -135,7 +134,7 @@
 @media(max-width:840px){
   #xi{grid-template-columns:100%;--xiHeight:clamp(420px,107vw,580px)}
   .planHeading{gap:10px;justify-content:space-between;margin:5px 0 10px}
-  .planHeading>small{width:100%;text-align:left;margin:0;font-size:10px}
+  .planHeading>small{width:100%;text-align:left;margin:0;font-size:11px}
   .planHeading .roomToggle{min-width:0}
   #plan .planHeading h1{font-size:25px}
   #xiPicker{height:560px}
@@ -154,10 +153,10 @@
   #xi .xiEntry{grid-template-columns:minmax(0,1fr) 32px 39px repeat(2,minmax(43px,14%)) 19px;gap:4px}
   .xiRange{font-size:11px;gap:5px;grid-template-columns:auto 1fr 1fr 26px}
   #xiSort,#xiSearch{font-size:12px}
-  #xiCandidates .xiEntry,.xiTotals small,.xiCosts small,#xiSelected small{font-size:10px}
+  #xiCandidates .xiEntry,.xiTotals small,.xiCosts small,#xiSelected small{font-size:11px}
   #xiCandidates .xiEntry{min-height:68px}
   .xiSeason{font-size:11px;gap:9px}
-  .xiGames{font-size:10px}
+  .xiGames{font-size:11px}
   .xiGames{gap:2px}
   .xiGames span{padding:2px 3px}
   #xiCandidates .xiPlayer{gap:4px}
@@ -165,30 +164,36 @@
   .xiPlayer b{font-size:14px}
   .xiPlayer b>span{display:none}
   .xiTotals b{font-size:20px}
-  .xiEntry i{width:19px;height:19px;font-size:15px}
+  .xiEntry i{width:19px;height:19px;font-size:13px}
   #xiSelected h3,.xiAccount h3{font-size:19px}
   .xiToolbar{gap:4px}
   .xiToolbar button{font-size:11px;padding:7px 6px}
   .xiToolbar select{min-width:0;width:80px;padding-inline:6px 15px;background-position:right 6px center}
   .xiToolbar select option{font-size:14px}
-  .xiLine button>small{font-size:9px;padding-inline:2px}
-  .xiLine[style="--places:6"] button strong{font-size:10px}
+  .xiLine button>small{font-size:11px;padding-inline:2px}
+  .xiLine[style="--places:6"] button strong{font-size:11px}
   #xiBidDialog,#xiDialog{padding:15px}
 }
 @media(max-width:365px){
   .xiSearchTools{grid-template-columns:minmax(0,1fr) 126px}
-  .xiGames{font-size:9px}
-  .xiSeason{font-size:10px;gap:7px}
+  .xiGames{font-size:11px}
+  .xiSeason{font-size:11px;gap:7px}
   .xiOnly{gap:9px}
   .xiGames span{padding:2px}
   .xiCurrent .xiSeason{white-space:normal}
-  .planHeading .roomToggle button{font-size:10px;padding-inline:6px}
+  .planHeading .roomToggle button{font-size:11px;padding-inline:6px}
   #plan .planHeading h1{font-size:21px}
-  .xiToolbar button{padding:7px 4px;font-size:10px}
+  .xiToolbar button{padding:7px 4px;font-size:11px}
   .xiToolbar select{width:68px;font-size:13px}
-  #xiCount{font-size:10px}
+  #xiCount{font-size:11px}
   .xiTotals b{font-size:17px}
-  #xiCandidates .xiEntry{font-size:10px}
-  .xiPlayer small,.xiHeader{font-size:9px}
+  #xiCandidates .xiEntry{font-size:11px}
+  .xiPlayer small,.xiHeader{font-size:11px}
   #xi .xiPlayer .portrait{display:none}
 }
+#xi #xiFill,#xiSaveSettings{background:var(--white);color:var(--bg)}#xi #xiFill:enabled:hover,#xiSaveSettings:hover,#xiSaveBid:hover{background:#fff}
+.xiLine button:not([data-slug]):is(:hover,[aria-pressed=true]) strong{background:none;color:var(--white)}
+#xi #xiPitch .portrait img{object-fit:contain;object-position:center bottom}
+.xiEntry i::before{content:"";width:1em;height:1em;background:currentColor;mask:var(--ico) center/contain no-repeat}
+.xiTotals b{white-space:nowrap}
+@media(max-width:480px){.xiTotals b{font-size:18px}}

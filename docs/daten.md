@@ -4,7 +4,7 @@
 | --- | --- |
 | [Kickbase-Webapp](https://play.kickbase.com/) | Die sichtbaren Seiten für Teamwert, Budget, Kader, Aufstellung, Transfermarkt, eigene Gebote und Verkaufsangebote. Für die Spieler in deiner Liga gelten die dort angezeigten Preise, Punkte und Durchschnittswerte. |
 | [Kickbased](https://kickbased.de/kickbase-marktwerte/) | Die öffentliche Marktübersicht ergänzt Preise, Tages- und Wochentrends, Gesamtpunkte und verfügbare Durchschnittswerte. Nur eindeutig zugeordnete Spieler werden übernommen. |
-| [LigaInsider](https://www.ligainsider.de/) und [kicker](https://www.kicker.de/bundesliga) | Meldungen, Ausfälle und voraussichtliche Aufstellungen. Die Überschriften führen zum Originalartikel. |
+| [LigaInsider](https://www.ligainsider.de/) und [kicker](https://www.kicker.de/bundesliga) | Meldungen, Ausfälle und voraussichtliche Aufstellungen. Die App speichert Überschrift und Anfang einer Meldung und verlinkt den Originalartikel. Vollständige Artikel lädt sie nicht. |
 | [OpenLigaDB](https://www.openligadb.de/lizenz) | Spielplan und Ergebnisse der Bundesliga. Daten und aufbereitete Spielpläne stehen unter [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
 
 ## Was beim Start passiert

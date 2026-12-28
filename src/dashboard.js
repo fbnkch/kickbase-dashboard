@@ -97,8 +97,8 @@
     $('stand').textContent=(original?'Marktwerte vom '+Daily.marketDate:'Eigene CSV, Gegnerdaten bis ST '+Math.min(13,rounds))+(completed<34?`, ST ${completed+1} offen`:'');
     if(Daily.live){
       const own=players.filter(p=>p.source==='Kickbase').length;
-      const note=own?'Kickbase · '+own+' Spieler aus Kader und Markt':'Marktübersicht · '+Daily.marketDate;
-      $('sampleNotice').textContent=note+' · Für Saison-xPts eine CSV mit Einzelspielen laden.';
+      const note=own?'Kickbase, '+own+' Spieler aus Kader und Markt':'Marktübersicht vom '+Daily.marketDate;
+      $('sampleNotice').textContent=note+'. Für Saison-xPts eine CSV mit Einzelspielen laden.';
       $('sampleNotice').classList.add('accountReady');
       $('stand').textContent=own&&Daily.live.hasMarket?'Liga und Marktübersicht':own?'Werte aus deiner Liga':'Marktwerte vom '+Daily.marketDate;
       $('period').textContent='Saison 26/27';
@@ -174,7 +174,7 @@
     const strip=p=>p.games.map(g=>`<span class="mini f${g.fdr}${poolMatchups.highlight(g)?' chosenGame':''}" role="img" aria-label="Spieltag ${g.round}, ${g.home?'Heim gegen':'auswärts bei'} ${g.opponent}, Schwierigkeit ${g.fdr} von 5" title="ST ${g.round}, ${g.home?'Heim':'Auswärts'}, ${g.opponent}, FDR ${g.fdr}"><b>${codes[g.opponent]}</b><small>${g.home?'H':'A'} ${g.fdr}</small></span>`).join('')||'–';
     $('head').innerHTML=`<span>Name</span>${preview?'<span class="window">'+(first>34?'Saisonende':'ST '+first+' – '+Math.min(first+4,34)+', FDR')+'</span>':'<span>Punkte</span><span>'+middleLabel+'</span>'}<span>${label} ${order==='rank'?'↑':'↓'}</span>`;
     $('list').innerHTML=filtered.map(p=>`<button class="trackrow row" aria-pressed="${p===focus}" data-id="${p.slug}">
-      <span class="identity"><span class="face">${portrait(p)}${crest(p.club)}</span><span class="identityText"><strong>${safe(p.name)}</strong><small><span class="pos">${positions[p.pos]}</span> ${Object.hasOwn(codes,p.club)?codes[p.club]:safe(p.club)} <span class="dot">·</span> ${money(p.price)}</small>${p.games[0]?.out?'<small class="negative">'+p.games[0].reason+'</small>':p.report.signal.yellow?'<small class="warn">4 Gelbe, ST 13</small>':''}</span></span>
+      <span class="identity"><span class="face">${portrait(p)}${crest(p.club)}</span><span class="identityText"><strong>${safe(p.name)}</strong><small><span class="pos">${positions[p.pos]}</span> ${Object.hasOwn(codes,p.club)?codes[p.club]:safe(p.club)} <span class="value">${money(p.price)}</span></small>${p.games[0]?.out?'<small class="negative">'+p.games[0].reason+'</small>':p.report.signal.yellow?'<small class="warn">4 Gelbe, ST 13</small>':''}</span></span>
       ${preview?`<span class="strip">${strip(p)}</span>`:`<span>${number(p.points,0)}<small title="${compareAverage?countLabel(p.apps,'Einsatz','Einsätze'):'Ø Punkte pro Einsatz'}">${compareAverage?p.apps+' Sp.':'Ø '+number(p.mean)}</small></span>
       <span>${middleValue(p)}</span>`}
       <span class="metric ${order==='delta'?tone(p.delta):order==='rank'?'f'+Forecast.difficulty(poolMatchups.score(p)):''}">${format(p)}</span></button>`).join('')||'<p class="empty">Keine Treffer. Suche oder Filter ändern.</p>';
@@ -197,7 +197,7 @@
   }
   function playerNews(p){
     const g=p.games[selectedFixture],s=p.report.signal,club=teamNews.clubs[p.club];
-    const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener">${title} ↗</a>`;
+    const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener">${title} <i class="ico ico-out" aria-hidden="true"></i></a>`;
     const labels={start:'Startelf',vorne:'erste Wahl',alternative:'Alternative',gesetzt:'gesetzt',wahrscheinlich:'wahrscheinlich',offen:'offen'};
     const tags=[s.ban?'ST 14, '+s.ban:s.status||s.flag,s.yellow?'4 Gelbe nach ST 13':''].filter(Boolean);
     const tip=t=>Boolean(t&&t!=='alternative');
@@ -249,7 +249,7 @@
     if(p.report.roles[i]==null)return '';
     const club=p.slug==='rayan-philippe'&&i===0?'Hamburg':p.club;
     const url=matchEvents.sources[club]?.[i+1];
-    return url?`<a id="matchSource" href="${url}" target="_blank" rel="noopener">DFB ↗</a>`:'';
+    return url?`<a id="matchSource" href="${url}" target="_blank" rel="noopener">DFB <i class="ico ico-out" aria-hidden="true"></i></a>`:'';
   }
   function recent(p){
     const from=Math.max(0,rounds-5);
@@ -269,11 +269,11 @@
       const h=missing?0:Math.abs(v)/units;
       const bar=missing?'':`<i class="${v<0?'minus':''}" style="top:${v<0?80:80-h}px;height:${h}px"></i>`;
       const top=future?50:missing?65:v<0?81+h:64-h;
-      return `<button class="col ${future?'pending':''}" data-day="${i+1}" ${future?'disabled':''} aria-pressed="${i+1===rounds}" aria-label="Spieltag ${i+1}, ${future?'offen':missing?'kein erfasster Einsatz':v+' Punkte'}">${bar}<span style="top:${top}px">${future?'·':label}</span><small>${i+1}</small></button>`;
+      return `<button class="col ${future?'pending':''}" data-day="${i+1}" ${future?'disabled':''} aria-pressed="${i+1===rounds}" aria-label="Spieltag ${i+1}, ${future?'offen':missing?'kein erfasster Einsatz':v+' Punkte'}">${bar}<span style="top:${top}px">${future?'':label}</span><small>${i+1}</small></button>`;
     }).join('');
   }
   function source(p){
-    return original?`<a target="_blank" rel="noopener" href="https://kickbased.de/kickbase-marktwerte/${p.slug}/">${safe(p.name)} ↗</a>`:safe(p.name);
+    return original?`<a target="_blank" rel="noopener" href="https://kickbased.de/kickbase-marktwerte/${p.slug}/">${safe(p.name)} <i class="ico ico-out" aria-hidden="true"></i></a>`:safe(p.name);
   }
   function comparison(){
     const p=focus,b=other;
@@ -342,7 +342,7 @@
     const base='https://www.ligainsider.de';
     const external='target="_blank" rel="noopener noreferrer"';
     const profile=row&&/^\/[a-z0-9_-]+_\d+\/$/.test(row.profile)?row.profile:null;
-    const source=profile?`<a href="${base}${profile}" ${external}>LigaInsider ↗</a>`:'LigaInsider';
+    const source=profile?`<a href="${base}${profile}" ${external}>LigaInsider <i class="ico ico-out" aria-hidden="true"></i></a>`:'LigaInsider';
     const items=profile?row.items.filter(item=>item.path.startsWith(profile)&&
       /^\/[a-z0-9_-]+_\d+\/[a-z0-9_-]+-\d+\/$/.test(item.path)&&Number.isFinite(Date.parse(item.published))).slice(0,3):[];
     function story(item){
@@ -350,9 +350,9 @@
       const label=item.category==='Tribünengast / Nicht im Kader'?'Nicht im Kader':(item.category||'').split(' / ')[0];
       const color=label==='Fit'?'positive':/Verletzung|Karte|Sperre/.test(label)?'negative':'warn';
       const tag=label&&label!=='Sonstiges'?`<b class="${color}">${safe(label)}</b>`:'';
-      return `<a class="story" href="${base}${item.path}" ${external}>
+      return `<button type="button" class="story" data-news="${base}${item.path}">
         <small><time datetime="${safe(item.published)}">${date}</time>${tag}</small>
-        <span>${safe(item.title)}</span><i aria-hidden="true">↗</i></a>`;
+        <span>${safe(item.title)}</span><i class="ico ico-next" aria-hidden="true"></i></button>`;
     }
     const empty=!Daily.articlesLoaded?'Noch keine News geladen.':!profile?'Kein Profil zugeordnet.':
       !row.checked?'News noch nicht abgerufen.':'Keine Meldung in den letzten 60 Tagen.';
@@ -369,14 +369,14 @@
     other=bySlug(matches[0]?.slug)||options[0];
     selectedFixture=Math.max(0,p.games.findIndex(poolMatchups.highlight));
     $('profile').innerHTML=`<div class="profiletop">
-      <button class="back" aria-label="Zurück zur Spielerliste">‹ Liste</button>
+      <button class="back" aria-label="Zurück zur Spielerliste">Zur Liste</button>
       <div class="hero">
         <div class="portraitArea">${portrait(p)}</div>
         <div class="who">
-          <div class="team">${Object.hasOwn(codes,p.club)?`<button id="profileTeam" title="Team anzeigen">${crest(p.club)}${safe(p.club)} <span aria-hidden="true">›</span></button>`:safe(p.club)} <span class="pos">${positions[p.pos]}</span></div>
+          <div class="team">${Object.hasOwn(codes,p.club)?`<button id="profileTeam" title="Team anzeigen">${crest(p.club)}${safe(p.club)} <i class="ico ico-next" aria-hidden="true"></i></button>`:safe(p.club)} <span class="pos">${positions[p.pos]}</span></div>
           ${profileName(p)}
           <div class="price">${number(p.price,0)} € ${p.change==null?'':`<span class="${tone(p.change)}" title="Änderung seit gestern">${signed(p.change)} €</span>`}</div>
-          <small>${p.summaryOnly?safe(p.source)+' · '+safe(p.date):countLabel(p.apps,'Einsatz','Einsätze')+', '+countLabel(p.starts,'Start','Starts')+', '+number(p.minutes,0)+' Min.'}</small>
+          <small>${p.summaryOnly?safe(p.source)+', '+safe(p.date):countLabel(p.apps,'Einsatz','Einsätze')+', '+countLabel(p.starts,'Start','Starts')+', '+number(p.minutes,0)+' Min.'}</small>
         </div>
       </div>
       <div class="total">

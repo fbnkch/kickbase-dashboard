@@ -1,184 +1,182 @@
 /* Private Bundesliga-Ligen */
-body.kcApp{--bg:#141416;--panel:#1b1b1e;--raised:#252528;--line:#303033;--white:#eeeef2;--sub:#aaaab1;--green:#20dc88;--red:#ff7549;--live:#ff5400;--rail:clamp(210px,18.3vw,265px);--edge:clamp(16px,1.8vw,32px);--moneyHeight:66px;padding-left:var(--rail);background:var(--bg)}
-.kcApp.kcCompact{--rail:72px}
-.kcApp>header{background:var(--bg);border-bottom:1px solid #2a2a2d}
+body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);--moneyHeight:64px;padding-left:var(--railWidth)}
+.kcApp.kcCompact{--railWidth:72px}
+.kcApp>header{background:var(--bg);border-bottom:1px solid var(--line)}
 .kcApp>header{position:sticky;top:0;z-index:6}
 .kcApp main :is(section,details,[tabindex]){scroll-margin-top:64px}
-.kcApp #updates{display:block;margin:0;padding:9px 0}
-.kcApp #updates summary{display:flex;align-items:center;gap:8px;min-height:24px;width:fit-content}
-#updates summary.warn{color:var(--red)}
+.kcApp #updates{display:block;margin:0;padding:8px 0}
+
 #updates dl{grid-template-columns:minmax(76px,auto) minmax(0,1fr)}
 #updates .dataLinks{display:flex;flex-wrap:wrap;gap:6px 16px}
-#updates .dataLinks a{color:var(--green)}
+#updates .dataLinks a{color:var(--white)}
 .planBackup{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:12px}
-.planBackup button,.planBackup label{cursor:pointer;background:var(--raised);border-radius:4px;padding:9px 12px;color:var(--white)}
-.planBackup button:hover,.planBackup label:hover,#planApply{color:var(--green)}
+.planBackup button,.planBackup label{cursor:pointer;background:var(--raised);border-radius:var(--rs);padding:8px 12px;color:var(--white);font-weight:500}
+.planBackup button:hover,.planBackup label:hover,#planApply{background:var(--selected)}
 .planBackup:has(#planImport:focus-visible) label{outline:2px solid var(--accent)}
 #planStatus{overflow-wrap:anywhere}
 .kcApp #updates[open]{margin-bottom:14px}
 .kcApp .layout,.kcApp #trades,.kcApp #plan{margin-top:0;padding-top:0}
 .kcActive main :is(button,input,select){scroll-margin-block:65px 76px}
-.kcApp .top{width:100%;height:52px;padding:0 var(--edge);gap:18px}
+.kcApp .top{width:100%;height:56px;padding:0 var(--edge);gap:18px}
 .kcApp main{width:100%;padding:0 var(--edge);margin:0 auto;max-width:1710px}
 .kcApp .top .badge,.kcApp .season{display:none}
-.kcApp .top .sections{margin:0 auto 0 0;width:auto;height:100%;gap:clamp(14px,2.1vw,36px);order:0}
-.kcApp .top .sections button{font-weight:500;text-transform:none;letter-spacing:0;font-size:13px;border-width:2px}
-.kcApp .top .sections button[aria-pressed=true]{color:white}
+.kcApp .top .sections{margin:0 auto 0 0;width:auto;height:100%;gap:clamp(16px,1.9vw,28px);order:0}
+
 .kcApp .top>nav:last-child{gap:16px;text-transform:none}
-.kcApp .top>nav:last-child a{font-size:12px}
-#clubRail{position:fixed;left:0;top:0;bottom:0;background:#151517;border-right:1px solid #2b2b2e;display:flex;flex-direction:column;width:var(--rail);z-index:8}
+
+#clubRail{position:fixed;left:0;top:0;bottom:0;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;width:var(--railWidth);z-index:8}
 .railBrand,.railLabel,#clubList button,.kcHeading,.kcPitchFoot,.kcGroup,.kcChange,#clubSelection,.kcMarketBar,.kcMarketTools,#dealViews,#dealFilters,#dealInfo,#clubFunds{display:flex;align-items:center}
-.railBrand{padding:0 16px;gap:7px;min-height:53px}
-.railBrand strong{font:400 23px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
-.railLogo{display:grid;place-items:center;width:22px;height:22px;background:#fff;color:#161618;font:italic 400 20px/1 var(--display);border-radius:4px;padding-right:2px}
+.railBrand{padding:0 12px 0 20px;gap:10px;min-height:57px}
+.railBrand strong{font:600 16px/1 var(--type);font-stretch:var(--wide)}
+.railLogo{display:grid;place-items:center;width:26px;height:26px;background:var(--white);color:var(--bg);font:700 16px/1 var(--type);font-stretch:115%;border-radius:7px}
 #railToggle{display:grid;place-items:center;width:32px;height:34px;margin-left:auto;color:var(--sub)}
-#railToggle:hover{color:white}
+#railToggle:hover{color:var(--white)}
 #railToggle svg{width:17px;height:17px}
-.railLabel{gap:13px;padding:26px 19px 13px;font-size:15px;font-weight:600}
-#clubList button{width:100%;padding:12px 12px 12px 20px;gap:12px;text-align:left;color:var(--sub);position:relative}
-#clubList button:hover{background:#1d1d20}
-#clubList button[aria-pressed=true]{background:#222224;color:var(--white)}
-#clubList button[aria-pressed=true] .kcEmblem{outline:2px solid var(--green);outline-offset:3px}
-.kcEmblem{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#c9e6f3;color:#19354b;border:2px solid #9db8d5;font:italic 400 20px/1 var(--display)}
-#clubList button:nth-child(even) .kcEmblem{background:#3d4132;color:#eeefb9;border-color:#555c44}
+.railLabel{padding:20px 20px 8px;font-size:13px;font-weight:500;color:var(--muted)}
+#clubList button{width:calc(100% - 16px);margin:0 8px 2px;padding:7px 10px;gap:12px;text-align:left;color:var(--sub);border-radius:var(--rs);position:relative}
+#clubList button:hover{background:var(--hover);color:var(--white)}
+#clubList button[aria-pressed=true]{background:var(--raised);color:var(--white)}
+#clubList button[aria-pressed=true] .kcEmblem{background:var(--white);color:var(--bg)}
+.kcEmblem{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:var(--rs);background:var(--selected);color:var(--white);font:600 13px/1 var(--type)}
+
 .kcLeagueName{flex:1}
-.kcLeagueName b{font:600 15px/1.3 var(--type)}
-.railFoot{margin:auto 16px 0;border-top:1px solid var(--line);padding:18px 0}
-.railFoot strong{font-size:13px}
-.railFoot small{font-size:11px;margin-top:4px}
+.kcLeagueName b{font:500 14px/1.3 var(--type)}
+.railFoot{margin:auto 20px 0;border-top:1px solid var(--line);padding:16px 0}
+.railFoot strong{font-size:13px;font-weight:500}
+.railFoot small{font-size:12px;margin-top:4px}
 .kcCompact :is(.kcLeagueName,.railFoot,.railBrand strong,.railLogo,.railLabel){display:none}
 .kcCompact #clubList button{justify-content:center;padding-inline:0}
 .kcCompact #railToggle{margin:0 auto}
 .kcActive main{padding-block:0 calc(var(--moneyHeight) + 22px)}
 .kcActive main>details:not([open]):not(:target):not(#updates),.kcActive main>footer{display:none}
 .kcActive main>details[open]{margin-top:24px}
-#clubSquad{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(340px,1fr);gap:var(--edge);align-items:start}
-.kcPanel{min-width:0;background:var(--panel);border-radius:7px;overflow:hidden}
+#clubSquad{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(340px,1fr);gap:20px;align-items:start}
+.kcPanel{min-width:0;background:var(--panel);border-radius:var(--r);overflow:hidden}
 .kcRoster,.kcLineup,#clubMarket{min-height:calc(100dvh - 108px - var(--moneyHeight))}
-.kcHeading{gap:10px;padding:22px 18px 18px}
-.kcHeading :is(h1,h2){margin:0;font:600 21px/1.15 var(--type);text-transform:none;white-space:nowrap;letter-spacing:-.02em}
+.kcHeading{gap:10px;min-height:68px;padding:16px 20px}
+.kcHeading :is(h1,h2){margin:0;font:600 19px/1.2 var(--type);font-stretch:var(--wide);white-space:nowrap}
 .kcHeading>span{font-size:13px;font-weight:500;color:var(--sub)}
-.kcHeading button,#clubSelection button,#clubUndo,#dealClear,.kcGroup button{margin-left:auto;color:var(--green);font-size:12px;font-weight:500;min-height:30px}
+.kcHeading button,#clubSelection button,#clubUndo,#dealClear,.kcGroup button{margin-left:auto;color:var(--white);background:var(--raised);border-radius:var(--rs);padding:0 12px;font-size:13px;font-weight:500;min-height:32px}
 #clubCount.complete{color:var(--green)}
-#clubReset{color:var(--sub)}
-.kcGrid,.kcDeal{display:grid;align-items:center;gap:8px;padding:0 16px;text-align:right;font-size:13px}
-.kcGrid{grid-template-columns:minmax(155px,1fr) minmax(84px,.6fr) 43px 43px 56px 53px 32px}
-.kcLabels{height:36px;color:var(--sub);font-size:12px;line-height:1;font-weight:500}
+
+.kcGrid,.kcDeal{display:grid;align-items:center;gap:10px;padding:0 20px;text-align:right;font-size:14px}
+.kcGrid{grid-template-columns:minmax(155px,1fr) minmax(84px,.6fr) 43px 43px 38px 52px 53px 32px}
+.kcLabels{height:36px;color:var(--muted);font-size:13px;line-height:1;font-weight:400;border-bottom:1px solid var(--line)}
 .kcLabels>:first-child{text-align:left}
 .kcLabels button{color:inherit;text-align:right;min-height:34px}
 .kcLabels [data-sorted]{color:var(--white)}
-.kcGroup{min-height:34px;gap:12px;padding:0 16px;color:#a9a9b0;background:#202023;font-size:12px;font-weight:500;justify-content:space-between}
-.kcGroup button{color:#bdbdc4;font-size:11px}
-.kcGroup button:hover,.kcLabels button:hover,#clubReset:hover{color:var(--green)}
-.kcMember,.kcOffer{min-height:60px;border-bottom:1px solid #2e2e31;font-weight:500}
+.kcGroup{min-height:32px;gap:12px;padding:16px 20px 4px;color:var(--muted);font-size:13px;font-weight:500;justify-content:space-between}
+.kcGroup button{font-size:12px;min-height:28px}
+.kcGroup button:hover,.kcLabels button:hover,#clubReset:hover{color:var(--white)}
+.kcMember,.kcOffer{min-height:60px;border-bottom:1px solid var(--line);font-weight:400}
 .kcMember,.kcOffer{cursor:pointer}
-.kcMember:hover,.kcOffer:hover{background:#212124}
-.kcName{display:flex;align-items:center;gap:9px;min-width:0;width:100%;height:100%;text-align:left}
-.kcName .portrait,#clubPitch .portrait{width:44px;background:transparent;align-self:flex-end;border-radius:0;flex-shrink:0;overflow:hidden}
+.kcMember:hover,.kcOffer:hover{background:var(--hover)}
+.kcName{display:flex;align-items:center;gap:12px;min-width:0;width:100%;height:100%;text-align:left}
+.kcName .portrait,#clubPitch .portrait{width:42px;flex-shrink:0}
 .kcName>span:last-child{min-width:0}
-.kcName b{font:600 15px/1.25 var(--type);overflow-wrap:anywhere}
-.kcName:hover b{color:var(--green)}
-.kcName small{display:flex;align-items:center;gap:4px;font-size:11px;line-height:1.15;margin-top:3px}
+.kcName b{font:600 14px/1.3 var(--type);overflow-wrap:anywhere}
+.kcName:hover b{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.kcName small{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.2;margin-top:3px}
 .kcName .crest{width:13px;height:14px;object-fit:contain}
-.kcName em{font-size:10px;color:var(--green);font-style:normal}
-.kcStatus{display:inline-grid;place-items:center;vertical-align:2px;width:13px;height:13px;margin-left:4px;border-radius:50%;background:#ff983d;font:bold 10px/1 var(--type);color:#171717}
-.kcStatus[data-state=sicher]{background:#55adff}
-.kcStatus[data-state=wahrscheinlich]{background:var(--green)}
-.kcStatus[data-state="spielt nicht"]{background:#ff6043}
-.kcValue,.kcNext,.kcDealPrice{color:#c3c3ca}
-.kcValue small,.kcDealPrice small{font-size:11px;margin-top:3px}
-.kcAction,.kcChange button{border-radius:50%;font:500 20px/1 var(--type);width:32px;height:32px;color:var(--green);background:transparent;justify-self:end}
-.kcAction.remove,.kcChange button{color:var(--white);background:transparent}
-.kcAction:hover,.kcChange button:hover{background:#fff;color:#131315}
-.kcForm{display:flex;gap:2px;justify-content:flex-end}
-.kcForm i{width:6px;height:15px;border-radius:1px;background:#56565c}
-.kcForm .bad{background:#f75e3f}.kcForm .low{background:#ed8e31}.kcForm .ok{background:#e2c346}.kcForm .good{background:#a5d44b}.kcForm .high{background:#35dc8b}
-#clubSelection,.kcChange{gap:10px;padding:6px 16px;background:#252529}
+.kcName em{font-size:12px;color:var(--white);font-style:normal}
+.kcStatus{display:inline-grid;place-items:center;vertical-align:-2px;width:16px;height:16px;margin-left:6px;border-radius:50%;background:#dca45129;font-size:11px;color:var(--amber)}
+.kcStatus[data-state=sicher]{background:#58c08c29;color:var(--green)}
+.kcStatus[data-state=wahrscheinlich]{background:var(--raised);color:var(--green)}
+.kcStatus[data-state="spielt nicht"]{background:#ee746229;color:var(--red)}
+.kcValue,.kcNext,.kcDealPrice{color:var(--white)}
+.kcValue small,.kcDealPrice small{font-size:12px;margin-top:3px}
+.kcAction,.kcChange button{display:grid;place-items:center;border-radius:var(--rs);font-size:16px;width:32px;height:32px;color:var(--white);background:var(--raised);justify-self:end}
+.kcAction.remove,.kcChange button{color:var(--sub);background:transparent}
+.kcAction:hover,.kcChange button:hover{background:var(--white);color:var(--bg)}
+.kcForm{display:flex;gap:3px;justify-content:flex-end;align-items:flex-end;height:18px}
+.kcForm i{width:5px;height:3px;border-radius:1.5px;background:var(--selected)}
+.kcForm .bad{height:4px;background:var(--red)}.kcForm .low{height:7px;background:var(--red)}.kcForm .ok{height:11px;background:var(--sub)}.kcForm .good{height:15px;background:var(--green)}.kcForm .high{height:18px;background:var(--green)}
+#clubSelection,.kcChange{gap:10px;padding:8px 20px;font-size:14px}
 .kcChange span:first-child{margin-right:auto}.kcChange button{margin:0}
 #clubSelection button{white-space:nowrap}
 .kcEmpty{padding:20px;color:var(--sub)}
-.kcLineup{position:sticky;top:61px;display:flex;flex-direction:column;padding:0 15px 12px}
+.kcLineup{position:sticky;top:69px;display:flex;flex-direction:column;padding:0 20px 12px}
 .kcLineup .kcHeading{padding-inline:0}
-.kcLineup .kcHeading button:disabled,#clubUndo:disabled{color:#86868b;cursor:default}
-#clubPitch{flex:1;min-height:clamp(345px,100dvh - 302px,480px);position:relative;border-radius:5px;background:#20d980;color:#073822;isolation:isolate}
-.kcLines{position:absolute;inset:0;width:100%;height:100%;color:#ffffff9a;z-index:-1}
+.kcLineup .kcHeading button:disabled,#clubUndo:disabled{color:var(--muted);background:none;cursor:default}
+#clubPitch{flex:1;min-height:clamp(345px,100dvh - 302px,480px);position:relative;border-radius:10px;background:repeating-linear-gradient(180deg,var(--turf) 0 8.333%,var(--turf2) 8.333% 16.666%);color:var(--white);isolation:isolate;overflow:hidden}
+.kcLines{position:absolute;inset:0;width:100%;height:100%;color:var(--chalk);z-index:-1}
 #clubSlots{position:absolute;inset:3% 3% 7%;display:grid;grid-template-rows:repeat(4,1fr)}
 .kcLine{display:grid;grid-template-columns:repeat(var(--places),minmax(0,1fr));align-items:center}
-.kcLine button{display:flex;align-items:center;flex-direction:column;justify-content:center;color:#072d1d;gap:4px;position:relative;min-width:0}
-.kcLine button:focus-visible{outline:2px solid #13251a}
-.kcLine b{font:600 11px/1.22 var(--type);max-width:98%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kcPlus,.kcFace{position:relative;display:grid;place-items:center;width:min(88%,51px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff80;background:#1aba712b;font-size:23px}
+.kcLine button{display:flex;align-items:center;flex-direction:column;justify-content:center;color:var(--white);gap:0;position:relative;min-width:0}
+.kcLine button:focus-visible{outline:2px solid var(--white);border-radius:var(--rs)}
+.kcLine b{font:500 12px/1.3 var(--type);max-width:calc(100% + 8px);padding:2px 6px;border-radius:5px;background:var(--plate);overflow-wrap:anywhere;text-align:center;text-wrap:balance;z-index:1}
+.kcPlus,.kcFace{position:relative;display:grid;place-items:center;width:min(92%,56px);aspect-ratio:1}
 .kcFace{border:0;background:transparent}
-#clubPitch .portrait{width:100%;font-size:16px;color:#134e34}
-.kcFace .kcStatus{position:absolute;bottom:0;right:4%;box-shadow:0 0 0 1px #fff}
-.kcLine button:is(:hover,[aria-pressed=true]) :is(.kcPlus,.kcFace){background:#ffffff80;outline:2px solid white}
-#clubFormation{position:absolute;bottom:4%;left:5%;background-color:#11996033;color:#0b2419;font-size:14px;font-weight:600;min-height:32px;background-image:none;padding-inline:9px;appearance:auto}
-#clubFormation option{background:#fff;color:#111}
+#clubPitch .portrait{width:100%;font-size:15px;color:var(--white);background:none;border-radius:0}
+.kcFace .kcStatus{position:absolute;top:4%;right:0;margin:0;background:var(--plate)}
+.kcLine button:is(:hover,[aria-pressed=true]) :is(.kcPlus,.kcFace){background:none}
+#clubFormation{position:absolute;bottom:14px;left:14px;background-color:var(--plate);color:var(--white);font-size:13px;font-weight:500;min-height:32px}
+
 .kcPitchFoot{padding-top:10px;justify-content:space-between;gap:8px}
 .kcPitchFoot small{font-size:12px}
-#clubFunds{position:fixed;bottom:0;left:var(--rail);right:0;min-height:var(--moneyHeight);padding:10px var(--edge);background:#252528;border-top:1px solid #38383c;z-index:5;gap:22px;justify-content:flex-end}
-#clubFunds>span{display:flex;align-items:center;gap:8px;font-size:12px;color:#b9b9be;white-space:nowrap}
-#clubFunds b{font:400 20px/1.2 var(--display);color:var(--white)}
-#clubFunds .positive{color:var(--green)}
+#clubFunds{position:fixed;bottom:0;left:var(--railWidth);right:0;min-height:var(--moneyHeight);padding:10px var(--edge);background:var(--panel);border-top:1px solid var(--line);z-index:5;gap:32px;justify-content:flex-end}
+#clubFunds>span{display:flex;align-items:baseline;gap:10px;font-size:13px;color:var(--sub);white-space:nowrap}
+#clubFunds b{font:600 17px/1.2 var(--type);font-stretch:var(--wide);color:var(--white)}
+#clubFunds .positive{color:var(--white)}
 #clubFunds .negative{color:var(--red)}
-#clubFunds .kcStamp{margin-right:auto;display:block;font-size:11px}
-#clubFunds small{font-size:11px}
-#clubMessage{position:fixed;bottom:calc(var(--moneyHeight) + 10px);right:var(--edge);padding:14px;max-width:min(385px,90%);background:#353538;color:white;z-index:9;border-radius:5px}
+#clubFunds .kcStamp{margin-right:auto;display:block;font-size:12px}
+#clubFunds small{font-size:12px}
+#clubMessage{position:fixed;bottom:calc(var(--moneyHeight) + 12px);right:var(--edge);padding:12px 16px;max-width:min(385px,90%);background:var(--white);color:var(--bg);font-weight:500;z-index:9;border-radius:var(--rs)}
 /* Transferliste */
 .kcMarketBar,.kcMarketTools,#dealViews,#dealFilters,#dealInfo{gap:8px;flex-wrap:wrap}
-.kcMarketBar,#dealInfo{justify-content:space-between;padding:18px 16px 0}
-#dealViews{gap:4px}
-#dealViews button,#dealFilter{font-weight:500;font-size:12px;padding:0 12px;min-height:32px;border-radius:3px;color:var(--sub)}
-#dealViews button[aria-pressed=true]{background:#36363a;color:white}
-#clubMarket input:not([type=checkbox]){background:#1b1b1e;border:1px solid #515156;padding:8px 10px;border-radius:4px;font-size:13px;font-weight:500}
-.kcMarketTools :is(select,button),#dealFilters select{font-size:12px;background-color:#29292c;min-height:35px}
-#dealFilter[aria-expanded=true]{color:var(--green)}
-#dealFilters{padding:15px 16px 0;gap:15px;font-size:12px}
+.kcMarketBar,#dealInfo{justify-content:space-between;padding:16px 20px 0}
+#dealViews{gap:0;background:var(--raised);border-radius:var(--rs);padding:3px}
+#dealViews button,#dealFilter{font-weight:500;font-size:13px;padding:0 14px;min-height:30px;border-radius:5px;color:var(--sub)}
+#dealViews button[aria-pressed=true]{background:var(--selected);color:var(--white)}
+#clubMarket input:not([type=checkbox]){background:var(--raised);border:0;padding:8px 12px;border-radius:var(--rs);font-size:13px;min-height:36px}
+.kcMarketTools :is(select,button),#dealFilters select{font-size:13px;background-color:var(--raised);min-height:36px}
+#dealFilter[aria-expanded=true]{color:var(--accent)}
+#dealFilters{padding:12px 20px 0;gap:16px;font-size:13px;color:var(--sub)}
 #dealMax{width:85px}
-#dealInfo{color:var(--sub);font-size:12px;margin-bottom:8px}
+#dealInfo{color:var(--muted);font-size:13px;margin-bottom:4px}
 .kcDeal{grid-template-columns:minmax(155px,1.8fr) minmax(85px,1fr) .55fr .55fr .62fr .65fr .7fr 90px;gap:12px}
 .kcDeal>div:first-child{text-align:left}
-[data-edit],:is(#dealMore,#tradeMore){color:var(--green);font-size:13px;font-weight:500;min-height:38px;padding:4px 6px;border-radius:4px}
+[data-edit],:is(#dealMore,#tradeMore){color:var(--white);background:var(--raised);font-size:13px;font-weight:500;min-height:32px;padding:4px 12px;border-radius:var(--rs)}
 [data-edit]{justify-self:end;text-align:right}
-[data-edit]:is(:hover,:focus-visible,[aria-expanded=true]),:is(#dealMore,#tradeMore):hover{background:#283630}
-[data-edit] small{font-size:10px}
+[data-edit]:is(:hover,:focus-visible,[aria-expanded=true]),:is(#dealMore,#tradeMore):hover{background:var(--selected)}
+[data-edit] small{font-size:12px}
 :is(#dealMore,#tradeMore){display:block;margin:10px auto 16px;padding-inline:16px}
-#dealEditor{background:#242427;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 20px;scroll-margin-block:72px 92px}
+#dealEditor{background:var(--raised);display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 20px;scroll-margin-block:76px 92px}
 #dealEditor label{display:grid;gap:6px;color:var(--sub);font-size:12px}
-#clubMarket #dealAmount{width:170px;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+#clubMarket #dealAmount{width:170px;font-size:15px;text-align:right;background:var(--bg)}
 #dealEditor [aria-invalid=true]{outline:1px solid var(--red)}
 .kcPreview{display:grid;gap:5px;font-size:12px;color:var(--sub)}
 .kcPreview strong{font-size:15px;font-weight:500;color:var(--white)}
 .kcPreview .negative,#dealError{color:var(--red)}
 .kcPreview :empty{display:none}
 .kcEditorActions{margin-left:auto;display:flex;align-items:center;gap:8px}
-.kcEditorActions button{font-size:13px;padding:9px 12px;border-radius:4px}
+.kcEditorActions button{font-size:13px;font-weight:500;padding:9px 14px;border-radius:var(--rs)}
 .kcEditorActions [data-unplan]{color:var(--red)}
-.kcEditorActions [data-apply]{font-weight:600;background:var(--green);color:#0a2d1f}
-.kcEditorActions button:disabled{background:#39393c;color:var(--sub);cursor:default}
-.kcOffer.planned{background:#1b2923}
-.kcOffer:has([aria-expanded=true]){background:#242427}
-.kcBidNote{margin:2px 0 5px;color:var(--green);font-size:11px}
+.kcEditorActions [data-apply]{font-weight:600;background:var(--white);color:var(--bg)}
+.kcEditorActions button:disabled{background:var(--raised);color:var(--sub);cursor:default}
+.kcOffer.planned{background:var(--hover)}
+.kcOffer:has([aria-expanded=true]){background:var(--raised)}
+.kcBidNote{margin:-6px 0 8px 54px;color:var(--white);font-size:12px}
 .kcRank:is([data-level="1"],[data-level="2"]){color:var(--green)}
-.kcRank:is([data-level="4"],[data-level="5"]){color:#ff9665}
+.kcRank:is([data-level="4"],[data-level="5"]){color:var(--red)}
 .kcOffer .kcName{min-height:54px}
-.kcTime{font-weight:500;color:#d4d4de}
+.kcTime{font-weight:500;color:var(--white)}
 .kcCompactTime{display:none}
 #clubSquad,#clubMarket{container-type:inline-size}
 .kcRoster{container-type:inline-size}
 @container (max-width:620px){
-  .kcGrid{grid-template-columns:minmax(125px,1fr) 86px 39px 48px 30px;padding:0 12px}
-  .kcGrid>:nth-child(4),.kcGrid>:nth-child(5){display:none}
+  .kcGrid{grid-template-columns:minmax(125px,1fr) 86px 39px 34px 48px 30px;padding:0 12px}
+  .kcGrid>:nth-child(4),.kcGrid>:nth-child(6){display:none}
 }
 @container (max-width:435px){
-  .kcGrid{grid-template-columns:minmax(110px,1fr) 78px 34px 29px;padding:0 10px;gap:5px;font-size:12px}
-  .kcGrid>:nth-child(6){display:none}
+  .kcGrid{grid-template-columns:minmax(110px,1fr) 78px 34px 30px 29px;padding:0 10px;gap:5px;font-size:12px}
+  .kcGrid>:nth-child(7){display:none}
   .kcGrid .portrait{width:34px}
   .kcGrid .kcName b{font-size:15px}
   .kcGrid .kcName{gap:4px}
-  .kcGrid .kcName small{font-size:10px}
+  .kcGrid .kcName small{font-size:11px}
   .kcGrid .kcName em{display:none}
-  .kcLabels{font-size:10px}
+  .kcLabels{font-size:11px}
 }
 @container (max-width:870px){
   .kcDeal{grid-template-columns:minmax(145px,1fr) 83px 45px 54px 68px 83px;gap:8px}
@@ -186,7 +184,7 @@ body.kcApp{--bg:#141416;--panel:#1b1b1e;--raised:#252528;--line:#303033;--white:
 }
 @container (max-width:565px){
   .kcDeal{grid-template-columns:minmax(0,1fr) 76px 48px 56px 66px;gap:5px;padding:0 10px;font-size:12px}
-  .kcDeal.kcLabels{font-size:10px}
+  .kcDeal.kcLabels{font-size:11px}
   .kcDeal>.kcCol-avg,.kcDeal>.kcMetric{display:none}
   .kcDeal .kcName{gap:4px}
   .kcDeal .kcName b{font-size:15px}
@@ -207,8 +205,8 @@ body.kcApp{--bg:#141416;--panel:#1b1b1e;--raised:#252528;--line:#303033;--white:
   #dealFilters{padding:0 12px 12px}
 }
 @media(min-width:1051px) and (max-width:1220px){
-  .kcApp:not(.kcCompact){--rail:195px}
-  .kcApp .railBrand strong{font-size:19px}
+  .kcApp:not(.kcCompact){--railWidth:195px}
+  
   .kcApp .railBrand{padding-inline:9px}
 }
 @media(max-width:1220px){
@@ -219,14 +217,14 @@ body.kcApp{--bg:#141416;--panel:#1b1b1e;--raised:#252528;--line:#303033;--white:
   .kcApp .top>nav:last-child a span{display:none}
 }
 @media(max-width:1050px){
-  body.kcApp{--rail:0px;--edge:14px}
+  body.kcApp{--railWidth:0px;--edge:14px}
   body.kcApp #clubRail{height:56px;position:static;width:100%;flex-direction:row;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid var(--line);padding:0 14px}
   body.kcApp :is(.railLabel,.railFoot,#railToggle){display:none}
   body.kcApp .railBrand{padding:0}
   body.kcApp .railBrand strong{display:block}
   body.kcApp #clubList{display:flex;align-items:center;gap:6px;min-width:0;overflow:auto;padding:5px 0}
-  body.kcApp #clubList button{flex:none;min-height:38px;width:auto;padding:5px 10px;gap:6px;border-radius:4px}
-  body.kcApp #clubList button[aria-pressed=true]{background:#303033;color:var(--green)}
+  body.kcApp #clubList button{flex:none;min-height:38px;width:auto;margin:0;padding:3px 10px;gap:8px;border-radius:var(--rs)}
+  body.kcApp #clubList button[aria-pressed=true]{background:var(--raised)}
   body.kcApp .kcLeagueName{display:block}
 
   .kcEmblem{width:30px;height:30px;font-size:16px}
@@ -276,20 +274,24 @@ body.kcApp{--bg:#141416;--panel:#1b1b1e;--raised:#252528;--line:#303033;--white:
   .kcDeal .kcTime,.kcDeal [data-order="minutesLeft"],.kcDeal.kcLabels>span:nth-last-child(2){display:none}
   .kcDeal .kcName .portrait{width:28px}
   .kcDeal .kcName b{font-size:13px}
-  .kcDeal .kcName small{font-size:10px}
+  .kcDeal .kcName small{font-size:11px}
   .kcDeal .kcName small .crest{display:none}
   .kcDeal .kcName em{display:none}
-  .kcDeal .kcBidNote{font-size:10px}
+  .kcDeal .kcBidNote{font-size:11px}
   .kcDeal .kcCompactTime{display:block;color:var(--sub);font-size:11px;margin:0 0 7px 4px}
   .kcMarketBar{padding-inline:8px}
   #dealFilter{padding-inline:7px}
 }
+@container (max-width:335px){
+  .kcGrid{grid-template-columns:minmax(110px,1fr) 78px 30px 29px}
+  .kcGrid>:nth-child(3){display:none}
+}
 @media(max-width:390px){
 
-  .kcDeal.kcLabels{font-size:9px}
+  .kcDeal.kcLabels{font-size:11px}
   .kcTime{font-size:11px}
   .kcDeal .kcName small{flex-wrap:wrap}
-  .kcApp .top .sections button{font-size:11px;letter-spacing:-.02em}
+  .kcApp .top .sections button{font-size:11px}
   .kcApp .top{gap:4px}
   .kcEmblem{display:none}
   .kcApp .top>nav:last-child a{width:18px}
@@ -297,3 +299,17 @@ body.kcApp{--bg:#141416;--panel:#1b1b1e;--raised:#252528;--line:#303033;--white:
   .kcGrid .kcName .portrait{width:26px}
   .kcGrid .kcName small .crest{display:none}
 }
+:is(.kcHeading button,#clubSelection button,#clubUndo,#dealClear,.kcGroup button):enabled:hover{background:var(--selected)}
+.kcMember:has(+.kcGroup),.kcMember:last-child,.kcOffer:last-child{border-bottom:0}
+.kcMember>b{font-weight:600}
+#clubSelection{background:var(--raised)}#clubSelection button{background:var(--selected)}
+.kcPlus{width:min(80%,42px);margin-bottom:7px;border-radius:50%;border:1px solid #e9f3ec59;font-size:16px}
+.kcPlus+b{background:none;padding-block:0;color:#d5e4da}
+#clubPitch .portrait img{object-fit:contain;object-position:center bottom}
+.kcLine button:hover .kcPlus{border-color:var(--white);background:#e9f3ec1f}
+.kcLine button[aria-pressed=true] .kcPlus{background:var(--white);color:var(--plate)}
+.kcLine button:is(:hover,[aria-pressed=true]) .kcFace+b{background:var(--white);color:var(--plate)}
+#dealViews button:hover,#dealFilter:hover{color:var(--white)}
+#clubMarket #dealFilter{display:flex;align-items:center;gap:8px;border-radius:var(--rs)}
+#dealFilter::after{content:"";width:10px;height:7px;background:var(--arrow) center/contain no-repeat}
+#dealFilter[aria-expanded=true]::after{transform:rotate(180deg)}

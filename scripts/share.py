@@ -16,7 +16,7 @@ FILES = (
     'src/events.js', 'src/team-news.js', 'src/daily.js', 'src/availability.js', 'src/forecast.js',
     'src/league.js', 'src/pitch.js', 'src/planner.js', 'src/radar.js', 'src/dashboard.js',
     'src/teams.js', 'src/bundesliga.js', 'styles/bundesliga.css', 'src/plans.js', 'src/desktop.js', 'styles/desktop.css', 'src/season-import.js', 'src/account-season.js',
-    'assets/BarlowCondensed-Bold.ttf', 'assets/OFL.txt',
+    'assets/fonts/Archivo.woff2', 'assets/fonts/OFL-Archivo.txt',
     'daten/spieler-2026-27-st13.csv', 'daten/bundesliga-2026-27-st13.csv',
     'daten/spieler-index.json',
     'daten/liga-profile.json',
@@ -53,7 +53,7 @@ Lösche gespeicherte Kaderpläne bei Bedarf auch im Standardbrowser.
 
 Unabhängiges privates Projekt, kein offizielles Kickbase-Angebot.
 Die enthaltenen Leistungsdaten sind simuliert.
-Die Barlow-Lizenz liegt unter assets/OFL.txt. Spielplan von OpenLigaDB (ODbL 1.0).
+Die Lizenz der Schrift Archivo liegt unter assets/fonts/OFL-Archivo.txt. Spielplan von OpenLigaDB (ODbL 1.0).
 Weitere Quellen stehen im Dashboard.
 '''
 

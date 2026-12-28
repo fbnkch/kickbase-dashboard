@@ -155,7 +155,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
         const label=p?p.name+' wechseln':pos+' besetzen';
         const content=p?`<span class="xiFace">${portrait(p)}${crest(p.club)}</span>
           <strong>${surname(p)}</strong><small>${compact(price(p))}</small>`:
-          `<span class="xiPlus">+</span><strong>${positions[pos]}</strong>`;
+          `<span class="xiPlus"><i class="ico ico-plus" aria-hidden="true"></i></span><strong>${positions[pos]}</strong>`;
         return [`<button data-slot="${i}" data-pos="${pos}" ${p?`data-slug="${p.slug}"`:''} aria-pressed="${i===active}"
           aria-label="${safe(label)}" title="${safe(label)}">${content}</button>`];
       });
@@ -180,7 +180,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
   function picker(){
     const {pos,player:p}=lineup.slots[active];
     const current=p?`<div class="xiCurrent">
-      <button id="xiProfile" title="Profil öffnen">${portrait(p)}<span>${safe(p.name)} ↗<small>${compact(price(p))}, ${number(p.weighted,0)} xPts / ST</small>${season(p)}</span></button>
+      <button id="xiProfile" title="Profil öffnen">${portrait(p)}<span>${safe(p.name)} <i class="ico ico-out" aria-hidden="true"></i><small>${compact(price(p))}, ${number(p.weighted,0)} xPts / ST</small>${season(p)}</span></button>
       <button id="xiOffer" ${held.has(p.slug)?'hidden':''}>Gebot</button>
       <button id="xiRemove">${held.has(p.slug)?'Auf die Bank':'Entfernen'}</button></div>`:'';
     $('xiSelected').innerHTML=`<div class="pair"><h3>${pos} ${p?'wechseln':'besetzen'}</h3>
@@ -220,7 +220,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
     const range=min&&max?min+'–'+max:min?'ab '+min:max?'bis '+max:'';
     const summary=[error||(range&&range+' Mio. €'),matchups.summary()].filter(Boolean).join(', ');
     const active=$('xiActive');
-    active.textContent=summary?summary+'  ×':'';
+    active.textContent=summary?summary+' zurücksetzen':'';
     active.hidden=!$('xiFilterPanel').hidden||!summary;
     active.setAttribute('aria-label',summary+', Filter löschen');
   }
@@ -265,7 +265,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
         <span class="xiPlayer">${portrait(p)}<span><b title="${safe(p.name)}">${p.name.includes(' ')?`<span>${safe(p.name.split(' ')[0])} </span>`:''}${surname(p)}</b><small>${crest(p.club)}${safe(p.club)}${info}</small></span></span>
         <span>${pct(p.start)}</span><b>${showValue?number(Strategy.efficiency(p,quotes),1):showTotal?number(p.expected,Number.isInteger(p.expected)?0:1):number(p.weighted,0)}</b>
         <span class="xiMarket">${compact(p.price)}</span>
-        <span class="${warning?'negative':''}">${compact(price(p))}</span><i aria-hidden="true">+</i>
+        <span class="${warning?'negative':''}">${compact(price(p))}</span><i class="ico-plus" aria-hidden="true"></i>
         <span class="xiDetails">${season(p)}<span class="xiGames">${opponents(p)}</span></span></button>`;
     }).join('')||`<p class="roomEmpty" role="status">${error||'Kein Treffer. Prüfe Suche und Filter.'}</p>`;
     $('xiCandidates').scrollTop=0;

@@ -63,8 +63,8 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
   const displayDate=l=>l.stamp.slice(0,10).split('-').reverse().join('.')+', '+l.stamp.slice(11);
   const normalize=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
   const badge=p=>{
-    const icon={'sicher':'✓','wahrscheinlich':'↗','unsicher':'?','spielt nicht':'×'}[p.status];
-    return icon?`<span class="kcStatus" data-state="${safe(p.status)}" title="Startelf laut Kickbase – ${safe(p.status)}" aria-label="Startelf ${safe(p.status)}">${icon}</span>`:'';
+    const icon={'sicher':'check','wahrscheinlich':'up','unsicher':'ask','spielt nicht':'x'}[p.status];
+    return icon?`<span class="kcStatus" data-state="${safe(p.status)}" title="Startelf laut Kickbase – ${safe(p.status)}" role="img" aria-label="Startelf ${safe(p.status)}"><i class="ico ico-${icon}"></i></span>`:'';
   };
   const identity=p=>`<button class="kcName" data-kprofile="${p.slug}" aria-label="Profil von ${safe(p.name)} öffnen">
     ${portrait({...p,photo:bySlug(p.slug)?.photo})}<span><b>${shortName(p)}</b>${badge(p)}<small>${crest(p.club)}${safe(p.club)}${p.listed?' <em>Angeboten</em>':''}</small></span></button>`;
@@ -100,7 +100,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
     }).join('');
     $('clubDate').textContent='Lokaler Stand '+displayDate(league);
     $('clubDate').hidden=tab==='dealsTab';
-    if(Daily.live)$('clubDate').textContent='Kickbase · '+displayDate(league);
+    if(Daily.live)$('clubDate').textContent='Kickbase, '+displayDate(league);
   }
   function collapse(value){
     document.body.classList.toggle('kcCompact',value);
@@ -226,13 +226,13 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
     $('clubFormation').value=plan().formation;
     $('clubUndo').disabled=!undo.get(league).length;
     $('clubSelection').hidden=!chosen;
-    if(chosen)$('clubSelection').innerHTML=`<b>${role} auswählen</b><button data-stop>Alle anzeigen ×</button>`;
+    if(chosen)$('clubSelection').innerHTML=`<b>${role} auswählen</b><button data-stop>Alle anzeigen</button>`;
     const groups=Object.keys(positions).filter(pos=>!chosen||pos===role).map(pos=>{
       const options=players.filter(p=>p.position===pos);
       const empty=options.length===0;
       const available=league.market.some(p=>p.position===pos&&!plan().buys[p.slug]);
       if(empty&&!chosen&&!available)return '';
-      return `<div class="kcGroup"><span>${pos}</span>${available&&(chosen||empty)?`<button data-shop="${pos}" aria-label="Transfers für ${pos}">Zum Markt ↗</button>`:''}</div>`+
+      return `<div class="kcGroup"><span>${pos}</span>${available&&(chosen||empty)?`<button data-shop="${pos}" aria-label="Transfers für ${pos}">Zum Markt</button>`:''}</div>`+
         options.map(p=>{
           const index=slots.indexOf(p.slug),active=index>=0,swap=chosen&&index!==selected;
           const action=swap?'Einwechseln':active?'Auf die Bank':'Aufstellen';
@@ -240,25 +240,25 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
           return `<div class="kcMember kcGrid">
             ${identity(p)}
             <span class="kcValue">${number(p.price,0)}<small class="${profit==null?'kcNew':profit<0?'negative':'positive'}">${profit==null?'Geplant':(profit>0?'+':'')+number(profit,0)}</small></span>
-            <b>${number(p.avg,0)}</b><span>${number(p.points,0)}</span>${form(p)}
+            <b>${number(p.avg,0)}</b><span>${number(p.points,0)}</span><span>${number(bySlug(p.slug)?.weighted,0)}</span>${form(p)}
             <span class="kcNext">${safe(p.next||codes[bySlug(p.slug)?.games?.[0]?.opponent]||'–')}</span>
-            <button data-field="${p.slug}" class="kcAction ${active&&!swap?'remove':''}" title="${action}" aria-label="${safe(p.name)} – ${action}">${active&&!swap?'×':'+'}</button>
+            <button data-field="${p.slug}" class="kcAction ${active&&!swap?'remove':''}" title="${action}" aria-label="${safe(p.name)} – ${action}"><i class="ico ico-${active&&!swap?'minus':'plus'}"></i></button>
           </div>`;
         }).join('')+(chosen&&empty?'<p class="kcEmpty">Auf dieser Position hast du noch keinen Spieler.</p>':'');
     });
-    $('clubRows').innerHTML=`<div class="kcGrid kcLabels"><span>Spieler</span><span>Wert / Gewinn</span><span>Ø Pkt.</span><span>Pkt.</span><span>Form</span><span>Gegner</span><span></span></div>${groups.join('')}`;
+    $('clubRows').innerHTML=`<div class="kcGrid kcLabels"><span>Spieler</span><span>Wert / Gewinn</span><span>Ø Pkt.</span><span>Pkt.</span><span title="Prognose pro Spieltag">xPts</span><span>Form</span><span>Gegner</span><span></span></div>${groups.join('')}`;
     const changes=[...Object.keys(plan().buys),...Object.keys(plan().sales)];
     $('clubMoves').hidden=!changes.length;
     $('clubMoves').innerHTML=`<div class="kcGroup">Geplante Transfers</div>`+changes.map(slug=>{
       const buy=plan().buys[slug],p=(buy?league.market:league.squad).find(p=>p.slug===slug);
-      return `<div class="kcChange"><span>${buy?'Zugang':'Abgang'} <b>${safe(p.name)}</b></span><span>${buy?'−':'+'}${euro(buy||plan().sales[slug])}</span><button data-revert="${slug}" aria-label="Transfer von ${safe(p.name)} zurücknehmen">×</button></div>`;
+      return `<div class="kcChange"><span>${buy?'Zugang':'Abgang'} <b>${safe(p.name)}</b></span><span>${buy?'−':'+'}${euro(buy||plan().sales[slug])}</span><button data-revert="${slug}" aria-label="Transfer von ${safe(p.name)} zurücknehmen"><i class="ico ico-x" aria-hidden="true"></i></button></div>`;
     }).join('');
     $('clubSlots').innerHTML=Object.keys(positions).reverse().map(pos=>{
       const row=roles.map((p,i)=>p===pos?i:-1).filter(i=>i>=0);
       return `<div class="kcLine" style="--places:${row.length}">${row.map(i=>{
         const p=players.find(p=>p.slug===slots[i]);
         return `<button data-kcslot="${i}" aria-label="${p?safe(p.name)+' wechseln':pos+' besetzen'}" aria-pressed="${i===selected}">
-          ${p?`<span class="kcFace">${portrait({...p,photo:bySlug(p.slug)?.photo})}${badge(p)}</span><b>${shortName(p)}</b>`:`<span class="kcPlus">+</span><b>${positions[pos]}</b>`}</button>`;
+          ${p?`<span class="kcFace">${portrait({...p,photo:bySlug(p.slug)?.photo})}${badge(p)}</span><b>${shortName(p)}</b>`:`<span class="kcPlus"><i class="ico ico-plus" aria-hidden="true"></i></span><b>${positions[pos]}</b>`}</button>`;
       }).join('')}</div>`;
     }).join('');
     const xp=slots.filter(Boolean).map(id=>bySlug(id)?.weighted);
@@ -404,7 +404,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
       return sign*(typeof x==='string'?x.localeCompare(y,'de'):x-y);
     });
     const count=[club,match,cap,affordable].filter(Boolean).length;
-    $('dealFilter').textContent='Filter'+(count?' ('+count+')':'')+($('dealFilters').hidden?' ▾':' ▴');
+    $('dealFilter').textContent='Filter'+(count?' ('+count+')':'');
     const head=(key,label)=>`<button data-order="${key}" class="kcCol-${key}" aria-label="${label} sortieren${sort===key?(ascending?', aufsteigend':', absteigend'):''}" ${sort===key?'data-sorted':''}>${label}${sort===key?(ascending?' ↑':' ↓'):''}</button>`;
     const labels=`<div class="kcDeal kcLabels">${head('name','Spieler')}${head('price','Marktwert')}${head('avg','Ø Pkt.')}${head('points','Pkt.')}${head('xp','xPts/ST')}${head('rank','Gegner')}${sell?'<span>Gebot</span>':head('minutesLeft','Restzeit')}<span></span></div>`;
     $('dealMore').hidden=filtered.length<=visibleRows;

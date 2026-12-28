@@ -30,7 +30,7 @@ internal sealed class Kadercheck : Form
     Rectangle previousBounds;
     FormWindowState previousState;
     string status = "Gespeicherter Stand";
-    string version = "v" + ReleaseInfo.Version + " · Auf Updates prüfen";
+    string version = "v" + ReleaseInfo.Version + ", auf Updates prüfen";
     [DllImport("dwmapi.dll")]
     static extern int DwmSetWindowAttribute(IntPtr handle, int attribute, ref int value, int size);
 
@@ -124,7 +124,7 @@ internal sealed class Kadercheck : Form
         MinimumSize = new Size(740, 540);
         var area = Screen.PrimaryScreen.WorkingArea;
         Size = new Size(Math.Min(area.Width - 40, 1540), Math.Min(area.Height - 40, 980));
-        BackColor = Color.FromArgb(20,20,22);
+        BackColor = Color.FromArgb(16,17,18);
         ForeColor = Color.White;
         Font = new Font("Segoe UI", 10);
         if (testing) { ShowInTaskbar = false; Opacity = 0; }
@@ -132,6 +132,8 @@ internal sealed class Kadercheck : Form
             int dark = 1;
             if (DwmSetWindowAttribute(Handle,20,ref dark,4) != 0)
                 DwmSetWindowAttribute(Handle,19,ref dark,4);
+            int caption = 0x0E0D0C; // Windows 11: Titelleiste in der Farbe der Seitenleiste
+            DwmSetWindowAttribute(Handle,35,ref caption,4);
         };
         canUpdate = !testing && !offline && String.Equals(Application.ExecutablePath, Updates.Installed, StringComparison.OrdinalIgnoreCase);
         if (canUpdate) Shown += async delegate { await CheckVersion(false); };
@@ -179,7 +181,7 @@ internal sealed class Kadercheck : Form
             if (IsDisposed) return;
             if (target != null) {
                 applyOnExit = true;
-                version = "v" + target + " · Installation beim Schließen";
+                version = "v" + target + ", Installation beim Schließen";
                 RenderState();
             } else if (manual) MessageBox.Show("Du hast die aktuelle Version.", Text);
         } catch (Exception) {
@@ -414,7 +416,7 @@ internal sealed class Kadercheck : Form
             }
             await Navigate();
             status = syncError ? (leagues.Result != 0 ? "Liga-Abgleich unvollständig" : "Quellen im Datencheck prüfen")
-                : (mode == "leagues" ? "Kader" : mode == "sources" ? "Bundesliga" : "Abgleich") + " · " + DateTime.Now.ToString("HH:mm") + " Uhr";
+                : (mode == "leagues" ? "Kader" : mode == "sources" ? "Bundesliga-Daten" : "Alle Daten") + " geladen, " + DateTime.Now.ToString("HH:mm") + " Uhr";
         } catch (Exception ex) {
             if (IsDisposed) return;
             syncError = true;

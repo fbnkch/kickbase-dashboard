@@ -15,7 +15,7 @@
     dialog.id='leagueProfileDrawer';
     dialog.className='profileDrawer';
     dialog.setAttribute('aria-labelledby','drawerPlayerName');
-    dialog.innerHTML='<div class="drawerToolbar"><button type="button" data-drawer-back hidden>‹ Profil</button><span>Spielerprofil</span><button type="button" data-drawer-close aria-label="Spielerprofil schließen">Schließen</button></div><div class="drawerContent"></div>';
+    dialog.innerHTML='<div class="drawerToolbar"><button type="button" data-drawer-back hidden>Zum Profil</button><span>Spielerprofil</span><button type="button" data-drawer-close aria-label="Spielerprofil schließen">Schließen</button></div><div class="drawerContent"></div>';
     document.body.append(dialog);
     dialog.addEventListener('click',event=>{
       if(event.target===dialog){
@@ -73,6 +73,7 @@
       <section class="drawerStats" aria-label="Spielerwerte">
         <div><small>Punkte</small><strong>${number(context.points??player.points)}</strong></div>
         <div><small>Ø Punkte</small><strong>${number(context.avg??player.mean,1)}</strong></div>
+        ${Number.isFinite(player.weighted)?`<div title="Prognose pro Spieltag"><small>xPts / ST</small><strong>${number(player.weighted,1)}</strong></div>`:''}
         ${context.profit!=null?`<div><small>Gewinn / Verlust</small><strong class="${context.profit<0?'negative':'positive'}">${signed(context.profit)} €</strong></div>`:''}
       </section>
       <p class="drawerNote">${latest?'Ligastand vom '+escape(stamp):'Spielerprofil bis ST '+helpers.rounds}${context.league?' für '+escape(context.league):''}</p>

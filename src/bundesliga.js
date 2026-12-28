@@ -4,6 +4,38 @@ function leagueDate(iso,clock=false){
     ...(clock?{hour:'2-digit',minute:'2-digit'}:{})});
 }
 
+// Shows a story inside the app. The daily sync brings the opening of LigaInsider stories, kicker shares a teaser in its feed.
+function createNewsReader({safe,crest}){
+  const dialog=document.createElement('dialog');
+  dialog.id='newsReader';
+  dialog.className='profileDrawer';
+  dialog.setAttribute('aria-labelledby','newsReaderTitle');
+  document.body.append(dialog);
+  const close=()=>dialog.open&&dialog.close();
+  dialog.addEventListener('click',e=>{
+    if(e.target.closest('[data-close]')||(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left))close();
+  });
+  dialog.addEventListener('close',()=>document.body.classList.remove('profileDrawerOpen'));
+  window.addEventListener('popstate',close);
+  function open(item){
+    const text=item.source==='LigaInsider'?Daily.texts[new URL(item.url).pathname]||[]:item.teaser?[item.teaser]:[];
+    const note=item.source==='kicker'?'kicker gibt nur den Anfang der Meldung frei.':
+      text.length?(Daily.fullTexts?'':'Das ist der Anfang der Meldung.'):'Der Text ist noch nicht geladen. Der nächste Abgleich holt weitere Meldungen nach.';
+    dialog.innerHTML=`<div class="drawerToolbar"><span>${item.source}</span><button type="button" data-close>Schließen</button></div>
+      <article class="drawerContent">
+        <p class="readerMeta">${item.club?crest(item.club)+`<b>${safe(item.club)}</b>`:''}<time datetime="${safe(item.published)}">${leagueDate(item.published,true)} Uhr</time></p>
+        <h2 id="newsReaderTitle">${safe(item.title)}</h2>
+        ${text.map(part=>part.startsWith('# ')?`<h3>${safe(part.slice(2))}</h3>`:`<p>${safe(part)}</p>`).join('')}
+        ${note?`<p class="drawerNote">${note}</p>`:''}
+        <a class="readerSource" href="${safe(item.url)}" target="_blank" rel="noopener noreferrer">${text.length&&!note?'Original bei':'Weiterlesen bei'} ${item.source} <i class="ico ico-out" aria-hidden="true"></i></a>
+      </article>`;
+    document.body.classList.add('profileDrawerOpen');
+    dialog.showModal();
+    dialog.scrollTop=0;
+  }
+  return {open};
+}
+
 function createBundesligaNews({$,safe,crest,codes,onChange,openClub}){
   const clubs=Object.keys(codes).sort((a,b)=>a.localeCompare(b,'de'));
   $('newsClub').add(new Option('Alle Vereine',''));
@@ -38,11 +70,16 @@ function createBundesligaNews({$,safe,crest,codes,onChange,openClub}){
   const size=15;
   let limit=size;
   function story(item,compact=false){
-    return `<a class="leagueStory" target="_blank" rel="noopener noreferrer" href="${safe(item.url)}">
+    return `<button type="button" class="leagueStory" data-news="${safe(item.url)}">
       ${compact?'':`<span class="newsBadge">${item.club?crest(item.club):''}</span>`}
       <span><small>${!compact&&item.club?`<b>${safe(item.club)}</b>`:''}${item.source}<time datetime="${safe(item.published)}">${leagueDate(item.published,true)}</time></small>
-      <span>${safe(item.title)}</span></span><span class="launchIcon" aria-hidden="true">↗</span></a>`;
+      <span>${safe(item.title)}</span></span><span class="launchIcon"><i class="ico ico-next" aria-hidden="true"></i></span></button>`;
   }
+  const reader=createNewsReader({safe,crest});
+  document.addEventListener('click',e=>{
+    const item=links.get(e.target.closest('[data-news]')?.dataset.news);
+    if(item)reader.open(item);
+  });
   function show(){
     const q=normalize($('newsSearch').value),club=$('newsClub').value,source=$('newsSource').value;
     $('newsTeam').hidden=!club;
@@ -138,7 +175,7 @@ function createLineups({$,number,portrait,crest,codes,safe,news,lookup,openNews}
     $('lineupMetric').disabled=!valid;
     $('lineupOptions').innerHTML='';
     const sourceUrl=teamNews.clubs[club].url.replace('/bundesliga/team/','/');
-    const link=`<a href="${sourceUrl}" target="_blank" rel="noopener noreferrer">LigaInsider ↗</a>`;
+    const link=`<a href="${sourceUrl}" target="_blank" rel="noopener noreferrer">LigaInsider <i class="ico ico-out" aria-hidden="true"></i></a>`;
     if(!valid){
       $('lineupPitch').innerHTML=`<p>${game?'Für Spieltag '+first+' liegt noch keine Prognose vor.':'Die Saison ist beendet.'}</p>`;
       $('lineupCredit').innerHTML=link;
