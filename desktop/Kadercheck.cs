@@ -4,6 +4,8 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Web.Script.Serialization;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -24,12 +26,14 @@ internal sealed class Kadercheck : Form
     static bool testing, projectCheck;
     static int result;
     readonly WebView2 web = new WebView2();
-    readonly ToolStrip bar = new ToolStrip();
-    readonly ToolStripButton back = new ToolStripButton("Zurück");
-    readonly ToolStripButton next = new ToolStripButton("Vor");
-    readonly ToolStripButton refresh = new ToolStripButton("Aktualisieren");
-    readonly ToolStripLabel status = new ToolStripLabel();
-    readonly ToolStripButton version = new ToolStripButton("v" + ReleaseInfo.Version);
+    bool fullscreen, canUpdate, syncError;
+    Rectangle previousBounds;
+    FormWindowState previousState;
+    string status = "Gespeicherter Stand";
+    string version = "v" + ReleaseInfo.Version + " · Auf Updates prüfen";
+    [DllImport("dwmapi.dll")]
+    static extern int DwmSetWindowAttribute(IntPtr handle, int attribute, ref int value, int size);
+
     bool checking, applyOnExit;
     readonly Label landing = new Label();
     readonly string folder;
@@ -124,32 +128,13 @@ internal sealed class Kadercheck : Form
         ForeColor = Color.White;
         Font = new Font("Segoe UI", 10);
         if (testing) { ShowInTaskbar = false; Opacity = 0; }
-        bar.GripStyle = ToolStripGripStyle.Hidden;
-        bar.Renderer = new DarkRenderer();
-        bar.BackColor = Color.FromArgb(31,31,34);
-        bar.ForeColor = ForeColor;
-        bar.Font = new Font("Segoe UI", 9);
-        bar.Padding = new Padding(8,3,8,3);
-        bar.Items.AddRange(new ToolStripItem[]{back,next,refresh,status});
-        foreach (var button in new[]{back,next,refresh}) {
-            button.Padding = new Padding(7,4,7,4);
-            button.Enabled = false;
-        }
-        refresh.Alignment = ToolStripItemAlignment.Right;
-        if (!testing && !offline && String.Equals(Application.ExecutablePath, Updates.Installed, StringComparison.OrdinalIgnoreCase)) {
-            bar.Items.Add(version);
-            version.Alignment = ToolStripItemAlignment.Right;
-            version.ToolTipText = "Nach Programmupdates suchen";
-            version.AccessibleName = version.ToolTipText;
-            version.Click += async delegate { await CheckVersion(true); };
-            Shown += async delegate { await CheckVersion(false); };
-        }
-        refresh.ForeColor = Color.FromArgb(32,220,136);
-        status.ForeColor = Color.FromArgb(200,201,206);
-        status.Margin = new Padding(15,0,0,0);
-        back.Click += delegate { if (web.CanGoBack) web.GoBack(); };
-        next.Click += delegate { if (web.CanGoForward) web.GoForward(); };
-        refresh.Click += async delegate { await UpdateData(); };
+        HandleCreated += delegate {
+            int dark = 1;
+            if (DwmSetWindowAttribute(Handle,20,ref dark,4) != 0)
+                DwmSetWindowAttribute(Handle,19,ref dark,4);
+        };
+        canUpdate = !testing && !offline && String.Equals(Application.ExecutablePath, Updates.Installed, StringComparison.OrdinalIgnoreCase);
+        if (canUpdate) Shown += async delegate { await CheckVersion(false); };
         landing.Text = "Kadercheck wird geöffnet …";
         landing.TextAlign = ContentAlignment.MiddleCenter;
         landing.Dock = DockStyle.Fill;
@@ -157,9 +142,7 @@ internal sealed class Kadercheck : Form
         web.DefaultBackgroundColor = BackColor;
         Controls.Add(web);
         Controls.Add(landing);
-        Controls.Add(bar);
         landing.BringToFront();
-        bar.BringToFront();
         Shown += async delegate {
             try {
                 await InitBrowser();
@@ -173,9 +156,7 @@ internal sealed class Kadercheck : Form
                 if (!personal && !offline)
                     File.WriteAllText(Path.Combine(folder, "leagues.local.js"), Empty, new UTF8Encoding(false));
                 await Navigate();
-                status.Text = "Gespeicherter Stand";
-                if (!offline) await UpdateData();
-                else refresh.Enabled = true;
+                if (!offline) await UpdateData("all",true);
             } catch (Exception ex) { Fail(ex); Close(); }
         };
         FormClosing += delegate(object sender, FormClosingEventArgs e) {
@@ -198,25 +179,76 @@ internal sealed class Kadercheck : Form
             if (IsDisposed) return;
             if (target != null) {
                 applyOnExit = true;
-                version.Text = "v" + target + " beim Schließen";
-                version.ForeColor = refresh.ForeColor;
-                version.ToolTipText = File.Exists(Path.Combine(Updates.Cache, "failed"))
-                    ? "Letzte Installation fehlgeschlagen. Kadercheck versucht es beim Schließen erneut."
-                    : "Update geprüft. Nach dem Datenabgleich schließen, um es zu installieren.";
+                version = "v" + target + " · Installation beim Schließen";
+                RenderState();
             } else if (manual) MessageBox.Show("Du hast die aktuelle Version.", Text);
         } catch (Exception) {
             if (IsDisposed) return;
-            version.ToolTipText = "Updateprüfung fehlgeschlagen. Erneut versuchen";
+            version = "Updateprüfung wiederholen";
+            RenderState();
             if (manual) MessageBox.Show("Das Update konnte nicht geladen oder geprüft werden. Deine Version bleibt erhalten.", Text);
         } finally { checking = false; }
     }
 
-    sealed class DarkRenderer : ToolStripProfessionalRenderer
+    void RenderState()
     {
-        protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e) { }
-        protected override void OnRenderButtonBackground(ToolStripItemRenderEventArgs e) {
-            if (e.Item.Selected || e.Item.Pressed)
-                using (var brush = new SolidBrush(Color.FromArgb(57,58,62))) e.Graphics.FillRectangle(brush, new Rectangle(Point.Empty, e.Item.Size));
+        if (!ready || IsDisposed || web.IsDisposed) return;
+        web.CoreWebView2.PostWebMessageAsJson(new JavaScriptSerializer().Serialize(new {
+            version = canUpdate ? version : "", busy = running, pending = pendingReload,
+            full = fullscreen, canBack = web.CanGoBack, canForward = web.CanGoForward,
+            status = status, error = syncError
+        }));
+    }
+
+    void ToggleFullscreen()
+    {
+        if (!fullscreen) {
+            var screen = Screen.FromControl(this);
+            previousState = WindowState;
+            previousBounds = previousState == FormWindowState.Normal ? Bounds : RestoreBounds;
+            WindowState = FormWindowState.Normal;
+            FormBorderStyle = FormBorderStyle.None;
+            Bounds = screen.Bounds;
+        } else {
+            FormBorderStyle = FormBorderStyle.Sizable;
+            Bounds = previousBounds;
+            WindowState = previousState;
+        }
+        fullscreen = !fullscreen;
+        RenderState();
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys key)
+    {
+        if (key == Keys.F11 || (fullscreen && key == Keys.Escape && !web.ContainsFocus)) {
+            ToggleFullscreen();
+            return true;
+        }
+        return base.ProcessCmdKey(ref msg,key);
+    }
+
+    bool IsDashboard(string url)
+    {
+        Uri target;
+        return Uri.TryCreate(url,UriKind.Absolute,out target) && target.IsFile && !target.IsUnc &&
+            String.Equals(target.LocalPath,entry.LocalPath,StringComparison.OrdinalIgnoreCase);
+    }
+
+    async void Command(object sender, CoreWebView2WebMessageReceivedEventArgs e)
+    {
+        if (!ready || !IsDashboard(e.Source)) return;
+        string command;
+        try { command = e.TryGetWebMessageAsString(); }
+        catch (ArgumentException) { return; }
+        switch (command) {
+            case "back": if (web.CanGoBack) web.GoBack(); break;
+            case "next": if (web.CanGoForward) web.GoForward(); break;
+            case "fullscreen": ToggleFullscreen(); break;
+            case "exit": if (fullscreen) ToggleFullscreen(); break;
+            case "version": if (canUpdate) await CheckVersion(true); break;
+            case "all": case "sources": case "leagues": case "apply":
+                if (!testing) await UpdateData(command,false);
+                break;
         }
     }
 
@@ -251,20 +283,17 @@ internal sealed class Kadercheck : Form
         await web.EnsureCoreWebView2Async(env);
         var core = web.CoreWebView2;
         core.Settings.AreHostObjectsAllowed = false;
-        core.Settings.IsWebMessageEnabled = false;
+        core.Settings.IsWebMessageEnabled = true;
         core.Settings.AreDevToolsEnabled = false;
         core.Settings.IsStatusBarEnabled = false;
         core.Settings.IsPasswordAutosaveEnabled = false;
         core.Settings.IsGeneralAutofillEnabled = false;
-        await core.AddScriptToExecuteOnDocumentCreatedAsync(
-            "addEventListener('input',()=>{window.kcEditing=true},true);");
+        core.WebMessageReceived += Command;
         core.PermissionRequested += delegate(object sender, CoreWebView2PermissionRequestedEventArgs e) {
             e.State = CoreWebView2PermissionState.Deny;
         };
         core.NavigationStarting += delegate(object sender, CoreWebView2NavigationStartingEventArgs e) {
-            Uri target;
-            if (Uri.TryCreate(e.Uri, UriKind.Absolute, out target) && target.IsFile &&
-                String.Equals(target.LocalPath, entry.LocalPath, StringComparison.OrdinalIgnoreCase)) return;
+            if (IsDashboard(e.Uri)) return;
             e.Cancel = true;
             if (e.IsUserInitiated) External(e.Uri);
         };
@@ -272,7 +301,7 @@ internal sealed class Kadercheck : Form
             e.Handled = true;
             if (e.IsUserInitiated) External(e.Uri);
         };
-        core.HistoryChanged += delegate { back.Enabled = web.CanGoBack; next.Enabled = web.CanGoForward; };
+        core.HistoryChanged += delegate { RenderState(); };
     }
 
     static void External(string raw)
@@ -299,14 +328,15 @@ internal sealed class Kadercheck : Form
         ready = true;
         landing.Hide();
         web.Focus();
+        RenderState();
     }
 
-    Task<int> Worker(bool league, bool check)
+    Task<int> Worker(bool league, bool check, bool launch = false)
     {
         var rt = Path.Combine(Install, "runtime");
         var exe = Path.Combine(rt, league ? "node.exe" : @"python\python.exe");
         var args = league ? @"scripts\league-browser.cjs" : "-X utf8 \""+Path.Combine(rt, "python", "runner.py")+"\"";
-        args += check ? " --check --offline-test" : league ? "" : " --launch";
+        args += check ? " --check --offline-test" : !league && launch ? " --launch" : "";
         var start = new ProcessStartInfo(exe, args) {
             UseShellExecute=false, CreateNoWindow=true, WorkingDirectory=folder,
             RedirectStandardOutput=true, RedirectStandardError=true
@@ -331,63 +361,102 @@ internal sealed class Kadercheck : Form
     async Task<bool> Editing()
     {
         return await web.CoreWebView2.ExecuteScriptAsync(
-            "Boolean(window.kcEditing || document.querySelector('dialog[open]') || document.querySelector('#planApply:not([hidden])'))") == "true";
+            @"Boolean(document.querySelector('dialog[open],#planApply:not([hidden]),#dealAmount') ||
+                document.activeElement.matches('textarea,input:not([type=button]):not([type=checkbox]),[contenteditable=true]'))") == "true";
     }
 
-    async Task UpdateData()
+    async Task UpdateData(string mode, bool launch)
     {
-        if (running) return;
+        if (running || pendingReload != (mode == "apply")) return;
         running = true;
-        refresh.Enabled = false;
+        RenderState();
         try {
             if (pendingReload) {
+                if (await Editing()) {
+                    status = "Bitte zuerst die Eingabe abschließen";
+                    return;
+                }
                 await Navigate();
                 pendingReload = false;
-                refresh.Text = "Aktualisieren";
-                status.Text = "Daten geladen";
+                status = syncError ? "Abgleich unvollständig" : "Stand geladen";
                 return;
             }
-            status.Text = "Lade Daten. Bei Bedarf im Kickbase-Fenster anmelden.";
+            syncError = false;
+            status = mode == "sources" ? "Lade Bundesliga-Daten …" : "Lade Kader und Transfers …";
+            RenderState();
             var publicFile = Path.Combine(folder, "daily.local.js");
-            var firstLaunch = !personal && new FileInfo(publicFile).Length < 64;
-            var data = Worker(false,false);
-            var leagues = Worker(true,false);
+            var firstLaunch = launch && !personal && new FileInfo(publicFile).Length < 64;
+            var data = mode == "leagues" ? Task.FromResult(0) : Worker(false,false,launch);
+            var leagues = mode == "sources" ? Task.FromResult(0) : Worker(true,false);
             if (firstLaunch) {
-                // Prices arrive before the full news and lineup refresh.
                 while (!data.IsCompleted && !leagues.IsCompleted && new FileInfo(publicFile).Length < 64) {
                     await Task.WhenAny(data, leagues, Task.Delay(750));
                     if (IsDisposed) return;
                 }
                 if (!data.IsCompleted && !leagues.IsCompleted && !await Editing()) await Navigate();
             }
-            await Task.WhenAny(data, leagues);
-            if (IsDisposed) return;
-            status.Text = leagues.IsCompleted ? "Lade News und Spielplan …" : "Warte auf Kickbase …";
-            if (!personal && (!data.IsCompleted || !leagues.IsCompleted) && !await Editing()) await Navigate();
+            if (mode == "all") {
+                await Task.WhenAny(data, leagues);
+                if (IsDisposed) return;
+                if (!data.IsCompleted || !leagues.IsCompleted) {
+                    status = leagues.IsCompleted ? "Lade Bundesliga-Daten …" : "Warte auf Kickbase …";
+                    RenderState();
+                    if ((leagues.IsCompleted || firstLaunch) && !await Editing()) await Navigate();
+                }
+            }
             await Task.WhenAll(data, leagues);
             if (IsDisposed) return;
+            syncError = data.Result != 0 || leagues.Result != 0;
             if (await Editing()) {
                 pendingReload = true;
-                refresh.Text = "Stand laden";
-                status.Text = "Prüfung beendet. Lade den Stand nach deiner Eingabe.";
+                status = "Neue Daten verfügbar";
                 return;
             }
             await Navigate();
-            status.Text = data.Result != 0 || leagues.Result != 0
-                ? "Abgleich unvollständig. Details im Datencheck." : "Aktualisiert um " + DateTime.Now.ToString("HH:mm") + " Uhr";
+            status = syncError ? (leagues.Result != 0 ? "Liga-Abgleich unvollständig" : "Quellen im Datencheck prüfen")
+                : (mode == "leagues" ? "Kader" : mode == "sources" ? "Bundesliga" : "Abgleich") + " · " + DateTime.Now.ToString("HH:mm") + " Uhr";
         } catch (Exception ex) {
             if (IsDisposed) return;
-            status.Text = "Aktualisierung fehlgeschlagen";
+            syncError = true;
+            status = "Aktualisierung fehlgeschlagen";
             MessageBox.Show(ex.Message, Text);
         } finally {
             running = false;
-            if (!IsDisposed) refresh.Enabled = true;
+            RenderState();
         }
+    }
+
+    async Task CheckWindow()
+    {
+        if (web.Bounds != ClientRectangle ||
+            await web.CoreWebView2.ExecuteScriptAsync(
+                @"(()=>{const t=document.querySelector('#teamsTab'),r=t.getBoundingClientRect();
+                    return !!document.querySelector('#desktopDock') && r.top>=0 &&
+                    t.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))})()") != "true")
+            throw new Exception("Die Navigation ist verdeckt.");
+        foreach (var state in new[] { FormWindowState.Normal, FormWindowState.Maximized }) {
+            WindowState = state;
+            await Task.Delay(150);
+            var prior = Bounds;
+            var expected = Screen.FromControl(this).Bounds;
+            await web.CoreWebView2.ExecuteScriptAsync("window.dispatchEvent(new KeyboardEvent('keydown',{key:'F11'}))");
+            await Task.Delay(250);
+            if (!fullscreen || FormBorderStyle != FormBorderStyle.None || Bounds != expected || web.Bounds != ClientRectangle)
+                throw new Exception("Vollbild fehlerhaft: " + Bounds + " statt " + expected);
+            var key = state == FormWindowState.Normal ? "F11" : "Escape";
+            await web.CoreWebView2.ExecuteScriptAsync("window.dispatchEvent(new KeyboardEvent('keydown',{key:'"+key+"'}))");
+            await Task.Delay(250);
+            if (fullscreen || WindowState != state || prior != Bounds || web.Bounds != ClientRectangle)
+                throw new Exception("Fenster nicht wiederhergestellt: " + Bounds + " statt " + prior);
+        }
+        await web.CoreWebView2.ExecuteScriptAsync("document.querySelector('#updates').open=true; document.body.dispatchEvent(new Event('input',{bubbles:true}))");
+        if (await Editing()) throw new Exception("Eine abgeschlossene Eingabe blockiert die Aktualisierung.");
     }
 
     async Task Check()
     {
         await Navigate();
+        await CheckWindow();
         var output = await web.CoreWebView2.ExecuteScriptAsync(
             @"(()=>{document.querySelector('#teamsTab').click(); document.querySelector('#teamLineups').click();
             const clubs=document.querySelectorAll('#lineupClub option').length;

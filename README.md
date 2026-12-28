@@ -16,6 +16,10 @@ Plane deine Startelf, vergleiche Spieler und prüfe das Restprogramm der Bundesl
 
 Ohne Anmeldung kannst du die öffentlichen Marktwerte, News und Spielpläne nutzen. Der **Datencheck** zeigt, welche Quellen zuletzt funktioniert haben. Nur wenn weder Kontodaten noch Marktwerte oder eine eigene Saison vorliegen, startet die gekennzeichnete Beispielsaison.
 
+Mit **Kader aktualisieren** liest du Kader, Kontostand und Transfers aller angemeldeten Ligen neu ein. Öffne den **Datencheck**, um nur die Bundesliga-Daten oder alle Quellen abzurufen. Dort siehst du auch, welche Preise fehlen und wann jede Liga zuletzt geladen wurde.
+
+**F11** schaltet das Vollbild ein und aus. Mit **Esc** verlässt du es. **Alt + ←** und **Alt + →** wechseln zwischen den zuletzt geöffneten Ansichten.
+
 ## Was kostet die nächste Verstärkung?
 
 Im **Planer** kannst du Positionen anklicken, die Formation wechseln und den geplanten Kaufpreis eintragen. Das Budget berücksichtigt deinen Aufpreis. Bei einem Gebot von 32 Mio. für einen Spieler mit 25 Mio. Marktwert bleiben dir also 7 Mio. weniger für die übrigen Positionen.

@@ -32,7 +32,12 @@ async function collectLeague(page,league,players){
   await selected.waitFor({state:'visible'});
   await page.locator('main .roster-count').waitFor();
   await page.locator('main .lineup-count').waitFor();
-  await page.waitForFunction(()=>document.querySelectorAll('main tbody tr .name').length===Number(document.querySelector('main .roster-count')?.innerText.split('/')[0]));
+  await page.waitForFunction(()=>{
+    const size=Number(document.querySelector('main .roster-count')?.innerText.split('/')[0]);
+    const rows=[...document.querySelectorAll('main tbody tr .name')];
+    return size===rows.length&&rows.every(name=>name.textContent.trim()&&
+      name.closest('tr').querySelector('.club-name')?.textContent.trim());
+  });
   const squad=await page.evaluate(readPage);
   await visit(page,'/transfers');
   await selected.waitFor({state:'visible'});
@@ -45,10 +50,13 @@ async function collectLeague(page,league,players){
     await page.waitForFunction(i=>{
       const active=document.querySelectorAll('main button.option[aria-pressed]')[i];
       const count=active?.innerText.match(/(\d+)\s*$/);
-      return active?.getAttribute('aria-pressed')==='true'&&count&&Number(count[1])===document.querySelectorAll('main tbody tr .name').length;
+      const rows=[...document.querySelectorAll('main tbody tr .name')];
+      // The tabs initially report zero while Kickbase is still fetching offers.
+      return active?.getAttribute('aria-pressed')==='true'&&count&&Number(count[1])===rows.length&&
+        rows.length>0&&rows.every(name=>name.textContent.trim()&&
+          name.closest('tr').querySelector('.club-name')?.textContent.trim());
     },index);
     const result=await page.evaluate(readPage);
-    if(index===0&&!result.rows.length)throw Error('Kein eindeutiger Marktstand');
     return result;
   }
   const buy=await section(0);
@@ -83,12 +91,18 @@ async function discoverLeagues(page,failed){
   return unique;
 }
 
-async function sync(page,{data,players},{discover=false}={}){
-  if(discover){data.leagues=[];data.actions=[]}
-  page.setDefaultTimeout(12000);
+async function openDashboard(page,timeout){
   await page.goto(site+'/dashboard',{waitUntil:'domcontentloaded',timeout:25000});
-  console.log('Falls nötig, im Kickbase-Fenster anmelden. Schließen überspringt den Abgleich.');
-  await page.locator('aside .league-item[title]').first().waitFor({state:'visible',timeout:150000});
+  await page.locator('aside .league-item[title]').first().waitFor({state:'visible',timeout});
+}
+
+async function sync(page,{data,players},{discover=false,opened=false,issues={}}={}){
+  if(discover){data.leagues=[];data.actions=[]}
+  page.setDefaultTimeout(25000);
+  if(!opened){
+    console.log('Falls nötig, im Kickbase-Fenster anmelden. Schließen überspringt den Abgleich.');
+    await openDashboard(page,150000);
+  }
   const failed=[];
   const targets=discover?await discoverLeagues(page,failed):data.leagues;
   for(const [i,league] of targets.entries()){
@@ -101,6 +115,11 @@ async function sync(page,{data,players},{discover=false}={}){
       console.log(league.name+': '+next.squad.length+' Spieler, '+next.market.length+' Angebote');
     }catch(error){
       failed.push(league.id);
+      // Persist only fixed explanations, never page content or a browser stack trace.
+      issues[league.id]=error.name==='TimeoutError'?'Kickbase hat die Ansicht nicht vollständig geladen':
+        /Spieler nicht eindeutig|Spieler oder Verein fehlt/.test(error.message)?'Spieler oder Verein nicht eindeutig zugeordnet':
+        /Restzeit|Marktwert|Verkaufs|Gebot|Transferliste/.test(error.message)?'Transferdaten unvollständig':
+        'Kader, Aufstellung oder Kontostand unvollständig';
       console.warn(league.name+(discover?' übersprungen. ':': Stand behalten. ')+(error.name==='TimeoutError'?'Ansicht unvollständig.':error.message.split('\n')[0].slice(0,100)));
     }
   }
@@ -128,10 +147,24 @@ async function main(){
   let context;
   try{
     // Dedicated profile owned by this user. The browser manages its session.
-    context=await chromium.launchPersistentContext(store,{...browserOptions,headless:false,locale:'en-US',viewport:{width:1366,height:850}});
-    const page=context.pages()[0]||await context.newPage();
-    const failed=await sync(page,local,{discover:community});
-    local.data.sync={at:now(),failed};
+    const start=async headless=>{
+      context=await chromium.launchPersistentContext(store,{...browserOptions,headless,locale:'en-US',viewport:{width:1366,height:850}});
+      return context.pages()[0]||await context.newPage();
+    };
+    let page;
+    if(process.env.KADERCHECK_DESKTOP==='1'){
+      page=await start(true);
+      try{await openDashboard(page,9000)}
+      catch(error){
+        if(error.name!=='TimeoutError')throw error;
+        await context.close();
+        context=null;
+        page=null;
+      }
+    }
+    const issues={};
+    const failed=await sync(page||await start(false),local,{discover:community,opened:!!page,issues});
+    local.data.sync={at:now(),failed,issues};
     if(failed.length)process.exitCode=1;
   }catch(error){
     if(!context)throw Error('Liga-Browser konnte nicht starten. Läuft der Abgleich bereits?');

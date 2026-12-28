@@ -7,6 +7,7 @@ const Daily=(()=>{
     timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',year:'numeric',
     ...(time?{hour:'2-digit',minute:'2-digit'}:{})
   });
+  const missingPrices=market?.missing?snapshot.filter(p=>!market.rows[p.slug]).map(p=>p.name):[];
   const marketDate=market?date(market.asOf):snapshot[0].marketDate;
   const medicalDate=medical?date(medical.asOf):teamNews.asOf;
   const games=feed?.schedule?.data?.games||[...fixtures,...laterGames];
@@ -68,16 +69,23 @@ const Daily=(()=>{
           key==='schedule'?data.finished+' Endstände':Object.keys(data.rows).length+' Spieler';
         const extra=data.unmapped?', '+data.unmapped+' ohne Zuordnung':'';
         value.textContent=date(data.asOf,true)+', '+note+extra;
-        if(data.missing)value.textContent+=', '+data.missing+' alte Preise';
+        if(data.missing){
+          value.textContent+=' · '+data.missing+(data.missing===1?' Preis fehlt':' Preise fehlen');
+          if(key==='market'&&missingPrices.length>0&&missingPrices.length<=3)value.textContent+=' ('+missingPrices.join(', ')+')';
+        }
         if(key==='market')value.textContent+=', geprüft '+date(source.checked,true);
         if(data.pending)value.textContent+=', '+data.pending+' Profile offen';
         if(data.failed)value.textContent+=', '+data.failed+' Abruffehler';
       }else value.textContent=key==='schedule'?'Spielplan vom 16.12.2026':'Noch nicht geladen';
-      if(!data||source.error||data.missing||data.failed||Date.now()-Date.parse(data.asOf)>36*3600000){
+      if(!data||source.error||data.failed||Date.now()-Date.parse(data.asOf)>36*3600000){
         failures.push(title);
         value.className='warn';
         if(source?.error&&!data?.failed)value.textContent+=', Fehler beim Abruf';
-        else if(data&&!data.missing&&!data.failed)value.textContent+=', älter als 36 Stunden';
+        else if(data&&!data.failed)value.textContent+=', älter als 36 Stunden';
+      }
+      else if(data.missing){
+        failures.push(title);
+        value.className='partial';
       }
       list.append(label,value);
     }
@@ -86,12 +94,13 @@ const Daily=(()=>{
       const label=document.createElement('dt'),value=document.createElement('dd');
       label.textContent=league.name;
       const [day,clock]=league.stamp.split(' ');
-      value.textContent=day.split('-').reverse().join('.')+', '+clock+' Uhr';
+      value.textContent=day.split('-').reverse().join('.')+', '+clock+' Uhr · '+league.squad.length+' Spieler · '+league.market.length+' Angebote';
       const failed=privateData.sync?.failed?.includes(league.id);
       if(failed||Date.now()-Date.parse(league.stamp.replace(' ','T'))>24*3600000){
         failures.push(league.name);
         value.className='warn';
-        value.textContent+=failed?', Abgleich fehlgeschlagen':', älter als 24 Stunden';
+        const issue=privateData.sync?.issues?.[league.id];
+        value.textContent+=failed?' · '+(issue||'Abgleich fehlgeschlagen'):', älter als 24 Stunden';
       }
       list.append(label,value);
     }
@@ -100,14 +109,15 @@ const Daily=(()=>{
       const label=document.createElement('dt'),value=document.createElement('dd');
       label.textContent='Kickbase';
       value.className='warn';
-      value.textContent=privateData.sync.failed.includes('anmeldung')?'Starte Kadercheck erneut und melde dich im Kickbase-Fenster an.':
-        'Mindestens eine Liga konnte nicht eindeutig zugeordnet oder vollständig gelesen werden.';
+      value.textContent=privateData.sync.failed.includes('anmeldung')?'Melde dich beim nächsten Abgleich im Kickbase-Fenster an.':
+        [...new Set(Object.values(privateData.sync.issues||{}))].join(' · ')||'Liga nicht eindeutig zugeordnet oder unvollständig geladen.';
       list.append(label,value);
     }
     summary.textContent='Datencheck';
     if(failures.length){
-      summary.textContent+=' – '+failures.join(', ')+' prüfen';
-      summary.classList.add('warn');
+      summary.textContent+=' · '+failures.length+(failures.length===1?' Hinweis':' Hinweise');
+      summary.title=failures.join(', ');
+      summary.classList.add(list.querySelector('.warn')?'warn':'partial');
     }
     const last=Math.max(...games.filter(g=>g.hg!=null).map(g=>g.round));
     const scores=games.filter(g=>g.round===last&&g.hg!=null);

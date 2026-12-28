@@ -43,3 +43,15 @@ test('Leere Gebots- und Verkaufslisten lösen alte Gebote ab',()=>{
  assert.deepEqual(parse(data).bids,[]);
  assert.deepEqual(parse(data).sales,[]);
 });
+
+test('Angebote ohne angezeigte Frist blockieren den Kader nicht',()=>{
+ const data=sample();
+ for(const marker of ['–','—','-']){
+   data.buy.rows[0].cells[8]=marker;
+   assert.equal(parse(data).market[0].minutesLeft,null);
+ }
+ for(const invalid of ['','Lädt','1x']){
+   data.buy.rows[0].cells[8]=invalid;
+   assert.throws(()=>parse(data),/Restzeit/);
+ }
+});

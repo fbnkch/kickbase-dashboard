@@ -1,0 +1,44 @@
+#desktopDock{display:grid;grid-template-columns:1fr auto;align-items:start;position:relative;min-width:0}
+#desktopDock #updates{grid-area:1/1/2/3;padding:6px 0;min-width:0}
+#desktopDock #updates summary{width:fit-content;display:flex;align-items:center;gap:8px;min-height:34px;font-size:12px;cursor:pointer}
+#updates summary::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green,#20dc88)}
+#updates summary.warn::before{background:currentColor}
+#updates summary::after{content:'';display:inline-block;width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-1px) rotate(45deg)}
+#updates[open] summary::after{transform:translateY(1px) rotate(225deg)}
+#updates summary:hover{color:var(--white)}
+#updates dl{grid-template-columns:minmax(90px,min(32%,220px)) minmax(0,1fr);gap:0 12px}
+#updates dt,#updates dd{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#updates dd.warn,#syncState.warn{color:var(--red)}
+#desktopActions,#syncOptions{display:flex;align-items:center;gap:4px}
+#desktopActions{grid-area:1/2/2/3;z-index:1;align-self:start;padding:6px 0;justify-self:end}
+#desktopDock :is(#desktopActions,#syncOptions) button{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;min-width:32px;background:transparent;color:var(--sub);border:0;border-radius:5px;font:500 12px/1.2 var(--type);padding:0 7px}
+#desktopDock :is(#desktopActions,#syncOptions) button:hover:not(:disabled){background:var(--raised);color:white}
+#desktopDock :is(#desktopActions,#syncOptions) button:disabled{opacity:.42;cursor:default}
+#desktopDock #desktopActions #updateLeagues{color:var(--green);background:var(--raised);padding:0 12px;margin:0 5px}
+#desktopDock #desktopActions #updateLeagues:hover:not(:disabled){background:#303033}
+#desktopActions svg{width:17px;height:17px}
+#syncState{color:var(--sub);font-size:12px;margin-right:10px}
+#syncOptions{flex-wrap:wrap;margin-top:8px;gap:8px}
+#desktopDock #syncOptions button{background:var(--raised);padding:0 12px;color:var(--white)}
+#desktopDock #syncOptions #deskVersion{background:none;color:var(--sub);margin-left:auto}
+#desktopDock #syncOptions #deskVersion[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){
+  #desktopDock.syncing #updateLeagues svg{animation:kcSpin 1.4s linear infinite}
+}
+@keyframes kcSpin{to{transform:rotate(360deg)}}
+@media(max-width:1100px){
+  #desktopActions{position:relative}
+  #desktopActions #syncState:not(:empty){position:absolute;right:0;top:44px;margin:0;white-space:nowrap}
+  #desktopDock:has(#syncState:not(:empty)) #updates summary{margin-bottom:22px}
+}
+@media(max-width:800px){
+  #desktopDock #desktopActions :is(#deskBack,#deskNext){display:none}
+}
+@media(max-width:620px){
+  #updateLeagues span{display:none}
+  #desktopDock #updates summary{font-size:11px}
+  #desktopDock #desktopActions #updateLeagues{padding:0 7px;margin:0}
+}
+
+#updates .partial{color:#eac379}
+#updates summary.partial::before{background:currentColor}

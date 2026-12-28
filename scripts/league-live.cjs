@@ -50,6 +50,7 @@ function integer(s){
   return n;
 }
 function minutes(s){
+  if(/^[-–—]$/.test(s?.trim()))return null;
   const match=s?.trim().match(/^(?:(\d+)\s*d\s*)?(?:(\d+)\s*h\s*)?(?:(\d+)\s*m(?:in)?\s*)?(?:\d+\s*s)?$/i);
   check(s&&match,'Restzeit fehlt');
   return (+match[1]||0)*1440+(+match[2]||0)*60+(+match[3]||0);

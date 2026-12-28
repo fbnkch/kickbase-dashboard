@@ -8,7 +8,7 @@ const {sync}=require('../scripts/league-browser.cjs');
     const page=await browser.newPage();
     const local={data:{leagues:['Alfa','Beta'].map(name=>({name,id:name,stamp:'2026-01-01 10:00'}))},
       players:[{slug:'test',name:'Ada Test',club:'Bremen'},{slug:'gast',name:'Ben Gast',club:'Mainz'}]};
-    let current='Alfa',broken=false,owner='Max',names=['Alfa','Beta'];
+    let loading=true,current='Alfa',broken=false,owner='Max',names=['Alfa','Beta'];
     await page.exposeFunction('switchTestLeague',name=>{current=name});
     await page.route('**/*',async route=>{
       const url=new URL(route.request().url());
@@ -21,13 +21,21 @@ const {sync}=require('../scripts/league-browser.cjs');
         '/transfers':'<div class="balance-item">CURRENT<br><span class="value">'+(current==='Alfa'?'$45,000,000':'$32,000,000')+'</span></div><button class="option" aria-pressed="true">BUY 1</button><button class="option" aria-pressed="false">MY BIDS 0</button><button class="option" aria-pressed="false">SELL 0</button><table><tr><td><span class="name">'+(broken&&current==='Beta'?'Fremd':'Gast')+'</span><span class="club-name">Mainz</span></td><td>MID</td><td>$1,200,000</td><td>40</td><td>250</td><td></td><td></td><td></td><td>2h 19m</td><td></td></tr></table>'
       };
       assert.ok(views[url.pathname]);
+      if(loading&&url.pathname==='/transfers'){
+        const ready=JSON.stringify(views[url.pathname]);
+        views[url.pathname]=views[url.pathname].split('<table>')[0].replace('BUY 1','BUY 0')+
+          '<script>setTimeout(()=>document.querySelector("main").innerHTML='+ready+',140)</script>';
+      }
       await route.fulfill({contentType:'text/html',body:'<aside>'+sidebar+'<button><img alt="'+owner+'">'+owner+'<span>Member</span></button></aside><main>'+views[url.pathname]+'</main>'});
     });
     assert.deepEqual(await sync(page,local),[]);
     assert.deepEqual(local.data.leagues.map(l=>[l.budget,l.market[0].minutesLeft]),[[45000000,139],[32000000,139]]);
+    loading=false;
     const previous=local.data.leagues[1];
     broken=true;
-    assert.deepEqual(await sync(page,local),['Beta']);
+    const issues={};
+    assert.deepEqual(await sync(page,local,{issues}),['Beta']);
+    assert.deepEqual(issues,{Beta:'Spieler oder Verein nicht eindeutig zugeordnet'});
     assert.equal(local.data.leagues[1],previous);
     const shared={players:local.players,data:{leagues:[],actions:[]}};
     broken=false;

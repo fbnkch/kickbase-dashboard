@@ -365,7 +365,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
     if(dealView==='bids')return league.market.filter(p=>bidFor(p.slug)||plan().buys[p.slug]);
     return league.market;
   }
-  const timeLeft=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
+  const timeLeft=m=>m==null?'–':m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
   const rate=p=>Forecast.difficulty(bySlug(p.slug)?.rank);
   function populateClubs(){
     const club=$('dealClub'),prior=club.value;

@@ -129,7 +129,7 @@ def stage():
     subprocess.run([csc, '/nologo', '/target:winexe', '/platform:x64', '/optimize+', '/codepage:65001',
                     '/win32icon:Kadercheck.ico', '/win32manifest:'+str(manifest),
                     '/r:Microsoft.Web.WebView2.Core.dll','/r:Microsoft.Web.WebView2.WinForms.dll',
-                    '/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/out:Kadercheck.exe',SRC/'Kadercheck.cs',SRC/'Updates.cs',info],
+                    '/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:System.Web.Extensions.dll','/out:Kadercheck.exe',SRC/'Kadercheck.cs',SRC/'Updates.cs',info],
                    cwd=OUT, check=True)
 
 

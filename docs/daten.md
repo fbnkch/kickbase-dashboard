@@ -11,7 +11,7 @@
 
 Die Desktop-App öffnet ein eigenes Browserprofil und aktualisiert unabhängig davon die öffentlichen Quellen. Wenn du bereits angemeldet bist, erkennt sie deine Ligen automatisch. Schließt du das Fenster vor der Anmeldung, bleiben die öffentlichen Daten verfügbar. Ein fehlgeschlagener Abruf und ein echter Punktestand von null werden getrennt behandelt.
 
-Der Liga-Abgleich liest die sichtbaren Webseiten. Er braucht keinen Zugang zu einer privaten API. Änderungen an der Webapp können den Abruf unterbrechen. Doppelte Ligennamen oder nicht eindeutig zuordenbare Spieler können dazu führen, dass eine Liga fehlt. Prüfe in diesem Fall den **Datencheck** und starte **Aktualisieren** erneut.
+Der Liga-Abgleich liest die sichtbaren Webseiten. Er braucht keinen Zugang zu einer privaten API. Änderungen an der Webapp können den Abruf unterbrechen. Doppelte Ligennamen oder nicht eindeutig zuordenbare Spieler können dazu führen, dass eine Liga fehlt. Prüfe in diesem Fall den **Datencheck** und klicke erneut auf **Kader aktualisieren**. Ein Strich bei der Restzeit bedeutet, dass Kickbase für das Angebot keine Frist anzeigt.
 
 ## Saisonwerte ergänzen
 
