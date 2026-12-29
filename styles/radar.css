@@ -94,7 +94,7 @@ body:has(#pointsRadar[open]){overflow:hidden}
   .efficiency>span:last-child{grid-row:1;grid-column:2;text-align:right}
   #profile .efficiency>span b{display:inline;margin-left:4px}
   .profileActions{grid-column:1/-1}
-  #openRadar,#profileQueue{min-height:35px;justify-content:center;flex:1}
+  #openRadar{min-height:35px;justify-content:center;flex:1}
   .radarBar{padding-top:8px}
   .radarTop{gap:4px;margin-bottom:8px}
   .radarTop .roomToggle{min-width:146px}

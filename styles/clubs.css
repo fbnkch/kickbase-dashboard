@@ -135,7 +135,6 @@ body.kcApp{--railWidth:224px;--edge:clamp(16px,1.95vw,32px);--moneyHeight:96px;p
 .rvLead{margin-top:8px;max-width:72ch;color:var(--sub);line-height:1.5;text-wrap:pretty}
 .rvLead b{font-weight:500}
 .rvLead+h3{margin-top:24px}
-.rvNote{margin-top:8px;font-size:var(--t1);color:var(--sub)}
 .rvLegend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:var(--t1);color:var(--sub)}
 .rvLegend span{display:flex;align-items:center;gap:8px}
 .rvLegend i{width:10px;height:10px;border-radius:2px}
@@ -202,7 +201,7 @@ body.kcApp{--railWidth:224px;--edge:clamp(16px,1.95vw,32px);--moneyHeight:96px;p
 #dealFilters{padding:12px var(--inset) 0;gap:16px;font-size:var(--t1);color:var(--sub)}
 #dealMax{width:85px}
 #dealInfo{color:var(--muted);font-size:var(--t1);margin-bottom:4px;padding-top:12px}
-.kcDeal{grid-template-columns:minmax(155px,1.8fr) minmax(85px,1fr) .55fr .55fr .62fr .65fr .7fr 90px;gap:12px}
+.kcDeal{grid-template-columns:minmax(155px,1.8fr) minmax(85px,1fr) .55fr .55fr .62fr .6fr .65fr .7fr 90px;gap:12px}
 .kcDeal>div:first-child{text-align:left}
 .kcDeal .ico-tag{display:none}
 [data-edit],:is(#dealMore,#tradeMore){color:var(--white);background:var(--raised);font-size:var(--t1);font-weight:500;min-height:32px;padding:4px 12px;border-radius:var(--rs)}
@@ -232,13 +231,13 @@ body.kcApp{--railWidth:224px;--edge:clamp(16px,1.95vw,32px);--moneyHeight:96px;p
 #clubSquad,#clubMarket{container-type:inline-size}
 .kcRoster{container-type:inline-size}
 @container (max-width:870px){
-  .kcDeal{grid-template-columns:minmax(145px,1fr) 83px 45px 54px 68px 83px;gap:8px}
+  .kcDeal{grid-template-columns:minmax(145px,1fr) 83px 45px 48px 48px 68px 83px;gap:8px}
   .kcDeal>.kcCol-points,.kcDeal>.kcCol-rank,.kcDeal>.kcRank{display:none}
 }
 @container (max-width:565px){
   .kcDeal{grid-template-columns:minmax(0,1fr) 76px 48px 56px 64px;gap:4px;font-size:var(--t1)}
   .kcDeal.kcLabels{font-size:var(--t1)}
-  .kcDeal>.kcCol-avg,.kcDeal>.kcMetric{display:none}
+  .kcDeal>:is(.kcCol-avg,.kcMetric,.kcCol-xp,.kcForecast){display:none}
   .kcDeal .kcName{gap:4px}
   .kcDeal .kcName b{font-size:var(--t2)}
   .kcDeal .kcName .portrait{width:32px}
@@ -377,3 +376,9 @@ body.kcApp{--railWidth:224px;--edge:clamp(16px,1.95vw,32px);--moneyHeight:96px;p
   .kcSolo .kcNext{grid-column:auto;align-self:center;padding:0 4px 0 0}
   .kcSolo .kcAction{top:calc(50% - 16px)}
 }
+.kcWorth{display:grid;justify-items:end;gap:4px}
+.kcWorth small{white-space:nowrap}
+#dealFair{width:fit-content;padding:2px 8px;border-radius:var(--rx);background:var(--good);color:var(--green);font-weight:600;white-space:nowrap}
+#dealFair.over{background:var(--bad);color:var(--red)}
+.kcMember>.worth{position:absolute;top:8px;left:8px;background:linear-gradient(var(--fill,transparent),var(--fill,transparent)),var(--plate)}
+.kcSolo>.worth{top:4px;left:4px;min-width:28px;height:24px;font-size:var(--t1)}

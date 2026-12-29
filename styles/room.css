@@ -14,18 +14,7 @@ header{background:var(--bg);border-color:var(--line)}
 .roomToggle button{min-height:28px;flex:1;padding:0 12px;border-radius:var(--rx);color:var(--sub);font-size:var(--t1);font-weight:500;white-space:nowrap}
 .roomToggle button:hover{color:var(--white)}
 .roomToggle button[aria-pressed=true]{background:var(--selected);color:var(--white)}
-.roomEmpty{padding:20px 4px;color:var(--sub);font-size:var(--t2)}
-.bidDelta{font-size:var(--t1);font-weight:500;line-height:1.2;color:var(--amber);margin-top:4px}
-.priceMode,.totalPremium,.bidNote{color:var(--sub);font-size:var(--t1)}
-.priceMode{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px}
-.priceMode select{max-width:78%}
-.bidNote{grid-column:1/-1;font-size:var(--t1);margin:-4px 0 4px}
-.totalPremium{margin:8px 0}
 .efficiency{align-items:center;gap:4px}
-.queueBtn{display:grid;place-items:center;width:auto;min-width:var(--control);min-height:var(--control);padding-inline:12px;border-radius:var(--rs);font:500 var(--t1)/1 var(--type);color:var(--white);background:var(--raised)}
-.queueBtn:hover{background:var(--selected)}
-.queueBtn[aria-pressed=true]{background:var(--white);color:var(--bg)}
-#profileQueue:disabled{background:transparent;color:var(--sub);cursor:default}
 #pool,.workspace,.teamBoard,#bundesligaNews{background:var(--panel);padding:var(--inset);border-radius:var(--r)}
 .layout{gap:var(--gap)}
 #profile{border-radius:var(--r);overflow:hidden}
