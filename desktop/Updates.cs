@@ -16,6 +16,7 @@ internal sealed class Updates
     internal static readonly Version Current = new Version(ReleaseInfo.Version);
     internal static readonly string Cache = Path.Combine(Environment.GetFolderPath(
         Environment.SpecialFolder.LocalApplicationData), "Kadercheck", "Updates");
+    internal static readonly string Failed = Path.Combine(Cache, "failed");
     internal static readonly string Installed = Path.Combine(Environment.GetFolderPath(
         Environment.SpecialFolder.LocalApplicationData), "Programs", "Kadercheck", "Kadercheck.exe");
 
@@ -132,11 +133,11 @@ internal sealed class Updates
         throw new IOException("Zu viele Weiterleitungen.");
     }
 
-    internal static void Handoff()
+    internal static void Handoff(bool restart)
     {
         string helper = Path.Combine(Cache, Helper);
         File.Copy(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Helper), helper, true);
-        using (Process.Start(new ProcessStartInfo(helper, Process.GetCurrentProcess().Id.ToString()) {
+        using (Process.Start(new ProcessStartInfo(helper, Process.GetCurrentProcess().Id + (restart ? " --restart" : "")) {
             UseShellExecute = false, WorkingDirectory = Cache, CreateNoWindow = true
         })) {}
     }

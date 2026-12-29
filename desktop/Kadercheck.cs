@@ -31,6 +31,8 @@ internal sealed class Kadercheck : Form
     FormWindowState previousState;
     string status = "Gespeicherter Stand";
     string version = "v" + ReleaseInfo.Version + ", auf Updates prüfen";
+    string update = "";
+    bool restart, updateFailed;
     [DllImport("dwmapi.dll")]
     static extern int DwmSetWindowAttribute(IntPtr handle, int attribute, ref int value, int size);
 
@@ -66,7 +68,7 @@ internal sealed class Kadercheck : Form
                 var window = new Kadercheck(args.Contains("--offline"));
                 Application.Run(window);
                 if (window.applyOnExit && !window.running && result == 0) {
-                    try { Updates.Handoff(); }
+                    try { Updates.Handoff(window.restart); }
                     catch (Exception) { MessageBox.Show("Das Update wird beim nächsten Start erneut versucht.", "Kadercheck"); }
                 }
             } catch (Exception ex) { Fail(ex); }
@@ -172,7 +174,7 @@ internal sealed class Kadercheck : Form
     {
         if (checking) return;
         if (applyOnExit) {
-            MessageBox.Show("Schließe Kadercheck nach dem Datenabgleich. Das Update wird dann automatisch installiert.", Text);
+            InstallUpdate();
             return;
         }
         checking = true;
@@ -181,7 +183,9 @@ internal sealed class Kadercheck : Form
             if (IsDisposed) return;
             if (target != null) {
                 applyOnExit = true;
-                version = "v" + target + ", Installation beim Schließen";
+                update = target.ToString();
+                updateFailed = File.Exists(Updates.Failed);
+                version = "v" + target + " installieren";
                 RenderState();
             } else if (manual) MessageBox.Show("Du hast die aktuelle Version.", Text);
         } catch (Exception) {
@@ -192,13 +196,23 @@ internal sealed class Kadercheck : Form
         } finally { checking = false; }
     }
 
+    // A running sync still uses the bundled runtimes, so the update waits for it.
+    void InstallUpdate()
+    {
+        if (!applyOnExit || restart) return;
+        restart = true;
+        RenderState();
+        if (!running) Close();
+    }
+
     void RenderState()
     {
         if (!ready || IsDisposed || web.IsDisposed) return;
         web.CoreWebView2.PostWebMessageAsJson(new JavaScriptSerializer().Serialize(new {
             version = canUpdate ? version : "", busy = running, pending = pendingReload,
             full = fullscreen, canBack = web.CanGoBack, canForward = web.CanGoForward,
-            status = status, error = syncError
+            status = status, error = syncError,
+            update = update, installing = restart, updateFailed = updateFailed
         }));
     }
 
@@ -248,6 +262,7 @@ internal sealed class Kadercheck : Form
             case "fullscreen": ToggleFullscreen(); break;
             case "exit": if (fullscreen) ToggleFullscreen(); break;
             case "version": if (canUpdate) await CheckVersion(true); break;
+            case "install": InstallUpdate(); break;
             case "all": case "sources": case "leagues": case "apply":
                 if (!testing) await UpdateData(command,false);
                 break;
@@ -425,6 +440,7 @@ internal sealed class Kadercheck : Form
         } finally {
             running = false;
             RenderState();
+            if (restart && !IsDisposed) Close();
         }
     }
 

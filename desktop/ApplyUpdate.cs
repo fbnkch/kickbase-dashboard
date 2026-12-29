@@ -14,7 +14,19 @@ internal static class ApplyUpdate
     static int Main(string[] args)
     {
         int pid;
-        if (args.Length != 1 || !int.TryParse(args[0], out pid) || pid <= 0) return 2;
+        bool restart = args.Length == 2 && args[1] == "--restart";
+        if ((args.Length != 1 && !restart) || !int.TryParse(args[0], out pid) || pid <= 0) return 2;
+        int result = Install(pid);
+        // Setup keeps the previous version on failure, so the app reopens either way.
+        if (restart && result != 3 && result != 4)
+            using (Process.Start(new ProcessStartInfo(Updates.Installed) {
+                UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(Updates.Installed)
+            })) {}
+        return result;
+    }
+
+    static int Install(int pid)
+    {
         bool first;
         using (var guard = new Mutex(true, @"Local\KadercheckUpdate", out first)) {
             if (!first) return 3;
@@ -41,10 +53,10 @@ internal static class ApplyUpdate
                             throw new IOException("Setup fehlgeschlagen.");
                     }
                 }
-                File.Delete(Path.Combine(Updates.Cache, "failed"));
+                File.Delete(Updates.Failed);
                 return 0;
             } catch (Exception) {
-                try { File.WriteAllText(Path.Combine(Updates.Cache, "failed"), "1"); } catch (IOException) {}
+                try { File.WriteAllText(Updates.Failed, "1"); } catch (IOException) {}
                 return 1;
             }
         }

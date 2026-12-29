@@ -159,7 +159,18 @@ def installer():
         return
     (path/'Kadercheck.update').write_bytes(signing.signed_metadata(key, version, path/'Kadercheck-Setup.exe'))
     signing.verify(path)
+    stage_update(path)
     print(path/'Kadercheck-Setup.exe', version, 'Update-Signatur geprüft')
+
+
+def stage_update(source):
+    """Offer the signed build to the app installed on this PC before it is published."""
+    cache = Path(os.environ['LOCALAPPDATA'])/'Kadercheck/Updates'
+    cache.mkdir(parents=True, exist_ok=True)
+    # The app ignores a setup without metadata, so the metadata goes last.
+    (cache/'Kadercheck.update').unlink(missing_ok=True)
+    for name in ['Kadercheck-Setup.exe', 'Kadercheck.update']:
+        shutil.copyfile(source/name, cache/name)
 
 
 if __name__ == '__main__':

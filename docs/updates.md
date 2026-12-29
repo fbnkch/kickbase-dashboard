@@ -1,19 +1,21 @@
-# Programmupdates für Windows
+# Updates und Releases
 
-Die App liest beim Start [Kadercheck.update aus dem neuesten stabilen Release](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck.update). Dafür sind weder ein GitHub-Konto noch ein persönlicher Zugriffsschlüssel erforderlich. Der Abruf überträgt keine Ligadaten. GitHub erhält dabei die üblichen Verbindungsdaten und die Programmversion.
+## So aktualisiert sich die App
 
-Die Update-Datei enthält die Kennung der Windows-x64-App, die Versionsnummer, die Größe des Setups in Bytes und dessen SHA-256-Prüfsumme. Die letzte Zeile enthält die RSA-Signatur über die vier vorangehenden Zeilen einschließlich der Zeilenumbrüche. Das Programm enthält den [öffentlichen Prüfschlüssel](../desktop/update-public.pem).
+Beim Start liest Kadercheck die Datei `Kadercheck.update` aus dem [neuesten Release](https://github.com/fbnkch/kickbase-dashboard/releases/latest). Gibt es eine höhere Version, lädt die App das Setup und prüft Signatur, Größe und SHA-256-Prüfsumme. Danach erscheint ein Hinweis. **Installieren** schließt Kadercheck, führt das Setup aus und öffnet die App wieder. Ohne Klick folgt die Installation beim nächsten Schließen.
 
-Nach erfolgreicher Prüfung lädt Kadercheck nur eine höhere Version vom zugehörigen GitHub-Tag. Ein bereits geprüftes Paket lässt sich auch ohne Netz installieren. Der Updatehelfer wartet auf das Ende der App und prüft das Paket unmittelbar vor dem Start des Setups erneut. Der Installer entpackt die neue Version in einen separaten Ordner. Der bisherige Programmordner bleibt bis zum Austausch erhalten.
+Schlägt das Setup fehl, bleibt die bisherige Version erhalten. Persönliche Daten rührt ein Update nicht an. GitHub erhält nur die üblichen Verbindungsdaten und die Programmversion.
 
-## Eine Version vorbereiten
+`Kadercheck.update` enthält Kennung, Version, Größe und Prüfsumme des Setups und eine RSA-Signatur darüber. Der [öffentliche Schlüssel](../desktop/update-public.pem) steckt in der App.
 
-1. Erhöhe die dreiteilige Nummer in [desktop/version.txt](../desktop/version.txt). Gleiche die Versionsangaben in den beiden npm-Dateien ab.
-2. Prüfe, dass die Beispieldaten keine privaten oder fremden Leistungsdaten enthalten. Erzeuge sie bei Bedarf mit `npm run demo` und kontrolliere die Änderungen.
-3. Führe die Tests aus der [README](../README.md) aus. Baue auf dem Veröffentlichungsrechner mit `npm run desktop` und prüfe mit `npm run test:desktop` sowie `python scripts/release_signing.py --verify`.
-4. Erstelle auf GitHub einen Release-Entwurf mit dem Tag `vX.Y.Z` für genau den geprüften Quellstand. Hänge ausschließlich `dist/Kadercheck-Setup.exe` und `dist/Kadercheck.update` an. Veröffentliche beide zusammen als jüngste stabile Version.
-5. Lade beide Dateien über den öffentlichen Downloadlink in einen leeren Ordner und vergleiche die SHA-256-Prüfsummen mit dem lokalen Build.
+## Eine Version veröffentlichen
 
-Eine neue Version braucht eine neue Nummer. Bereits veröffentlichte Pakete bleiben unverändert. Ein Fehler lässt sich mit einer höheren Korrekturversion beheben.
+1. Nummer in [desktop/version.txt](../desktop/version.txt), `package.json` und `package-lock.json` erhöhen.
+2. Alle Tests aus [CONTRIBUTING.md](../CONTRIBUTING.md) ausführen.
+3. Mit `npm run desktop` bauen, dann `npm run test:desktop` und `python scripts/release_signing.py --verify`. Der signierte Build steht der auf diesem PC installierten App sofort als Update bereit.
+4. Den geprüften Commit mit `vX.Y.Z` taggen und ein Release mit `Kadercheck-Setup.exe` und `Kadercheck.update` anlegen.
+5. Beide Dateien über den öffentlichen Link laden und die Prüfsummen vergleichen.
 
-Der private Veröffentlichungsschlüssel ist an das Windows-Konto des Herausgebers gebunden. Er gehört weder ins Repository noch ins Setup. Geht der Zugriff verloren, können bestehende Installationen Updates mit einem anderen Schlüssel nicht prüfen. In diesem Fall ist eine erneute manuelle Installation über einen vertrauenswürdigen Weg nötig.
+Veröffentlichte Pakete werden nicht ersetzt. Fehler behebt eine höhere Version.
+
+Der private Schlüssel ist an das Windows-Konto des Herausgebers gebunden. Geht er verloren, nehmen installierte Apps keine Updates mehr an und müssen einmal von Hand neu installiert werden.
