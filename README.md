@@ -1,55 +1,47 @@
-# Kadercheck, ein Kickbase Dashboard
+<img src="docs/icon.png" width="64" alt="">
 
-Plane deine Startelf, vergleiche Spieler und prüfe das Restprogramm der Bundesliga. Kadercheck läuft auf deinem Windows-PC und liest die Ligen, die du in der Kickbase-Webapp siehst.
+# Kadercheck
 
-**[Windows-App herunterladen](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck-Setup.exe)**
+Kadercheck ist eine Windows-App für Kickbase. Sie liest deine Ligen, bewertet Spieler und Gegner und hilft dir, Kader und Budget zu planen.
 
-[Releases](https://github.com/fbnkch/kickbase-dashboard/releases), [Daten und Berechnung](docs/daten.md), [Entwicklung](docs/entwicklung.md)
+[![Neueste Version](https://img.shields.io/github/v/release/fbnkch/kickbase-dashboard?label=Version)](https://github.com/fbnkch/kickbase-dashboard/releases/latest)
+[![Tests](https://github.com/fbnkch/kickbase-dashboard/actions/workflows/tests.yml/badge.svg)](https://github.com/fbnkch/kickbase-dashboard/actions/workflows/tests.yml)
 
-![Eigener Kader mit Marktwerten, Gewinnen, Punkten und Aufstellung im 3-4-3](docs/screenshots/kader.png)
+**[Für Windows herunterladen](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck-Setup.exe)**
 
-*Aufnahme aus einem echten Kader vom 28. Dezember 2026. Der Ausschnitt zeigt keine Namen von Ligen oder Managern. Die abgebildeten Spielerfotos und Wappen stammen aus der lokalen Installation und sind im Setup nicht enthalten.*
+![Kader mit Marktwerten, Gewinnen, Punkten und Aufstellung](docs/screenshots/kader.png)
 
-## Erster Start
+## Funktionen
 
-1. Installiere [Kadercheck für Windows](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck-Setup.exe). Du brauchst Windows 10 oder 11 auf einem x64-PC und Microsoft Edge. Falls WebView2 fehlt, bietet die App die Installation an.
-2. Öffne **Kadercheck Desktop** und melde dich im separaten Browserfenster bei Kickbase an. Deine Ligen erscheinen links. Du brauchst keinen API-Schlüssel.
-3. Wähle eine Liga. Unter **Kader** findest du deine Spieler mit Punkten, Prognose und Form sowie die Aufstellung. Unter **Transfers** siehst du den Markt und deine offenen Gebote. Die **Bilanz** vergleicht deine Punkte mit dem Ligaschnitt und zeigt Teamwert, Kadergewinn und deine besten und schlechtesten Verkäufe. Deine Änderungen im Planer bleiben lokal.
+- **Kader und Transfers:** Marktwert, Punkte, Form und Gewinn deiner Spieler, dazu Transfermarkt, eigene Gebote und der Kontostand danach
+- **Bilanz:** deine Punkte im Vergleich zum Ligaschnitt, Teamwert und Verkäufe
+- **Teams:** Schwierigkeit der nächsten fünf Gegner, auch nach Position
+- **Planer:** Startelf und Budget für jede Formation
+- **News:** Meldungen und Ausfälle von LigaInsider und kicker
 
-Ohne Anmeldung kannst du die öffentlichen Marktwerte, News und Spielpläne nutzen. Der **Datencheck** zeigt, welche Quellen zuletzt funktioniert haben. Nur wenn weder Kontodaten noch Marktwerte oder eine eigene Saison vorliegen, startet die gekennzeichnete Beispielsaison.
+![Schwierigkeit der nächsten fünf Gegner je Verein](docs/screenshots/matchups.png)
 
-Mit dem Knopf **Ligen aktualisieren** oben rechts liest du Kader, Kontostand und Transfers aller angemeldeten Ligen neu ein. Öffne den **Datencheck**, um nur die Bundesliga-Daten oder alle Quellen abzurufen. Dort siehst du auch, welche Preise fehlen und wann jede Liga zuletzt geladen wurde.
+## Installation
 
-**F11** schaltet das Vollbild ein und aus. Mit **Esc** verlässt du es. **Alt + ←** und **Alt + →** wechseln zwischen den zuletzt geöffneten Ansichten. Was ein Knopf ohne Beschriftung macht, steht im Hinweis, sobald der Mauszeiger darauf liegt.
+Du brauchst Windows 10 oder 11 (x64) und Microsoft Edge.
 
-## Was kostet die nächste Verstärkung?
+1. Lade das [Setup](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck-Setup.exe) herunter und starte es. Windows warnt vor einem unbekannten Herausgeber, weil das Setup kein kostenpflichtiges Zertifikat hat.
+2. Öffne **Kadercheck Desktop** und melde dich im Kickbase-Fenster an.
 
-Im **Planer** kannst du Positionen anklicken, die Formation wechseln und den geplanten Kaufpreis eintragen. Das Budget berücksichtigt deinen Aufpreis. Bei einem Gebot von 32 Mio. für einen Spieler mit 25 Mio. Marktwert bleiben dir also 7 Mio. weniger für die übrigen Positionen.
+Deine Ligen erscheinen danach links. Ohne Anmeldung siehst du Marktwerte, News und Spielpläne. Neue Versionen meldet die App selbst.
 
-## Wer punktet unter seinen Möglichkeiten?
+Die erwarteten Punkte (xPts) brauchen eine CSV mit Einzelspielen. [Daten und Berechnung](docs/daten.md) beschreibt Format, Quellen und Modell.
 
-Die Spieleransicht zeigt Marktwert, Punkte und Schnitt. In deinem Kader und auf dem Transfermarkt haben die Werte der gewählten Liga Vorrang. Die Marktübersicht ergänzt die übrigen Spieler.
+## Datenschutz
 
-Für **Saison-xPts**, Spieltagsverläufe und persönliche Prognosen brauchst du eine Saison-CSV mit Einzelspielen, Minuten, xG und xA. Unter **CSV** am Seitenende findest du eine Vorlage. Fehlende Leistungsdaten bleiben offen.
+Du meldest dich direkt bei Kickbase an. Ligen, Pläne und Anmeldung bleiben auf deinem PC. Kadercheck liest nur und gibt keine Gebote ab.
 
-![Nadiem Amiris Spielerprofil mit 1.320 Punkten und 1.578,5 erwarteten Punkten nach 13 Spieltagen](docs/screenshots/spieler.png)
+## Mitmachen
 
-*Das Beispiel zeigt echte Leistungsdaten bis Spieltag 13. Amiris Schnitt lag bei 101,5 Punkten. Aus seinen Chancen und Vorlagen errechnet das Modell 121,4 Punkte je Einsatz. Die Differenz ist keine Garantie für künftige Punkte.*
+Fehler und Ideen gehören in die [Issues](https://github.com/fbnkch/kickbase-dashboard/issues). Wie du das Projekt baust und testest, steht in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Welche Gegner kommen als Nächstes?
+## Lizenz
 
-Unter **Teams → Matchups** vergleichst du alle 18 Vereine. Die Skala reicht von **1** für leicht bis **5** für schwer. Die fünf Partien zählen mit **30, 25, 20, 15 und 10 Prozent**. Über den Positionsfilter kannst du zum Beispiel das Programm für Verteidiger vergleichen.
+Der Code steht unter der [MIT-Lizenz](LICENSE). Spielplandaten stammen von [OpenLigaDB](https://www.openligadb.de/lizenz) und stehen unter [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), die Schrift Archivo unter der [SIL Open Font License](assets/fonts/OFL-Archivo.txt), die Icons unter der [Lucide-Lizenz](assets/icons/LICENSE-Lucide.txt).
 
-![Die nächsten fünf Gegner von Mainz mit Heimrecht und Schwierigkeitsgrad für die Abwehr](docs/screenshots/matchups.png)
-
-## Was gibt es Neues?
-
-**News** sammelt Meldungen von LigaInsider und kicker. Ein Klick öffnet den Anfang der Meldung in der App, darunter führt ein Link zum vollständigen Artikel. Du kannst nach Verein, Quelle und Stichwort filtern.
-
-## Updates und Datenschutz
-
-Die App sucht beim Start nach neuen Versionen und installiert geprüfte Updates nach dem Datenabgleich beim Schließen. Wer noch Version 1.0 nutzt, installiert das aktuelle Setup einmal manuell. Das erste Setup hat keine Windows-Authenticode-Signatur. [So prüft die App Updates](docs/updates.md).
-
-Die Anmeldung erfolgt direkt bei Kickbase. Kadercheck veröffentlicht keine Kontodaten und gibt keine Gebote ab. Gespeicherte Ligen, Pläne und die Browseranmeldung bleiben auf dem PC. Nutze auf einem geteilten Rechner ein eigenes Windows-Konto.
-
-Kadercheck ist ein unabhängiges Projekt. Die Spielplandaten stammen von [OpenLigaDB](https://www.openligadb.de/lizenz) und stehen einschließlich der aufbereiteten Fassungen unter [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Die mitgelieferte Schrift Archivo steht unter der [SIL Open Font License](assets/fonts/OFL-Archivo.txt).
+Kadercheck ist ein unabhängiges Projekt und gehört nicht zu Kickbase. Spielerfotos und Wappen in den Screenshots sind nicht Teil des Setups.
