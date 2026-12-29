@@ -14,13 +14,13 @@ Plane deine Startelf, vergleiche Spieler und prüfe das Restprogramm der Bundesl
 
 1. Installiere [Kadercheck für Windows](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck-Setup.exe). Du brauchst Windows 10 oder 11 auf einem x64-PC und Microsoft Edge. Falls WebView2 fehlt, bietet die App die Installation an.
 2. Öffne **Kadercheck Desktop** und melde dich im separaten Browserfenster bei Kickbase an. Deine Ligen erscheinen links. Du brauchst keinen API-Schlüssel.
-3. Wähle eine Liga. Unter **Kader** findest du deine Spieler mit Punkten, Prognose und Form sowie die Aufstellung. Unter **Transfers** siehst du den Markt und deine offenen Gebote. Deine Änderungen im Planer bleiben lokal.
+3. Wähle eine Liga. Unter **Kader** findest du deine Spieler mit Punkten, Prognose und Form sowie die Aufstellung. Unter **Transfers** siehst du den Markt und deine offenen Gebote. Die **Bilanz** vergleicht deine Punkte mit dem Ligaschnitt und zeigt Teamwert, Kadergewinn und deine besten und schlechtesten Verkäufe. Deine Änderungen im Planer bleiben lokal.
 
 Ohne Anmeldung kannst du die öffentlichen Marktwerte, News und Spielpläne nutzen. Der **Datencheck** zeigt, welche Quellen zuletzt funktioniert haben. Nur wenn weder Kontodaten noch Marktwerte oder eine eigene Saison vorliegen, startet die gekennzeichnete Beispielsaison.
 
-Mit **Kader aktualisieren** liest du Kader, Kontostand und Transfers aller angemeldeten Ligen neu ein. Öffne den **Datencheck**, um nur die Bundesliga-Daten oder alle Quellen abzurufen. Dort siehst du auch, welche Preise fehlen und wann jede Liga zuletzt geladen wurde.
+Mit dem Knopf **Ligen aktualisieren** oben rechts liest du Kader, Kontostand und Transfers aller angemeldeten Ligen neu ein. Öffne den **Datencheck**, um nur die Bundesliga-Daten oder alle Quellen abzurufen. Dort siehst du auch, welche Preise fehlen und wann jede Liga zuletzt geladen wurde.
 
-**F11** schaltet das Vollbild ein und aus. Mit **Esc** verlässt du es. **Alt + ←** und **Alt + →** wechseln zwischen den zuletzt geöffneten Ansichten.
+**F11** schaltet das Vollbild ein und aus. Mit **Esc** verlässt du es. **Alt + ←** und **Alt + →** wechseln zwischen den zuletzt geöffneten Ansichten. Was ein Knopf ohne Beschriftung macht, steht im Hinweis, sobald der Mauszeiger darauf liegt.
 
 ## Was kostet die nächste Verstärkung?
 
@@ -30,7 +30,7 @@ Im **Planer** kannst du Positionen anklicken, die Formation wechseln und den gep
 
 Die Spieleransicht zeigt Marktwert, Punkte und Schnitt. In deinem Kader und auf dem Transfermarkt haben die Werte der gewählten Liga Vorrang. Die Marktübersicht ergänzt die übrigen Spieler.
 
-Für **Saison-xPts**, Spieltagsverläufe und persönliche Prognosen brauchst du eine Saison-CSV mit Einzelspielen, Minuten, xG und xA. Unter **CSV öffnen** findest du eine Vorlage. Fehlende Leistungsdaten bleiben offen.
+Für **Saison-xPts**, Spieltagsverläufe und persönliche Prognosen brauchst du eine Saison-CSV mit Einzelspielen, Minuten, xG und xA. Unter **CSV** am Seitenende findest du eine Vorlage. Fehlende Leistungsdaten bleiben offen.
 
 ![Nadiem Amiris Spielerprofil mit 1.320 Punkten und 1.578,5 erwarteten Punkten nach 13 Spieltagen](docs/screenshots/spieler.png)
 

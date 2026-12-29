@@ -11,7 +11,7 @@ function createLeague({$,state,byId,held,pitch,prices,selection,applySelection,s
     if(!Number.isFinite(config.reserve))return;
     try{
       localStorage.setItem(storageKey(key),JSON.stringify({held:[...held],proceeds,queue:[...wishes],config}));
-    }catch{$('leagueNote').textContent='Speichern im Browser fehlgeschlagen.'}
+    }catch{$('leagueNote').textContent='Nicht gespeichert'}
   }
   function reset(){
     held.clear();
@@ -21,7 +21,7 @@ function createLeague({$,state,byId,held,pitch,prices,selection,applySelection,s
     let data={};
     if(state().original){
       try{data=JSON.parse(localStorage.getItem(storageKey(key))??localStorage.getItem(storageKey('kadercheck.room.26-27.v1')))||{}}
-      catch{$('leagueNote').textContent='Gespeicherter Kader nicht lesbar.'}
+      catch{$('leagueNote').textContent='Kader nicht lesbar'}
     }
     for(const id of data.queue||[])if(byId(id))wishes.add(id);
     for(const [id,value] of data.held||[]){
@@ -37,7 +37,9 @@ function createLeague({$,state,byId,held,pitch,prices,selection,applySelection,s
   function favorite(p){
     const button=$('profileQueue'),saved=wishes.has(p.slug);
     button.dataset.slug=p.slug;
-    button.textContent=saved?'Gemerkt':'Merken';
+    button.innerHTML='<i class="ico ico-star" aria-hidden="true"></i>';
+    button.title=saved?'Gemerkt':'Merken';
+    button.setAttribute('aria-label',button.title);
     button.setAttribute('aria-pressed',String(saved));
     button.onclick=()=>{
       if(saved)wishes.delete(p.slug);else wishes.add(p.slug);
@@ -64,7 +66,7 @@ function createLeague({$,state,byId,held,pitch,prices,selection,applySelection,s
       const full=members.length>=Strategy.squadLimit&&!members.includes(p);
       return row(p,keep?p.price:quotes.get(p.slug).price,keep?'keep':'reserve',
         over?'Über 100 M':full?'Voll':keep?'Behalten':'+ Bank',over||full);
-    }).join('')||'<p>Kein passender Spieler.</p>';
+    }).join('')||'<p>Keine Treffer</p>';
   }
   function show(){
     const {team,bench}=pitch.roster(),all=team.concat(bench);
@@ -74,7 +76,7 @@ function createLeague({$,state,byId,held,pitch,prices,selection,applySelection,s
     const reserve=selection().reserve,purchases=sum(all)-basis,free=capital-sum(all)-reserve;
     $('keepCount').textContent=held.size+' / '+Strategy.keepLimit;
     $('keepSearch').disabled=held.size>=Strategy.keepLimit;
-    $('keepSearch').placeholder=$('keepSearch').disabled?'Drei Spieler ausgewählt':'Spieler zum Behalten suchen';
+    $('keepSearch').placeholder=$('keepSearch').disabled?'Voll':'Spieler behalten';
     $('keptPlayers').innerHTML=[...held].map(([id,value])=>row(byId(id),value,'sell','Verkaufen')).join('');
     $('keepCost').textContent=money(basis);
     $('proceeds').value=decimal(proceeds);
@@ -83,13 +85,13 @@ function createLeague({$,state,byId,held,pitch,prices,selection,applySelection,s
     $('afterSales').textContent=money(cash)+' €';
     $('squadCount').textContent=all.length+' / '+Strategy.squadLimit;
     $('squadBudget').innerHTML=`<div><small>${free<0?'Über Budget':'Verfügbar'}</small><strong id="leagueFree" data-euros="${free}" class="${free<0?'negative':'positive'}">${Number.isFinite(free)?money(Math.abs(free))+' €':'–'}</strong></div>
-      <div><small>Geplante Käufe</small><b>${money(purchases)}</b></div>
+      <div><small>Käufe</small><b>${money(purchases)}</b></div>
       <div><small>Trading</small><b>${money(reserve)}</b></div>`;
     const member=p=>row(p,price(p),held.has(p.slug)?'sell':'remove',held.has(p.slug)?'Verkaufen':'Entfernen');
     $('starters').innerHTML=team.map(member).join('');
-    $('benchCost').textContent=bench.length+' Spieler für '+money(sum(bench));
+    $('benchCost').textContent=bench.length?bench.length+' für '+money(sum(bench)):'';
     $('bankSearch').disabled=all.length>=Strategy.squadLimit;
-    $('bankSearch').placeholder=$('bankSearch').disabled?'Kader voll':'Spieler für die Bank suchen';
+    $('bankSearch').placeholder=$('bankSearch').disabled?'Kader voll':'Bankspieler';
     $('reserves').innerHTML=bench.map(member).join('');
     $('wishes').hidden=!wishes.size;
     $('wishCount').textContent=wishes.size+' gemerkt';
@@ -107,8 +109,8 @@ function createLeague({$,state,byId,held,pitch,prices,selection,applySelection,s
     const input=$('proceeds');
     const value=input.value.trim()?amount(input.id):null;
     const invalid=Number.isNaN(value);
-    input.setCustomValidity(invalid?'Bitte einen positiven Betrag oder 0 eingeben.':'');
-    if(invalid){$('salesType').textContent='Ungültiger Wert, gerechnet mit '+money(budget().sales);return}
+    input.setCustomValidity(invalid?'Betrag ab 0':'');
+    if(invalid){$('salesType').textContent='Ungültig, zählt '+money(budget().sales);return}
     const raw=input.value;
     proceeds=value;
     $('leagueNote').textContent='';
@@ -139,7 +141,7 @@ function createLeague({$,state,byId,held,pitch,prices,selection,applySelection,s
         if(held.size>=Strategy.keepLimit||budget().basis+p.price>100e6)return;
         held.set(p.slug,p.price);
       }else held.delete(p.slug);
-      if(proceeds!==null)$('leagueNote').textContent='Startkader geändert. Bitte den Verkaufserlös neu prüfen.';
+      if(proceeds!==null)$('leagueNote').textContent='Verkaufserlös prüfen';
       proceeds=null;
       $('proceeds').setCustomValidity('');
       $('keepSearch').value='';

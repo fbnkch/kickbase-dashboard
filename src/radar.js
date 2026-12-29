@@ -59,8 +59,8 @@ function createPointsRadar({$,number,safe,crest,portrait}){
     const available=indices.length>=3;
     if(!available)showValues=true;
     dialog.classList.toggle('actionView',actions);
-    $('radarGroup').textContent=period+(actions?', Punkte je Einsatz':'');
-    $('radarSubtitle').textContent=actions?'Aktionen pro 90 Min.':'Punkte je Einsatz';
+    $('radarGroup').textContent=period;
+    $('radarSubtitle').textContent=actions?'Pro 90 Min.':'Pro Einsatz';
     $('radarValues').textContent=actions?'Pro 90':'Werte';
     $('radarValues').parentElement.hidden=!available;
     $('radarSubtitle').parentElement.hidden=!player.apps;
@@ -73,11 +73,11 @@ function createPointsRadar({$,number,safe,crest,portrait}){
         ${axes.map(a=>`<td title="${a.label}, ${format(a,true)}, Perzentil ${format(a,false)}">${format(a)}</td>`).join('')}
         <td>${number(p.minutes,0)}</td><td>${i?remove:''}</td></tr>`).join('')}</tbody></table>`;
     const notes=[];
-    if(!player.apps)notes.push('Noch kein Einsatz in dieser Saison.');
-    else if(!available)notes.push('Für den Vergleich fehlen Spieler mit mindestens fünf Einsätzen.');
+    if(!player.apps)notes.push('Noch kein Einsatz');
+    else if(!available)notes.push('Zu wenige Vergleichsspieler');
     else{
-      if(profiles.some(d=>d.p.apps<5))notes.push('Weniger als fünf Einsätze – der Schnitt kann noch stark schwanken.');
-      if(indices.length<axes.length)notes.push('Ohne '+axes.filter((a,i)=>!indices.includes(i)).map(a=>a.label).join(', ')+' wegen fehlender Vergleichswerte.');
+      if(profiles.some(d=>d.p.apps<5))notes.push('Unter fünf Einsätze');
+      if(indices.length<axes.length)notes.push('Ohne '+axes.filter((a,i)=>!indices.includes(i)).map(a=>a.label).join(', '));
     }
     const fallback=()=>`<div class="radarFallback" aria-hidden="true">${axes.map((a,i)=>
       `<div>${a.label}${profiles.map((d,j)=>`<span class="s${j}">${format(d.axes[i],true)}</span>`).join('')}</div>`).join('')}</div>`;
@@ -114,11 +114,11 @@ function createPointsRadar({$,number,safe,crest,portrait}){
     showValues=false;
     const peers=(actions?Scouting.similarActions:Scouting.similar)(player,pool,5);
     const options=pool.filter(x=>x.slug!==player.slug).sort((a,b)=>a.name.localeCompare(b.name,'de'));
-    picker.innerHTML=`<div class="radarSelection"><h3>${actions?'Ähnliche Spielweise':'Ähnliche Punkteausbeute'}</h3>
-      <select id="radarCompare" aria-label="Vergleichsspieler gleicher Position"><option value="">Spieler vergleichen</option>
+    picker.innerHTML=`<div class="radarSelection"><h3>Ähnlich</h3>
+      <select id="radarCompare" aria-label="Vergleichsspieler gleicher Position"><option value="">Vergleichen</option>
       ${options.map(x=>`<option value="${x.slug}">${safe(x.name)}, ${safe(x.club)}</option>`).join('')}</select></div>
       <div class="radarChoices">${peers.map(x=>`<button data-peer="${x.slug}" title="${safe(x.name)}, ${safe(x.club)}">
-        ${crest(x.club)}<span>${safe(x.name)}<small>${number(x.match,0)} % ähnlich</small></span></button>`).join('')}</div>`;
+        ${crest(x.club)}<span>${safe(x.name)}<small>${number(x.match,0)} %</small></span></button>`).join('')}</div>`;
     render();
   }
   $('radarMode').onchange=changeMode;
@@ -126,7 +126,7 @@ function createPointsRadar({$,number,safe,crest,portrait}){
     player=p;
     second=null;
     pool=players.filter(x=>x.pos===p.pos&&x.apps>=5);
-    period=p.pos+', '+pool.length+' Spieler, ST 1–'+rounds;
+    period=p.pos+' ('+pool.length+'), ST 1–'+rounds;
     $('radarHelp').open=false;
     $('radarMode').value='actions';
     changeMode();

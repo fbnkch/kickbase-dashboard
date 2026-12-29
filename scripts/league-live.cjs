@@ -132,4 +132,4 @@ function publish(data){
     fs.renameSync(temp,file);
   }finally{if(fs.existsSync(temp))fs.unlinkSync(temp)}
 }
-module.exports={readPage,parseLeague,numberOnTab,load,publish,serializeSnapshot};
+module.exports={integer,readPage,parseLeague,numberOnTab,load,publish,serializeSnapshot};

@@ -1,50 +1,42 @@
 /* Kopfleiste, Umschalter und gemeinsame Flächen */
 main,.top{width:min(1540px,95%)}
 header{background:var(--bg);border-color:var(--line)}
-.top{display:flex;height:56px;gap:clamp(20px,3vw,48px);padding:0}
-.sections{width:auto;margin:0 auto 0 0;padding:0;gap:clamp(16px,1.9vw,28px);height:100%}
-.sections button{font-size:14px;font-weight:500;min-height:0;height:100%;color:var(--sub);box-shadow:none;border:0;border-block:2px solid transparent}
+.top{display:flex;height:56px;gap:24px;padding:0}
+.sections{width:auto;margin:0 auto 0 0;padding:0;gap:24px;height:100%}
+.sections button{font-size:var(--t2);font-weight:500;min-height:0;height:100%;color:var(--sub);box-shadow:none;border:0;border-block:2px solid transparent}
 .sections button[aria-pressed=true]{color:var(--white);border-bottom-color:var(--white)}
 .sections button:hover{color:var(--white)}
-.top>.season,.top>nav:last-child{font-size:13px;white-space:nowrap}
+.top>.season,.top>nav:last-child{font-size:var(--t1);white-space:nowrap}
 .top>nav:last-child{gap:20px}
 .top nav a{color:var(--sub)}
 .top nav a:hover{color:var(--white)}
-.top nav svg{width:16px;height:16px}
-
-.roomToggle{display:flex;align-items:center;background:var(--raised);border-radius:var(--rs);padding:3px;flex-shrink:0}
-.roomToggle button{min-height:30px;flex:1;padding:4px 14px;border-radius:5px;color:var(--sub);font-size:13px;font-weight:500;white-space:nowrap}
+.roomToggle{display:flex;align-items:center;background:var(--raised);border-radius:var(--rs);padding:4px;flex-shrink:0;height:var(--control)}
+.roomToggle button{min-height:28px;flex:1;padding:0 12px;border-radius:var(--rx);color:var(--sub);font-size:var(--t1);font-weight:500;white-space:nowrap}
 .roomToggle button:hover{color:var(--white)}
 .roomToggle button[aria-pressed=true]{background:var(--selected);color:var(--white)}
-.roomEmpty{padding:20px 4px;color:var(--sub);font-size:14px}
-
-.bidDelta{font-size:12px;font-weight:500;line-height:1.2;color:var(--amber);margin-top:3px}
-.priceMode,.totalPremium,.bidNote{color:var(--sub);font-size:13px}
+.roomEmpty{padding:20px 4px;color:var(--sub);font-size:var(--t2)}
+.bidDelta{font-size:var(--t1);font-weight:500;line-height:1.2;color:var(--amber);margin-top:4px}
+.priceMode,.totalPremium,.bidNote{color:var(--sub);font-size:var(--t1)}
 .priceMode{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px}
 .priceMode select{max-width:78%}
-.bidNote{grid-column:1/-1;font-size:12px;margin:-4px 0 4px}
+.bidNote{grid-column:1/-1;font-size:var(--t1);margin:-4px 0 4px}
 .totalPremium{margin:8px 0}
 .efficiency{align-items:center;gap:4px}
-.queueBtn{display:grid;place-items:center;width:auto;min-width:72px;min-height:34px;padding-inline:14px;border-radius:var(--rs);font:500 13px/1 var(--type);color:var(--white);background:var(--raised)}
+.queueBtn{display:grid;place-items:center;width:auto;min-width:var(--control);min-height:var(--control);padding-inline:12px;border-radius:var(--rs);font:500 var(--t1)/1 var(--type);color:var(--white);background:var(--raised)}
 .queueBtn:hover{background:var(--selected)}
 .queueBtn[aria-pressed=true]{background:var(--white);color:var(--bg)}
 #profileQueue:disabled{background:transparent;color:var(--sub);cursor:default}
-
-#pool,.workspace,.teamBoard,#bundesligaNews{background:var(--panel);padding:20px;border-radius:var(--r)}
-.layout{gap:20px}
+#pool,.workspace,.teamBoard,#bundesligaNews{background:var(--panel);padding:var(--inset);border-radius:var(--r)}
+.layout{gap:var(--gap)}
 #profile{border-radius:var(--r);overflow:hidden}
-#pool .row{min-height:68px;font-size:14px}
-#pool .identity strong,.workspace .identity strong{font:600 14px/1.35 var(--type)}
-#pool .metric{font-size:16px}
-#pool h1,.workspace h1{font-size:22px}
-#pool .views{margin:8px 0 14px}
-#pool .head{margin-top:12px}
-#pool .search,#pool #filters,#pool .tools select{min-height:38px}
-#pool .search input{height:36px}
+#pool .row{font-size:var(--t2)}
+#pool .identity strong,.workspace .identity strong{font:600 var(--t2)/1.35 var(--type)}
+#pool .metric{font-size:var(--t3)}
+#pool h1,.workspace h1{font-size:var(--t4)}
 @media(min-width:980px){#pool #list{max-height:max(300px,calc(100dvh - 420px))}}
 @media(max-width:1180px){
-  .top>nav:last-child{gap:10px}
-  .top{gap:22px}
+  .top>nav:last-child{gap:12px}
+  .top{gap:24px}
 }
 @media(max-width:1050px){.top .season{display:none}}
 @media(max-width:900px){
@@ -52,32 +44,23 @@ header{background:var(--bg);border-color:var(--line)}
   .top>nav:last-child a{width:25px}
 }
 @media(max-width:760px){
-  .top{height:auto;flex-wrap:wrap;justify-content:space-between;gap:0;padding:0 6px}
-  .top .badge{height:46px;font-size:16px}
+  .top{height:auto;flex-wrap:wrap;justify-content:space-between;gap:0;padding:0 4px}
+  .top .badge{height:46px}
   .sections{order:3;justify-content:space-between;gap:8px;width:100%;height:40px}
-  .top .season{display:block;font-size:11px}
-  .top>nav:last-child{gap:9px}
-  #pool,.workspace,.teamBoard,#bundesligaNews{padding:14px 12px}
-  #pool .row{font-size:12px}
-  .workspace .identity{gap:6px}
+  .top .season{display:block}
+  .top>nav:last-child{gap:8px}
+  .workspace .identity{gap:4px}
   .workspace .portrait{width:31px}
   .layout{display:block}
   #profile{margin-top:12px}
 }
 @media(max-width:510px){
   #pool .portrait{width:30px}
-  #pool .views button{font-size:12px}
-  #pool .row .identity{gap:7px}
-  #pool .row .identity strong{font-size:13px}
-  #pool .metric{font-size:14px}
-  #pool .trackrow{gap:4px;padding-inline:0}
-  #pool .mini,#pool .mini small{font-size:11px}
-  .workspace .identity strong{font-size:13px}
+  #pool .row .identity{gap:8px}
+  #pool .trackrow{gap:4px}
 }
 @media(max-width:410px){.efficiency span b{display:block;margin-left:0}.efficiency span:last-child{text-align:right}}
 @media(max-width:365px){
   .top .season{display:none}
-  #pool,.workspace{padding:9px}
-  #pool .views button,#pool .shortlist select{font-size:11px}
   #pool .row .identity .face{display:none}
 }

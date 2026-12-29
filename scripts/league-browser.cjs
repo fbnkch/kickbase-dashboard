@@ -3,6 +3,7 @@ const path=require('node:path');
 const fs=require('node:fs');
 const {chromium}=require('playwright');
 const {readPage,parseLeague,numberOnTab,load,publish}=require('./league-live.cjs');
+const {collectCareer,loadCareers,saveCareers}=require('./league-career.cjs');
 const site='https://play.kickbase.com';
 // On desktop, use the installed Edge if the matching Playwright browser is absent.
 const browserOptions=process.env.KADERCHECK_DESKTOP==='1'&&!fs.existsSync(chromium.executablePath())
@@ -96,7 +97,7 @@ async function openDashboard(page,timeout){
   await page.locator('aside .league-item[title]').first().waitFor({state:'visible',timeout});
 }
 
-async function sync(page,{data,players},{discover=false,opened=false,issues={}}={}){
+async function sync(page,{data,players},{discover=false,opened=false,issues={},careers={}}={}){
   if(discover){data.leagues=[];data.actions=[]}
   page.setDefaultTimeout(25000);
   if(!opened){
@@ -110,6 +111,7 @@ async function sync(page,{data,players},{discover=false,opened=false,issues={}}=
     try{
       console.log(league.name+' wird gelesen …');
       const next=await collectLeague(page,league,players);
+      next.career=careers[league.id]=await collectCareer(page,next,careers[league.id]||league.career);
       if(discover)data.leagues.push(next);
       else data.leagues[i]=next;
       console.log(league.name+': '+next.squad.length+' Spieler, '+next.market.length+' Angebote');
@@ -163,7 +165,9 @@ async function main(){
       }
     }
     const issues={};
-    const failed=await sync(page||await start(false),local,{discover:community,opened:!!page,issues});
+    const careers=loadCareers(store);
+    const failed=await sync(page||await start(false),local,{discover:community,opened:!!page,issues,careers});
+    saveCareers(store,careers);
     local.data.sync={at:now(),failed,issues};
     if(failed.length)process.exitCode=1;
   }catch(error){

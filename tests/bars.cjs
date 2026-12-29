@@ -22,7 +22,7 @@ const league={id:'bars',name:'Meine Bundesliga mit Freunden',stamp:'2026-12-24 1
       await page.goto(pathToFileURL(path.join(base,'index.html')).href+'#kader/bars');
       await page.locator('#clubFunds:visible').waitFor();
       assert.match(await page.locator('#clubList').innerText(),/Meine Bundesliga mit Freunden/);
-      assert.match(await page.locator('#clubFunds').innerText(),/Bei Zuschlag/);
+      assert.match(await page.locator('#clubFunds').innerText(),/nach Gebot/);
       assert.equal(await page.locator('#clubReset').isVisible(),true);
       assert.equal(await page.locator('#kcCash').getAttribute('data-euros'),'165704996');
       // 819 × 448 CSS px models a 1024 × 560 client area at Windows 125% scaling.

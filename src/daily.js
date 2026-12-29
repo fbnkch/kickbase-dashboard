@@ -94,7 +94,7 @@ const Daily=(()=>{
       const label=document.createElement('dt'),value=document.createElement('dd');
       label.textContent=league.name;
       const [day,clock]=league.stamp.split(' ');
-      value.textContent=day.split('-').reverse().join('.')+', '+clock+' Uhr, '+league.squad.length+' Spieler, '+league.market.length+' Angebote';
+      value.textContent=day.split('-').reverse().join('.')+', '+clock+', '+league.squad.length+' Spieler, '+league.market.length+' Angebote';
       const failed=privateData.sync?.failed?.includes(league.id);
       if(failed||Date.now()-Date.parse(league.stamp.replace(' ','T'))>24*3600000){
         failures.push(league.name);
@@ -109,13 +109,13 @@ const Daily=(()=>{
       const label=document.createElement('dt'),value=document.createElement('dd');
       label.textContent='Kickbase';
       value.className='warn';
-      value.textContent=privateData.sync.failed.includes('anmeldung')?'Melde dich beim nächsten Abgleich im Kickbase-Fenster an.':
-        [...new Set(Object.values(privateData.sync.issues||{}))].join(', ')||'Liga nicht eindeutig zugeordnet oder unvollständig geladen.';
+      value.textContent=privateData.sync.failed.includes('anmeldung')?'Beim nächsten Abgleich anmelden':
+        [...new Set(Object.values(privateData.sync.issues||{}))].join(', ')||'Liga unvollständig geladen';
       list.append(label,value);
     }
-    summary.textContent='Datencheck';
+    summary.textContent='Datenstand';
     if(failures.length){
-      summary.textContent+=', '+failures.length+(failures.length===1?' Hinweis':' Hinweise');
+      summary.textContent=failures.length+(failures.length===1?' Hinweis':' Hinweise');
       summary.title=failures.join(', ');
       summary.classList.add(list.querySelector('.warn')?'warn':'partial');
     }

@@ -15,7 +15,7 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
   }
   const slots=[0,1,2];
   const presets={two:['michael-olise','fabian-rieder'],three:['aleix-garcia','fabian-rieder','willi-orban'],free:[]};
-  const panels={newsTab:'bundesligaNews',teamsTab:'teams',playersTab:'scout',planTab:'plan',tradeTab:'trades',clubTab:'clubSquad',dealsTab:'clubMarket'};
+  const panels={newsTab:'bundesligaNews',teamsTab:'teams',playersTab:'scout',planTab:'plan',tradeTab:'trades',clubTab:'clubSquad',dealsTab:'clubMarket',reviewTab:'clubReview'};
   const byId=id=>state().players.find(p=>p.slug===id);
   const euro=n=>number(n,0)+' €';
   const position=p=>`<span class="pos">${positions[p.pos]}</span> ${safe(p.club)}`;
@@ -74,7 +74,7 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
     const sorted=state().players.slice().sort((a,b)=>(b.weighted??-Infinity)-(a.weighted??-Infinity)||a.name.localeCompare(b.name,'de'));
     const options=sorted.map(p=>`<option value="${p.slug}" title="${money(p.price)}, ${number(p.weighted,0)} xPts">${safe(p.name)}</option>`).join('');
     $('core').innerHTML=slots.map(i=>`<div class="starLine">
-      <select aria-label="Fixplatz ${i+1}" id="star${i}" data-slot="${i}"><option value="">${i===2?'Dritter Star (optional)':'Spieler wählen'}</option>${options}</select>
+      <select aria-label="Fixplatz ${i+1}" id="star${i}" data-slot="${i}"><option value="">${i===2?'Optional':'Spieler'}</option>${options}</select>
       <input id="bid${i}" inputmode="decimal" aria-label="Gebot ${i+1} in Millionen Euro"><small class="bidNote" id="bidNote${i}"></small></div>`).join('');
     for(const i of slots)$('star'+i).value=byId(preset[i])?preset[i]:'';
     syncSlots();
@@ -120,17 +120,17 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
     const weights=Forecast.weights[mode].slice(0,Math.max(0,35-first));
     const period=rounds===34?'Saisonende':'ST '+first+'–'+Math.min(34,first+4);
     const weighting=mode==='equal'?'Gleich gewichtet':mode==='next'?'Nur nächster ST':weights.join('/');
-    $('planPeriod').textContent=['Saison bis ST '+state().rounds,period,original?'':'Eigene CSV'].filter(Boolean).join(', ');
-    $('planPeriod').title=[rounds===34?'':weighting,original?'Markt '+Daily.marketDate:''].filter(Boolean).join(', ');
+    $('planPeriod').textContent=[period,original?'':'Eigene CSV'].filter(Boolean).join(', ');
+    $('planPeriod').title=['Daten bis ST '+rounds,rounds===34?'':weighting,original?'Markt '+Daily.marketDate:''].filter(Boolean).join(', ');
     $('undo').hidden=!exclude.size;
-    $('undo').textContent='Ausgeschlossene zurückholen ('+exclude.size+')';
+    $('undo').textContent=exclude.size+' zurückholen';
     $('threshold').textContent=flex?'Ab 180 Min., 35 % Startchance, 30 erw. Min.':'Ab 450 Min., 60 % Startchance, 50 erw. Min.';
     const stop=msg=>{$('eleven').innerHTML=`<p class="planMessage warn">${msg}</p>`};
     $('balance').replaceChildren();
-    if(!(budget>0)||!(reserve>=0)||bids.some(v=>!(v>0)))return stop('Beträge in Mio. € eingeben, z. B. 12,5.');
-    if(rounds===34)return stop('Die Saison ist beendet. Es gibt keine weiteren Spieltage.');
-    if(stars.some(p=>p.stalePrice))return stop('Für einen Fixplatz fehlt der aktuelle Preis. Wähle einen anderen Spieler.');
-    if(stars.some(p=>!Number.isFinite(p.weighted)))return stop('Für einen Fixplatz fehlen die xPts. Wähle einen Spieler mit Prognose.');
+    if(!(budget>0)||!(reserve>=0)||bids.some(v=>!(v>0)))return stop('Betrag in Mio. €, z. B. 12,5');
+    if(rounds===34)return stop('Saison beendet');
+    if(stars.some(p=>p.stalePrice))return stop('Fixplatz ohne aktuellen Preis');
+    if(stars.some(p=>!Number.isFinite(p.weighted)))return stop('Fixplatz ohne xPts');
     const secured=pitch.secured();
     const plan=Strategy.plan(players,stars,{budget,reserve,bids,flex,exclude,prices:quotes,secured});
     const {cost,remaining,perSlot,minimum,best}=plan;
@@ -141,18 +141,18 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
       `<div><small>Fixplätze</small><b>${money(cost)}</b></div>
       <div><small>Für ${11-stars.length} Plätze</small><b class="${remaining<0?'negative':'accent'}">${money(remaining)}</b></div>
       <div><small>Ø pro Platz</small><b>${money(perSlot)}</b></div>`;
-    if(minimum==null)return stop('Keine passende Formation. Ändere die Fixplätze oder die Anforderungen an die übrigen Spieler.');
-    if(!best&&minimum<=remaining)return stop('Keine passende Elf mit maximal 18 Spielern. Prüfe deine Bank und die Fixplätze.');
+    if(minimum==null)return stop('Keine passende Formation');
+    if(!best&&minimum<=remaining)return stop('Keine Elf mit maximal 18 Spielern');
     if(!best)return stop(`Für elf Spieler fehlen ${euro(minimum-remaining)}. Senke die Gebote oder wähle günstigere Spieler.`);
     proposal=best;
     const order=Object.keys(positions);
     const extra=best.players.concat(best.bench).reduce((sum,p)=>sum+quotes.get(p.slug).premium,0);
     const lineup=best.players.slice().sort((a,b)=>order.indexOf(a.pos)-order.indexOf(b.pos)||b.weighted-a.weighted);
-    $('eleven').innerHTML=`<div class="pair resultTitle"><h3>Deine Elf im ${best.formation}</h3><span><b>${number(best.xp,1)}</b> xPts / ST</span></div>
-      <div class="pair spend"><span>${euro(best.cost)} gesamt${best.bench.length?' inkl. Bank ('+best.bench.length+')':''}</span><span>${euro(budget-reserve-best.cost)} übrig</span></div>
-      <button id="xiTake">Elf aufs Spielfeld übernehmen</button>
-      <small class="totalPremium">Gegenüber Marktwert <b class="${extra>0?'warn':'positive'}">${extra>0?'+':''}${euro(extra)}</b></small>
-      <div class="pickHeading pickCells"><span>Spieler</span><span>Gebot in M</span><span>Start</span><span title="Anteil der Einsätze mit mindestens 50 Punkten">50+</span><span>xPts</span><span>Pro Mio.</span></div>
+    $('eleven').innerHTML=`<div class="pair resultTitle"><h3>${best.formation}</h3><span><b>${number(best.xp,1)}</b> xPts / ST</span></div>
+      <div class="pair spend"><span>${euro(best.cost)} gesamt${best.bench.length?' mit Bank':''}</span><span>${euro(budget-reserve-best.cost)} übrig</span></div>
+      <button id="xiTake">Aufs Spielfeld</button>
+      <small class="totalPremium">Overpay <b class="${extra>0?'warn':'positive'}">${extra>0?'+':''}${euro(extra)}</b></small>
+      <div class="pickHeading pickCells"><span>Spieler</span><span title="Gebot in Mio. €">Mio. €</span><span title="Startchance an ST ${first}">Start</span><span title="Einsätze mit mindestens 50 Punkten">50+</span><span title="Prognose pro Spieltag">xPts</span><span title="xPts pro Mio. €">/ Mio.</span></div>
       ${lineup.map(p=>{
         const i=stars.indexOf(p),price=bids[i]??quotes.get(p.slug).price;
         const signal=p.report.signal;
@@ -160,9 +160,8 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
         const tag=held.has(p.slug)?'<span class="accent">Startkader</span>':i>=0?'<span class="accent">Fix</span>':'';
         return `<div class="pickRow"><button class="pickCells" data-player="${p.slug}">${name(p,position(p)+' '+tag+(status?` <span class="warn">${status}</span>`:''))}
           <span title="Marktwert ${euro(p.price)}, Gebot ${euro(price)}">${number(price/1e6,2)}${price!==p.price?`<small class="bidDelta">${price>p.price?'+':''}${number((price-p.price)/1e6,2)}</small>`:''}</span><span>${pct(p.start)}</span><span>${pct(p.rates[1])}</span><b>${number(p.weighted,0)}</b><b class="${p.weighted>0?'positive':''}">${number(p.weighted*1e6/price)}</b></button>
-          ${i<0?`<button class="exclude" data-exclude="${p.slug}" aria-label="${safe(p.name)} ersetzen"><i class="ico ico-x" aria-hidden="true"></i></button>`:''}</div>`;
-      }).join('')}
-      <small class="planFoot">Startchance an ST ${first}, 50+ = Einsätze mit mindestens 50 Punkten, xPts pro Spieltag</small>`;
+          ${i<0?`<button class="exclude" data-exclude="${p.slug}" title="Ersetzen" aria-label="${safe(p.name)} ersetzen"><i class="ico ico-x" aria-hidden="true"></i></button>`:''}</div>`;
+      }).join('')}`;
   }
   const tradingPage=20;
   let tradingLimit=tradingPage;
@@ -172,10 +171,10 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
     const rows=players.filter(p=>(!limit||p.price<=limit)&&(filter==='watch'?watch.has(p.slug):Strategy.trade(p,filter)));
     const score=p=>sort==='price'?-p.price:p[sort]??-Infinity;
     rows.sort((a,b)=>score(b)-score(a)||(b.mean??-Infinity)-(a.mean??-Infinity)||a.name.localeCompare(b.name,'de'));
-    $('marketDate').textContent=original&&Daily.marketDate===Daily.medicalDate?'Stand '+Daily.marketDate:
+    $('marketDate').textContent=original&&Daily.marketDate===Daily.medicalDate?Daily.marketDate:
       (original?'Markt '+Daily.marketDate:'CSV')+', Personal '+Daily.medicalDate;
-    $('tradeNote').textContent={rehab:'Einsatz noch offen',injured:'Meldungen im Profil',watch:'Bis zum Neuladen oder CSV-Wechsel'}[filter]||'';
-    $('watchCount').textContent=rows.length+' Treffer'+(watch.size?', '+watch.size+' gemerkt':'');
+    $('tradeFilter').title=filter==='watch'?'Gilt bis zum Neuladen':'';
+    $('watchCount').textContent=rows.length+' Spieler'+(watch.size?', '+watch.size+' gemerkt':'');
     $('market').classList.toggle('compareTrade',sort==='mean'||sort==='adjusted');
     $('market').innerHTML=`<div class="marketCells pickHeading"><span>Spieler</span><span>Mio. €</span><span>Tag €</span><span>7 Tage €</span><span>Ø Pkt.</span><span>Ø xPts</span></div>`+
       (rows.map((p,index)=>{
@@ -189,8 +188,8 @@ function createPlanner({$,number,countLabel,difference,safe,positions,portrait,c
           <span class="${p.change===0?'flat':''}">${difference(p.change)}${rate?'<small>'+difference(rate)+' %</small>':''}</span>
           <span class="${p.week===0?'flat':''}">${difference(p.week)}</span>
           <span>${number(p.mean)}</span><span>${number(p.adjusted)}</span></button>
-          <button class="watch" data-watch="${p.slug}" aria-label="${safe(p.name)} merken" aria-pressed="${watch.has(p.slug)}"><i class="ico ico-star" aria-hidden="true"></i></button></div>`;
-      }).join('')||'<p class="planMessage">Keine passenden Spieler.</p>');
+          <button class="watch" data-watch="${p.slug}" title="Merken" aria-label="${safe(p.name)} merken" aria-pressed="${watch.has(p.slug)}"><i class="ico ico-star" aria-hidden="true"></i></button></div>`;
+      }).join('')||'<p class="planMessage">Keine Treffer</p>');
     $('tradeMore').hidden=rows.length<=tradingLimit;
   }
   $('tradeMore').onclick=()=>{

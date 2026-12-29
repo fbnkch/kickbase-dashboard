@@ -1,36 +1,36 @@
 /* Kaderplan */
 #plan.workspace{background:transparent;padding:0}
-#plan .planHeading{margin:12px 0 22px}
-#league,.planGrid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:18px;align-items:start}
-.leagueColumn{display:grid;gap:18px;min-width:0}
-.leagueCard,#optimizer>div{background:var(--panel);padding:clamp(18px,2vw,28px);border-radius:var(--r);min-width:0}
-.leagueCard>div:first-child,.squadHeading{display:flex;align-items:center;justify-content:space-between}
-#keepCount,#squadCount{color:var(--sub);font:500 13px/1.3 var(--type)}
-.leagueCard p{color:var(--sub);font-size:14px;line-height:1.45;margin:12px 0}
-.leagueCard input{background:var(--raised);padding:9px 12px;border-radius:var(--rs);width:100%;font-size:14px}
+#plan .planHeading{margin:8px 0 16px}
+#league,.planGrid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:var(--gap);align-items:start}
+.leagueColumn{display:grid;gap:var(--gap);min-width:0}
+.leagueCard,#optimizer>div{background:var(--panel);padding:var(--inset);border-radius:var(--r);min-width:0}
+.leagueCard>div:first-child,.squadHeading{display:flex;align-items:center;justify-content:space-between;min-height:var(--control)}
+#keepCount,#squadCount{color:var(--sub);font:500 var(--t1)/1.3 var(--type)}
+.leagueCard p{color:var(--sub);font-size:var(--t2);line-height:1.45;margin:8px 0 12px}
+.leagueCard input{background:var(--raised);padding:0 12px;border-radius:var(--rs);width:100%;font-size:var(--t2)}
 .leagueCard input:disabled,.leagueAction:disabled{opacity:.55}
 .leagueCard input:invalid{outline:1px solid var(--red)}
 .leagueCard .pair{display:flex;align-items:center}
-.leagueCard .settlement{border-top:1px solid var(--line);margin:22px 0 16px;padding-top:10px}
-.settlement .pair{min-height:37px;font-size:14px;color:var(--sub)}
+.leagueCard .settlement{border-top:1px solid var(--line);margin:20px 0 0;padding-top:8px}
+.settlement .pair{min-height:var(--control);font-size:var(--t2);color:var(--sub)}
 .settlement b{color:var(--white);font-weight:500}
-.settlement label{margin:6px 0}
-.settlement label small{font-size:12px;margin-top:3px}
+.settlement label{margin:8px 0}
+.settlement label small{font-size:var(--t1);margin-top:4px}
 #proceeds{width:128px;text-align:right;font-variant-numeric:tabular-nums}
 #proceeds::placeholder{color:var(--white)}
-.settlement .cashLine{border-top:1px solid var(--line);margin-top:9px;padding-top:15px;color:var(--white);font-size:16px}
-#squadBudget{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:12px;align-items:center;margin:20px 0 28px;padding:0 0 22px;border-bottom:1px solid var(--line)}
-#squadBudget small{margin-bottom:5px}
-#squadBudget strong{font:600 clamp(20px,2.02vw,30px)/1 var(--type);font-stretch:var(--wide)}
-#squadBudget b{font-size:17px;font-weight:500}
-.squadHeading{margin:16px 0 8px;min-height:33px}
-.squadHeading h4{font:600 16px/1.3 var(--type)}
-#starters{border-bottom:1px solid var(--line);padding-bottom:14px}
-#toPitch,.leagueAction{color:var(--white);background:var(--raised);border-radius:var(--rs);padding:9px 14px;font-size:13px;font-weight:500}
+.settlement .cashLine{border-top:1px solid var(--line);margin-top:8px;padding-top:16px;color:var(--white);font-size:var(--t3)}
+#squadBudget{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:12px;align-items:center;margin:16px 0;padding:0 0 20px;border-bottom:1px solid var(--line)}
+#squadBudget small{margin-bottom:4px}
+#squadBudget strong{font:600 var(--t4)/1 var(--type);font-stretch:var(--wide)}
+#squadBudget b{font-size:var(--t3);font-weight:500}
+.squadHeading{margin:16px 0 8px;min-height:var(--control)}
+.squadHeading h4{font:600 var(--t3)/1.3 var(--type)}
+#starters{border-bottom:1px solid var(--line);padding-bottom:16px}
+#toPitch,.leagueAction{color:var(--white);background:var(--raised);border-radius:var(--rs);padding:0 12px;font-size:var(--t1);font-weight:500;min-height:var(--control)}
 #toPitch{background:var(--white);color:var(--bg);font-weight:600}
-.leagueRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.leagueRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);min-height:var(--row)}
 .leagueRow:last-child{border:0}
-.leagueRow>b{font-weight:500;font-size:13px;white-space:nowrap}
+.leagueRow>b{font-weight:500;font-size:var(--t1);white-space:nowrap}
 .leagueRow [data-profile]{text-align:left}
 .leagueRow [data-profile]:hover strong{color:var(--accent)}
 .leagueRow :is([data-remove],[data-forget],[data-sell]){background:var(--raised);color:var(--sub)}
@@ -40,45 +40,38 @@
 #leagueNote{color:var(--amber)}
 #capital,#xiCapital{color:var(--sub);cursor:default}
 #optimizer{grid-template-columns:minmax(330px,.82fr) minmax(0,1.42fr)}
-#optimizer .rules{border-top:1px solid var(--line);padding-top:14px}
+#optimizer .rules{border-top:1px solid var(--line);padding-top:16px}
 #trades.workspace{background:none;padding:0}
-.tradeControls,#market{background:var(--panel);padding:clamp(10px,1.5vw,20px);border-radius:var(--r)}
-.tradeControls{margin-bottom:0;border-radius:6px 6px 0 0}
+.tradeControls,#market{background:var(--panel);padding:var(--inset);border-radius:var(--r)}
+.tradeControls{margin-bottom:0;border-radius:var(--r) var(--r) 0 0}
+.tradeControls>.pair:first-child,#eleven>.resultTitle{min-height:var(--control)}
 .tradeControls .tradeInfo{margin-bottom:0}
-#trades #market{padding-top:0;border-radius:0 0 6px 6px}
-#trades .tradeTools{margin-top:20px}
-#pool .views{margin-bottom:12px}
+#trades #market{padding-top:0;border-radius:0 0 var(--r) var(--r);padding-bottom:8px}
 #profile .body{background:var(--bg);padding:0}
-#profile .body>.efficiency,#profile .body>small{background:var(--panel);padding:12px 24px;margin:0}
-.profileNav{display:flex;width:100%;justify-content:flex-start;background:var(--panel);border-top:1px solid var(--line);padding:0 24px;gap:28px}
-.profileNav a{width:auto;color:var(--sub);font-size:14px;font-weight:500;text-decoration:none;padding:14px 0}
+#profile .body>.efficiency,#profile .body>small{background:var(--panel);padding:12px var(--inset);margin:0}
+.profileNav{display:flex;width:100%;justify-content:flex-start;background:var(--panel);border-top:1px solid var(--line);padding:0 var(--inset);gap:24px}
+.profileNav a{width:auto;color:var(--sub);font-size:var(--t2);font-weight:500;text-decoration:none;padding:16px 0}
 .profileNav a:hover,.profileNav a:focus-visible{color:var(--accent)}
-#profile .body>section{margin:16px 0 0;padding:20px 24px;border:0;border-radius:var(--r);background:var(--panel);scroll-margin-top:72px}
+#profile .body>section{margin:var(--gap) 0 0;padding:var(--inset);border:0;border-radius:var(--r);background:var(--panel);scroll-margin-top:72px}
 #profile .body>section:target{outline:1px solid var(--sub);outline-offset:-1px}
+#profile .body>section>h3:first-child{min-height:var(--control);align-content:center}
 #profile .body>section h3{line-height:1.1}
 @media(max-width:900px){
-  #league,#optimizer{grid-template-columns:minmax(0,1fr);gap:14px}
-  .leagueColumn{gap:14px}
+  #league,#optimizer{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
-  #plan .planHeading{margin:6px 0 12px;gap:9px}
-  #plan .planHeading h1{font-size:26px}
-  #plan .planHeading .roomToggle{order:3;flex:1 0 100%}
-  #plan .planHeading .roomToggle button{font-size:11px;min-height:32px}
+  #plan .planHeading{margin:4px 0 12px;gap:8px}
+  #plan .planHeading .roomToggle{flex:1}
+  #plan .planHeading .roomToggle button{min-height:32px}
   #plan .planHeading>small{width:auto;margin-left:auto}
-  .leagueCard,#optimizer>div{padding:14px}
-  #squadBudget{padding:0 0 18px;grid-template-columns:1fr 1fr}
+  #squadBudget{padding:0 0 16px;grid-template-columns:1fr 1fr}
   #squadBudget>div:first-child{grid-column:1/-1}
-  #squadBudget b{font-size:14px}
-  .leagueRow{gap:6px}
-  .leagueRow>b,.leagueAction{font-size:11px}
-  .leagueAction{padding:10px 7px}
-  .leagueRow .identityText small{font-size:11px;display:block}
+  .leagueRow{gap:4px}
+  .leagueAction{padding:8px 8px}
+  .leagueRow .identityText small{display:block}
   #proceeds{width:98px}
-  #profile .body>section{padding:16px;margin-top:10px}
 }
 @media(max-width:410px){
   .leagueRow .face{display:none}
-  .profileNav a{font-size:12px}
 }
 #squadBudget strong.positive,.xiTotals b.positive{color:var(--white)}

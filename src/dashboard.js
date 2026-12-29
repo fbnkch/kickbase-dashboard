@@ -78,7 +78,7 @@
     original=true;
     const completed=Math.max(rounds,Daily.closed);
     first=completed===13?15:completed+1;
-    $('window').innerHTML=completed===13?'<option value="15">Ligastart an ST 15–19</option><option value="14">Ab jetzt, ST 14–18</option>':completed===34?'<option>Saisonende</option>':`<option value="${first}">ST ${first}–${Math.min(34,first+4)}</option>`;
+    $('window').innerHTML=completed===13?'<option value="15">ST 15–19</option><option value="14">ST 14–18</option>':completed===34?'<option>Saisonende</option>':`<option value="${first}">ST ${first}–${Math.min(34,first+4)}</option>`;
     $('budget').value=$('availability').value='';
     forecastContext=completed===13?undefined:Forecast.buildContext(Math.min(13,rounds),completed);
     players=Daily.roster.map(row=>{
@@ -93,14 +93,15 @@
     poolMatchups.clear();
     focus=Daily.live?null:players.reduce((a,b)=>(a.delta??-Infinity)>(b.delta??-Infinity)?a:b);
     other=null;
-    $('period').textContent=rounds===13?'ST 1–13':rounds===14?'Spieltag 1–14 von 14':`Spieltag 1–${rounds} von 34`;
-    $('stand').textContent=(original?'Marktwerte vom '+Daily.marketDate:'Eigene CSV, Gegnerdaten bis ST '+Math.min(13,rounds))+(completed<34?`, ST ${completed+1} offen`:'');
+    $('period').textContent=rounds===13?'ST 1–13':rounds===14?'ST 1–14':`ST 1–${rounds}`;
+    $('stand').textContent=original?Daily.marketDate:'Eigene CSV';
+    $('stand').title='Stand der Marktwerte';
     if(Daily.live){
       const own=players.filter(p=>p.source==='Kickbase').length;
-      const note=own?'Kickbase, '+own+' Spieler aus Kader und Markt':'Marktübersicht vom '+Daily.marketDate;
-      $('sampleNotice').textContent=note+'. Für Saison-xPts eine CSV mit Einzelspielen laden.';
+      const note=own?own+' Spieler aus deiner Liga':'Marktübersicht vom '+Daily.marketDate;
+      $('sampleNotice').textContent=note+'';
       $('sampleNotice').classList.add('accountReady');
-      $('stand').textContent=own&&Daily.live.hasMarket?'Liga und Marktübersicht':own?'Werte aus deiner Liga':'Marktwerte vom '+Daily.marketDate;
+      $('stand').textContent=own&&Daily.live.hasMarket?'Liga und Marktübersicht':own?'Werte aus deiner Liga':Daily.marketDate;
       $('period').textContent='Saison 26/27';
     }
     if(switched)return;
@@ -133,7 +134,7 @@
     $('poolMatchups').hidden=first>34||!(preview||poolMatchups.active()||!$('extraFilters').hidden);
     const sortValue=order==='rank'?poolMatchups.score:p=>p[order];
     const filter=$('availability').value;
-    $('criteria').textContent=filter==='targets'?'Positive Lücke, ≥ 450 Min., ≥ 60 % Startchance, ≥ 55 erwartete Min.':filter==='cards'?'Risiko für den Ligastart':filter==='ban'||filter==='consensus'?'Stand vor ST 14':'Prognose ab ST '+first;
+    $('criteria').textContent=filter==='targets'?'Lücke im Plus, ab 450 Min., 60 % Startchance, 55 erwartete Min.':filter==='cards'?'Sperrgefahr':filter==='ban'||filter==='consensus'?'Stand vor ST 14':'Prognose ab ST '+first;
     const budget=Number($('budget').value)*1e6;
     const filtered=players.filter(p=>poolMatchups.matches(p)&&(!budget||p.price<=budget)&&(!filter||filters[filter](p))&&(!pos||p.pos===pos)&&(!club||p.club===club)&&(p.minutes??0)>=min&&normal(p.name+' '+p.club).includes(search))
       .sort((a,b)=>(sortValue(b)??-Infinity)-(sortValue(a)??-Infinity)||a.name.localeCompare(b.name,'de'));
@@ -172,28 +173,28 @@
     $('pool').classList.toggle('planning',preview);
     if(preview)$('key').textContent=order==='rank'?'1 leicht, 5 schwer':order==='five'?'Summe über fünf Spiele':['next','start','chance'].includes(order)?'Prognose ST '+first:'Gewichteter Schnitt';
     const strip=p=>p.games.map(g=>`<span class="mini f${g.fdr}${poolMatchups.highlight(g)?' chosenGame':''}" role="img" aria-label="Spieltag ${g.round}, ${g.home?'Heim gegen':'auswärts bei'} ${g.opponent}, Schwierigkeit ${g.fdr} von 5" title="ST ${g.round}, ${g.home?'Heim':'Auswärts'}, ${g.opponent}, FDR ${g.fdr}"><b>${codes[g.opponent]}</b><small>${g.home?'H':'A'} ${g.fdr}</small></span>`).join('')||'–';
-    $('head').innerHTML=`<span>Name</span>${preview?'<span class="window">'+(first>34?'Saisonende':'ST '+first+' – '+Math.min(first+4,34)+', FDR')+'</span>':'<span>Punkte</span><span>'+middleLabel+'</span>'}<span>${label} ${order==='rank'?'↑':'↓'}</span>`;
+    $('head').innerHTML=`<span>Name</span>${preview?'<span class="window">'+(first>34?'Saisonende':'ST '+first+' – '+Math.min(first+4,34)+', Gegner')+'</span>':'<span>Punkte</span><span>'+middleLabel+'</span>'}<span>${label} <i class="ico ico-sort-${order==='rank'?'up':'down'}" aria-hidden="true"></i></span>`;
     $('list').innerHTML=filtered.map(p=>`<button class="trackrow row" aria-pressed="${p===focus}" data-id="${p.slug}">
       <span class="identity"><span class="face">${portrait(p)}${crest(p.club)}</span><span class="identityText"><strong>${safe(p.name)}</strong><small><span class="pos">${positions[p.pos]}</span> ${Object.hasOwn(codes,p.club)?codes[p.club]:safe(p.club)} <span class="value">${money(p.price)}</span></small>${p.games[0]?.out?'<small class="negative">'+p.games[0].reason+'</small>':p.report.signal.yellow?'<small class="warn">4 Gelbe, ST 13</small>':''}</span></span>
       ${preview?`<span class="strip">${strip(p)}</span>`:`<span>${number(p.points,0)}<small title="${compareAverage?countLabel(p.apps,'Einsatz','Einsätze'):'Ø Punkte pro Einsatz'}">${compareAverage?p.apps+' Sp.':'Ø '+number(p.mean)}</small></span>
       <span>${middleValue(p)}</span>`}
-      <span class="metric ${order==='delta'?tone(p.delta):order==='rank'?'f'+Forecast.difficulty(poolMatchups.score(p)):''}">${format(p)}</span></button>`).join('')||'<p class="empty">Keine Treffer. Suche oder Filter ändern.</p>';
+      <span class="metric ${order==='delta'?tone(p.delta):order==='rank'?'f'+Forecast.difficulty(poolMatchups.score(p)):''}">${format(p)}</span></button>`).join('')||'<p class="empty">Keine Treffer</p>';
     $('list').scrollTop=0;
   }
   function calendarView(p){
-    if(first>34)return '<section id="fixturesView">Saison abgeschlossen.</section>';
-    if(!p.games.length)return '<section id="fixturesView">Kein passender Spielplan für diesen Verein.</section>';
+    if(first>34)return '<section id="fixturesView">Saison beendet</section>';
+    if(!p.games.length)return '<section id="fixturesView">Kein Spielplan</section>';
     return `<section id="fixturesView" class="outlook"><div class="pair"><h3>${p.games.length===5?'Nächste Spiele':'Restprogramm'}</h3>
-      <select id="weight" aria-label="Gewichtung der nächsten fünf Spiele">
-      ${[['near','30 / 25 / 20 / 15 / 10 %'],['equal','Alle gleich'],['next','Nur nächstes Spiel']].map(([key,title])=>`<option value="${key}" ${mode===key?'selected':''}>${title}</option>`).join('')}</select></div>
+      <select id="weight" aria-label="Gewichtung der nächsten fünf Spiele" title="Gewichtet: 30 / 25 / 20 / 15 / 10 %">
+      ${[['near','Gewichtet'],['equal','Alle gleich'],['next','Nur nächstes']].map(([key,title])=>`<option value="${key}" ${mode===key?'selected':''}>${title}</option>`).join('')}</select></div>
       <div class="fixtures">${p.games.map((g,i)=>`<button type="button" class="fixture f${g.fdr}" aria-pressed="${selectedFixture===i}" data-index="${i}" aria-label="ST ${g.round} ${g.home?'Heim':'Auswärts'} gegen ${g.opponent}, Schwierigkeit ${g.fdr}, ${number(g.xp,0)} Punkte">
-      <small>ST ${g.round} ${g.home?'H':'A'}</small>${crest(g.opponent)}<strong>${codes[g.opponent]}</strong><span>FDR ${g.fdr}</span><b>${number(g.xp,0)} <small>xPts</small></b></button>`).join('')}</div>
-      <div class="pair hint"><span>1 leicht, 5 schwer</span><span id="rankNote">${rankLabel(p)}</span></div>
+      <small>ST ${g.round} ${g.home?'H':'A'}</small>${crest(g.opponent)}<strong>${codes[g.opponent]}</strong><span title="Schwierigkeit des Gegners, 1 leicht, 5 schwer">${g.fdr}/5</span><b>${number(g.xp,0)} <small>xPts</small></b></button>`).join('')}</div>
+      <div class="pair hint"><span id="rankNote" title="Spielplan und gewichtete Prognose pro Spieltag">${rankLabel(p)}</span></div>
       <div id="lineup" aria-live="polite">${playerNews(p)}</div>
       <details id="explain">${explain(p)}</details></section>`;
   }
   function rankLabel(p){
-    return `Plan ${difference(Math.round(p.rank))}, gew. Ø ${number(p.weighted)} xPts`;
+    return `Spielplan ${difference(Math.round(p.rank))}, Ø ${number(p.weighted)} xPts`;
   }
   function playerNews(p){
     const g=p.games[selectedFixture],s=p.report.signal,club=teamNews.clubs[p.club];
@@ -201,24 +202,23 @@
     const labels={start:'Startelf',vorne:'erste Wahl',alternative:'Alternative',gesetzt:'gesetzt',wahrscheinlich:'wahrscheinlich',offen:'offen'};
     const tags=[s.ban?'ST 14, '+s.ban:s.status||s.flag,s.yellow?'4 Gelbe nach ST 13':''].filter(Boolean);
     const tip=t=>Boolean(t&&t!=='alternative');
-    const conflict=s.ban&&(s.li||s.bt)?'Widerspruch an ST 14, Die DFB-Sperre gilt.':
-      tip(s.li)!==tip(s.bt)?'ST 14, Nur eine Quelle tippt auf Startelf.':'';
-    const msg=s.note||(!s.ban&&s.status&&s.status!=='Nicht im Kader'?'Rückkehr offen.':'');
-    const advice=g.rest?.days<=4?`${g.rest.days} Tage seit dem letzten ${g.rest.international?'Europapokalspiel':'Ligaspiel'}.`:'';
-    const sources=club&&rounds>=13&&rounds<=19&&Object.hasOwn(teamNews.clubs,p.club)?`<details class="evidence"><summary>${Daily.closed>=14?'Personal & Quellen':'Startelf-Tipps & Quellen, ST 14'}</summary>
+    const conflict=s.ban&&(s.li||s.bt)?'Widerspruch, Sperre gilt':
+      tip(s.li)!==tip(s.bt)?'Startelf nur laut einer Quelle':'';
+    const msg=s.note||(!s.ban&&s.status&&s.status!=='Nicht im Kader'?'Rückkehr offen':'');
+    const advice=g.rest?.days<=4?`${g.rest.days} Tage Pause`:'';
+    const sources=club&&rounds>=13&&rounds<=19&&Object.hasOwn(teamNews.clubs,p.club)?`<details class="evidence"><summary>${Daily.closed>=14?'Quellen':'Quellen, ST 14'}</summary>
       ${Daily.closed>=14?'':`<p>${link(club.url,'LigaInsider')}, ${labels[s.li]||'nicht genannt'}, ${club.date}</p>
       <p>${link(teamNews.links.bt,'BuLi-Tipphilfe')}, ${labels[s.bt]||'nicht genannt'}, 17.12.2026</p>`}
-      <p>${s.ban?link(teamNews.links.dfb,'DFB-Sperre, 14.12.')+', Vorrang vor Tipps':''}
+      <p>${s.ban?link(teamNews.links.dfb,'DFB-Sperre, 14.12.'):''}
       ${s.flag||s.status&&!s.ban?link(teamNews.links.abs,'Personalstatus'):''} ${s.news?link(s.news,'Meldung'):''}
-      ${s.report?link(s.report,'Rückkehrbericht'):''} ${s.yellow?link(teamNews.links.cards,'Kartenstand'):''}</p>
-      <small>Ab ST 15 zählen die bisherigen Einsätze. Auch ohne Meldung kann ein Spieler ausfallen.</small></details>`:'';
-    return `<div class="pair"><b>ST ${g.round}, <span class="${g.out?'negative':''}">${g.reason}</span></b><small class="${g.rotation==='hoch'?'warn':''}">Rotation ${g.rotation}</small></div>
-      <div class="prob"><div>Startelf<b>${pct(g.start)}</b></div><div>Einsatz<b>${pct(g.chance)}</b></div><div>Erw. Min.<b>${number(g.minutes,0)}</b></div><div>xPts<b class="forecast">${number(g.xp,0)}</b></div></div>
-      ${p.base!=null&&p.minutes<450?'<small class="warn">Wenig Spielzeit, unter 450 Min.</small>':''}
-      ${tags.length?`<small class="warn">${tags.join(', ')}, Personal ${Daily.medicalDate}</small>`:''}
+      ${s.report?link(s.report,'Rückkehrbericht'):''} ${s.yellow?link(teamNews.links.cards,'Kartenstand'):''}</p></details>`:'';
+    return `<div class="pair"><b>ST ${g.round}${g.reason==='Rollenmodell'?'':`, <span class="${g.out?'negative':''}">${g.reason}</span>`}</b><small class="${g.rotation==='hoch'?'warn':''}">Rotation ${g.rotation}</small></div>
+      <div class="prob"><div>Startelf<b>${pct(g.start)}</b></div><div>Einsatz<b>${pct(g.chance)}</b></div><div title="Erwartete Minuten">Min.<b>${number(g.minutes,0)}</b></div><div>xPts<b class="forecast">${number(g.xp,0)}</b></div></div>
+      ${p.base!=null&&p.minutes<450?'<small class="warn">Unter 450 Min.</small>':''}
+      ${tags.length?`<small class="warn">${tags.join(', ')}</small>`:''}
       ${conflict?`<small class="warn">${conflict}</small>`:''}
-      ${msg||advice?`<p class="note">${msg} ${advice}</p>`:''}
-      ${g.out&&!g.ban?`<small>Ausfall bis ST ${s.through} angenommen, Rückkehr offen</small>`:''}
+      ${msg||advice?`<p class="note">${[msg,advice].filter(Boolean).join(', ')}</p>`:''}
+      ${g.out&&!g.ban?`<small>Ausfall bis ST ${s.through} angenommen</small>`:''}
       ${sources}`;
   }
   function explain(p){
@@ -226,13 +226,13 @@
     const date=g.date?new Date(g.date).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'}):'Termin offen';
     const adjustment=Math.round(g.score*3)/10;
     const relative=Math.round((g.allowed-1)*100);
-    return `<summary><span>ST ${g.round}, ${g.home?'Heim gegen':'Auswärts bei'} ${g.opponent}</span>
+    return `<summary><span>ST ${g.round} ${g.home?'gegen':'bei'} ${g.opponent}</span>
       <span class="impact">Matchup <b class="${tone(adjustment)}">${signed(adjustment)} %</b></span></summary>
       <div class="pair kickoff"><span>${date}</span><span>${p.base==null?'Einzelspiele fehlen':`Basis ${number(p.rate*g.minutes/90)} Pkt., ${number(g.minutes,0)} Min.`}</span></div>
       <div class="factors">${['Position','Tore','Spielort','Form','Stil'].map((title,i)=>`<div>${title}<b>${difference(Math.round(g.parts[i]))}</b></div>`).join('')}</div>
-      <p class="note">Punkte gegen ${g.opponent} (${positions[p.pos]}), ${relative===0?'im Ligaschnitt':difference(relative)+' % zum Ligaschnitt'}</p>
-      ${g.possession==null?'':`<small>${g.possession} % Ballbesitz, ${number(g.crosses/13)} Flanken pro Spiel</small>`}
-      ${p.base==null?'':`<small>Ohne Rollenmodell, ${number(g.originalXp,0)} xPts</small>`}`;
+      <p class="note" title="Punkte gegen ${g.opponent} im Vergleich zum Ligaschnitt">Gegnerpunkte (${positions[p.pos]}) ${difference(relative)} %</p>
+      ${g.possession==null?'':`<small>${g.possession} % Ballbesitz, ${number(g.crosses/13)} Flanken</small>`}
+      ${p.base==null?'':`<small>Basismodell ${number(g.originalXp,0)} xPts</small>`}`;
   }
   function roundDetail(p,i){
     const g=Forecast.past(p,i);
@@ -256,8 +256,8 @@
     const roles=p.report.roles.slice(from);
     const unknown=roles.some((v,i)=>v==null&&p.game[from+i]!=null);
     const goals=Object.values(matchEvents.events[p.slug]||{}).reduce((s,e)=>s+(e.goals??0),0);
-    const diff=original&&p.apps&&goals!==p.goals?`<p class="note warn">Tore, DFB ${goals}, Kickbased ${p.goals}. Für die Rechnung zählt Kickbased.</p>`:'';
-    return `<div id="recent"><div class="pair"><b>ST ${from+1}–${rounds}</b><small>${unknown?'Rollen teilweise offen':countLabel(p.report.lastStarts,'Start','Starts')+', '+countLabel(p.report.lastSubs,'Einwechslung','Einwechslungen')}</small></div>
+    const diff=original&&p.apps&&goals!==p.goals?`<p class="note warn">Tore: DFB ${goals}, Kickbased ${p.goals}</p>`:'';
+    return `<div id="recent"><div class="pair"><b>ST ${from+1}–${rounds}</b><small>${unknown?'':countLabel(p.report.lastStarts,'Start','Starts')+', '+countLabel(p.report.lastSubs,'Einwechslung','Einwechslungen')}</small></div>
       <div class="usage">${roles.map((v,i)=>`<button data-recent="${from+i+1}"><small>ST ${from+i+1}</small><b class="${v===1?'positive':''}">${v===1?'Start':v===0?'Joker':p.game[from+i]==null?'–':'offen'}</b><small>${p.played?.[from+i]!=null?p.played[from+i]+' Min.':'–'}</small></button>`).join('')}</div></div>${diff}`;
   }
   function timeline(p){
@@ -326,9 +326,9 @@
       }).join('')}</tbody></table>`;
     const group=(id,label,title,rows)=>`<details id="${id}" ${$(id)?.open?'open':''}><summary>${label}</summary>${table(title,rows)}</details>`;
     return `${table('Überblick',overview)}
-      ${group('duelRole','Einsatz & Rotation','ST '+first,role)}
-      ${group('duelSeason','Saisonwerte & Marktwert','Saison',season)}
-      ${group('duelRates','Punkteprofil je Einsatz','Punktegrenzen',profile)}
+      ${group('duelRole','Einsatz','ST '+first,role)}
+      ${group('duelSeason','Saison','Saison',season)}
+      ${group('duelRates','Punkteprofil','Punktegrenzen',profile)}
       <div class="source">${Daily.live?'Datenstand':SeasonImport.rounds?'Eigene CSV':'Beispielsaison'}, ${source(p)} (${p.date})${b?', '+source(b)+' ('+b.date+')':''}</div>`;
   }
   function profileName(p){
@@ -354,13 +354,13 @@
         <small><time datetime="${safe(item.published)}">${date}</time>${tag}</small>
         <span>${safe(item.title)}</span><i class="ico ico-next" aria-hidden="true"></i></button>`;
     }
-    const empty=!Daily.articlesLoaded?'Noch keine News geladen.':!profile?'Kein Profil zugeordnet.':
-      !row.checked?'News noch nicht abgerufen.':'Keine Meldung in den letzten 60 Tagen.';
-    const more=items.length>1?`<details><summary>${items.length===2?'Eine weitere Meldung':'Zwei weitere Meldungen'}</summary>${items.slice(1).map(story).join('')}</details>`:'';
+    const empty=!Daily.articlesLoaded?'Noch nicht geladen':!profile?'Kein Profil':
+      !row.checked?'Noch nicht geladen':'Keine in 60 Tagen';
+    const more=items.length>1?`<details><summary>${items.length-1} weitere</summary>${items.slice(1).map(story).join('')}</details>`:'';
     return `<section id="playerNews" aria-labelledby="newsTitle">
       <div class="pair"><h3 id="newsTitle">Spielernews</h3><small>${source}</small></div>
       ${items.length?story(items[0])+more:`<p class="note">${empty}</p>`}
-      ${Daily.newsError||row?.failed?'<small class="warn">Aktualisierung fehlgeschlagen</small>':''}</section>`;
+      ${Daily.newsError||row?.failed?'<small class="warn">Nicht aktuell</small>':''}</section>`;
   }
   function showProfile(){
     const p=focus;
@@ -369,7 +369,7 @@
     other=bySlug(matches[0]?.slug)||options[0];
     selectedFixture=Math.max(0,p.games.findIndex(poolMatchups.highlight));
     $('profile').innerHTML=`<div class="profiletop">
-      <button class="back" aria-label="Zurück zur Spielerliste">Zur Liste</button>
+      <button class="back iconButton" aria-label="Zurück zur Spielerliste" title="Zur Liste"><i class="ico ico-back" aria-hidden="true"></i></button>
       <div class="hero">
         <div class="portraitArea">${portrait(p)}</div>
         <div class="who">
@@ -380,36 +380,34 @@
         </div>
       </div>
       <div class="total">
-        <div><small>Punkte</small><b>${number(p.points,0)}</b><small class="seasonAverage">Ø Pkt. ${number(p.mean)}</small></div>
-        <div><small>Saison-xPts</small><b>${metrics.expected[1](p)}</b><small class="seasonAverage">Ø xPts ${number(p.adjusted)}</small></div>
+        <div><small>Punkte</small><b>${number(p.points,0)}</b><small class="seasonAverage">Ø ${number(p.mean)}</small></div>
+        <div><small>xPts</small><b>${metrics.expected[1](p)}</b><small class="seasonAverage">Ø ${number(p.adjusted)}</small></div>
         <div><small title="Ø Rohpunkte">Ø Roh</small><b>${number(p.raw)}</b></div>
-        <div><small>xPts für 5 ST</small><b>${number(p.five,0)}</b></div>
+        <div><small title="xPts der nächsten fünf Spiele">Nächste 5</small><b>${number(p.five,0)}</b></div>
       </div></div>
       <div class="body">
       <div class="efficiency"><span>Ø Pkt./Mio. <b>${number(p.ppm,2)}</b></span>
-        <div class="profileActions"><button id="openRadar" aria-haspopup="dialog" aria-controls="pointsRadar"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 22 9 18 21H6L2 9Z"/><path d="M12 6 19 10 14 16 7 19 5 10Z" fill="currentColor" fill-opacity=".26"/></svg>Punkteprofil</button><button id="profileQueue" type="button" class="queueBtn"></button></div>
+        <div class="profileActions"><button id="openRadar" class="iconButton" aria-haspopup="dialog" aria-controls="pointsRadar" aria-label="Punkteprofil" title="Punkteprofil"><i class="ico ico-profile" aria-hidden="true"></i></button><button id="profileQueue" type="button" class="queueBtn iconButton"></button></div>
         <span>xPts/Mio. <b>${number(p.value,2)}</b></span></div>
       ${p.stalePrice?`<small class="warn">Alter Marktwert vom ${p.marketDate}</small>`:''}
-      ${p.reportedPoints!=null&&p.reportedPoints!==p.points?`<small class="warn">Vorläufig ${number(p.reportedPoints,0)} Punkte. Einzelwerte bis ST 13.</small>`:''}
+      ${p.reportedPoints!=null&&p.reportedPoints!==p.points?`<small class="warn" title="Einzelwerte bis ST 13">Vorläufig ${number(p.reportedPoints,0)} Punkte</small>`:''}
       <nav class="profileNav" aria-label="Im Spielerprofil"><a href="#fixturesView">Spiele</a><a href="#playerNews">News</a><a href="#historyView">Punkte</a><a href="#duel">Vergleich</a></nav>
       ${calendarView(p)}
       ${newsView(p)}
-      <section id="historyView"><h3>Punkte pro Spieltag</h3>
+      <section id="historyView"><h3>Punkte</h3>
       ${recent(p)}<div class="plotScroll"><div class="barplot" style="grid-template-columns:repeat(${Math.max(rounds,14)},minmax(21px,1fr))">${timeline(p)}</div></div>
-      <div class="dayline"><select id="datePick" aria-label="Spieltag anzeigen">${p.game.map((_,i)=>`<option value="${i+1}" ${i+1===rounds?'selected':''}>ST ${i+1}</option>`).join('')}</select><span id="roundDetail">${roundDetail(p,rounds-1)}</span><span id="matchLink">${daySource(p,rounds-1)}</span></div>
-      <small>– kein Einsatz erfasst${rounds<14?(original&&Daily.closed>=14?', ST 14 ohne Einzelwerte':', ST 14 offen'):''}, teils inkl. Nachspielzeit</small></section>
-      <section id="pointGap"><h3>Punktelücke von ${difference(p.delta)} Pkt.</h3>
-      ${p.apps?`<p class="note">${p.goals} ${p.goals===1?'Tor':'Tore'} bei ${number(p.xg)} xG → <b>${difference(p.dg)} Pkt.</b><br>${p.assists} ${p.assists===1?'Vorlage':'Vorlagen'} bei ${number(p.xa)} xA → <b>${difference(p.da)} Pkt.</b></p>
-      `:'<p class="note">Bisher kein erfasster Einsatz.</p>'}</section>
-      <section id="similarPlayers"><h3>Ähnliche Spieler</h3>
-        <p class="note">Verglichen werden die Aktionen pro 90 Minuten.</p>
-        ${matches.map(x=>`<button class="match" data-match="${x.slug}">${crest(x.club)}<span>${safe(x.name)} <small>${safe(x.club)} für ${money(x.price)} €</small></span><i><em style="width:${x.match}%"></em></i><b>${number(x.match,0)} %</b></button>`).join('')||'<p class="note">Keine vergleichbaren Aktionsdaten.</p>'}
+      <div class="dayline"><select id="datePick" aria-label="Spieltag anzeigen">${p.game.map((_,i)=>`<option value="${i+1}" ${i+1===rounds?'selected':''}>ST ${i+1}</option>`).join('')}</select><span id="roundDetail">${roundDetail(p,rounds-1)}</span><span id="matchLink">${daySource(p,rounds-1)}</span></div></section>
+      <section id="pointGap"><h3 title="xPts minus Punkte">Lücke ${difference(p.delta)}</h3>
+      ${p.apps?`<p class="note">${p.goals} ${p.goals===1?'Tor':'Tore'} bei ${number(p.xg)} xG <i class="ico ico-right" aria-hidden="true"></i> <b>${difference(p.dg)} Pkt.</b><br>${p.assists} ${p.assists===1?'Vorlage':'Vorlagen'} bei ${number(p.xa)} xA <i class="ico ico-right" aria-hidden="true"></i> <b>${difference(p.da)} Pkt.</b></p>
+      `:'<p class="note">Noch kein Einsatz</p>'}</section>
+      <section id="similarPlayers"><h3 title="Aktionen pro 90 Minuten">Ähnliche Spieler</h3>
+        ${matches.map(x=>`<button class="match" data-match="${x.slug}">${crest(x.club)}<span>${safe(x.name)} <small>${safe(x.club)}, ${money(x.price)}</small></span><i><em style="width:${x.match}%"></em></i><b>${number(x.match,0)} %</b></button>`).join('')||'<p class="note">Keine Daten</p>'}
       </section>
-      <section id="duel"><div class="tabs"><h3>Direktvergleich</h3>
+      <section id="duel"><div class="tabs"><h3>Vergleich</h3>
         ${options.length?`<select id="compare" aria-label="Vergleichsspieler">${options.map(x=>`<option value="${x.slug}" ${other===x?'selected':''}>${safe(x.name)}</option>`).join('')}</select>`:''}</div>
         <div id="matrix">${comparison()}</div></section></div>`;
     if(p.summaryOnly){
-      $('historyView').innerHTML='<h3>Punkte pro Spieltag</h3><p class="note">Der aktuelle Stand enthält keine Einzelspiele.</p>';
+      $('historyView').innerHTML='<h3>Punkte</h3><p class="note">Keine Einzelspiele</p>';
       $('pointGap').hidden=true;
       $('similarPlayers').hidden=true;
       $('openRadar').hidden=true;

@@ -40,7 +40,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
   function remember(){
     if(!state().original)return;
     try{localStorage.setItem(storageKey(key),JSON.stringify(snapshot()))}
-    catch{$('xiStatus').textContent='Der Browser kann diese Elf nur für die Sitzung behalten.'}
+    catch{$('xiStatus').textContent='Gilt nur für diese Sitzung'}
   }
   function checkpoint(){
     history.push(snapshot());
@@ -66,7 +66,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
       try{
         const saved=JSON.parse(localStorage.getItem(storageKey(key)));
         if(saved)restore(saved);
-      }catch{$('xiStatus').textContent='Gespeicherte Formation nicht lesbar.'}
+      }catch{$('xiStatus').textContent='Formation nicht lesbar'}
     }
     if(!lineup){
       const fixed=config.stars.map(s=>byId(s.slug)).filter(Boolean);
@@ -119,7 +119,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
     lineup=Strategy.arrange(best.formation,best.players,best.bench);
     active=0;
     view(true);
-    change('Vorschlag übernommen. Mit „Zurück“ holst du die vorige Elf wieder.');
+    change('Vorschlag übernommen');
     $('xi').scrollIntoView({block:'start'});
   }
   function render(){
@@ -140,7 +140,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
       <div class="xiMeter"><i style="width:${valid?Math.min(100,100*cost/config.budget):0}%;background:${available<0?'var(--red)':'var(--green)'}"></i></div>
       <div class="pair xiCosts"><small>${money(cost)} von ${money(config.budget)} €</small>
       <small>${config.reserve?'Reserve '+money(config.reserve)+', ':''}Overpay ${extra>0?'+':''}${money(extra)}</small></div>
-      ${valid?'':'<p class="warn">Bitte Budget und Reserve prüfen.</p>'}`;
+      ${valid?'':'<p class="warn">Budget und Reserve prüfen</p>'}`;
     $('xiCount').textContent=team.length+' / 11';
     $('xiUndo').disabled=!history.length;
     $('xiClear').disabled=!team.length;
@@ -181,16 +181,16 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
     const {pos,player:p}=lineup.slots[active];
     const current=p?`<div class="xiCurrent">
       <button id="xiProfile" title="Profil öffnen">${portrait(p)}<span>${safe(p.name)} <i class="ico ico-out" aria-hidden="true"></i><small>${compact(price(p))}, ${number(p.weighted,0)} xPts / ST</small>${season(p)}</span></button>
-      <button id="xiOffer" ${held.has(p.slug)?'hidden':''}>Gebot</button>
-      <button id="xiRemove">${held.has(p.slug)?'Auf die Bank':'Entfernen'}</button></div>`:'';
-    $('xiSelected').innerHTML=`<div class="pair"><h3>${pos} ${p?'wechseln':'besetzen'}</h3>
-      <small>${p&&held.has(p.slug)?'Startkader':p&&Number.isFinite(available)?'Frei nach Wechsel '+compact(available+price(p)):''}</small></div>${current}`;
+      <button id="xiOffer" class="iconButton" aria-label="Gebot ändern" title="Gebot ändern" ${held.has(p.slug)?'hidden':''}><i class="ico ico-edit" aria-hidden="true"></i></button>
+      <button id="xiRemove" class="iconButton" aria-label="${held.has(p.slug)?'Auf die Bank':'Entfernen'}" title="${held.has(p.slug)?'Auf die Bank':'Entfernen'}"><i class="ico ico-${held.has(p.slug)?'down':'x'}" aria-hidden="true"></i></button></div>`:'';
+    $('xiSelected').innerHTML=`<div class="pair"><h3>${pos}</h3>
+      <small>${p&&held.has(p.slug)?'Startkader':p&&Number.isFinite(available)?'Frei '+compact(available+price(p)):''}</small></div>${current}`;
     if(p){
       $('xiProfile').onclick=()=>openProfile(p);
       $('xiOffer').onclick=()=>{
         const quote=quotes.get(p.slug);
         $('xiBidTitle').textContent=p.name;
-        $('xiBidHint').textContent='Marktwert '+money(p.price)+', Schätzung '+money(p.price+quote.estimate);
+        $('xiBidHint').textContent='Markt '+money(p.price)+', Schätzung '+money(p.price+quote.estimate);
         $('xiBid').value=quote.own?String(quote.price/1e6).replace('.',','):'';
         $('xiBid').placeholder=number((p.price+quote.estimate)/1e6,2);
         $('xiBidError').textContent='';
@@ -220,7 +220,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
     const range=min&&max?min+'–'+max:min?'ab '+min:max?'bis '+max:'';
     const summary=[error||(range&&range+' Mio. €'),matchups.summary()].filter(Boolean).join(', ');
     const active=$('xiActive');
-    active.textContent=summary?summary+' zurücksetzen':'';
+    active.textContent=summary;
     active.hidden=!$('xiFilterPanel').hidden||!summary;
     active.setAttribute('aria-label',summary+', Filter löschen');
   }
@@ -234,8 +234,8 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
     const low=minMarket.value.trim()?amount(minMarket.id):0;
     const high=maxMarket.value.trim()?amount(maxMarket.id):Infinity;
     $('xiResetMarket').disabled=!minMarket.value&&!maxMarket.value;
-    const error=Number.isNaN(low)||Number.isNaN(high)?'Gib den Marktwert in Mio. € ein, z. B. 6,5.':
-      low>high?'Die Obergrenze liegt unter der Untergrenze.':'';
+    const error=Number.isNaN(low)||Number.isNaN(high)?'Zahl in Mio. €, z. B. 6,5':
+      low>high?'Obergrenze zu niedrig':'';
     filterSummary(error);
     const score=({
       xp:p=>p.weighted, value:p=>Strategy.efficiency(p,quotes), cheap:p=>-price(p),
@@ -249,13 +249,13 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
     const showValue=sort.value==='value', showTotal=sort.value==='expected';
     const asc=sort.value==='marketAsc', desc=sort.value==='marketDesc';
     panel.dataset.sort=sort.value;
-    $('xiMarketSort').textContent=asc?'MW ↑':desc?'MW ↓':'MW ↕';
+    $('xiMarketSort').innerHTML=`MW <i class="ico ico-sort${asc?'-up':desc?'-down':''}" aria-hidden="true"></i>`;
     $('xiMarketSort').setAttribute('aria-label',asc?'Marktwert absteigend sortieren':'Marktwert aufsteigend sortieren');
     $('xiMarketSort').classList.toggle('sorted',asc||desc);
     const forecastHeader=panel.querySelector('.xiHeader span:nth-child(3)');
     forecastHeader.textContent=showValue?'xP/M':showTotal?'Σ xPts':'xPts/ST';
     forecastHeader.title=showValue?'Prognose pro Million Gebot':showTotal?'Saison-xPts':'Gewichtete Prognose pro Spieltag';
-    $('xiMatches').textContent=full?'Kader voll, nur Bank':rows.length+' Spieler';
+    $('xiMatches').textContent=full?'Kader voll':rows.length;
     $('xiCandidates').innerHTML=rows.map(p=>{
       const status=p.stalePrice?'Alter Preis':p.games[0]?.out?'Ausfall':lineup.bench.includes(p)?'Bank':p.report?.signal?.status;
       const warning=!lineup.bench.includes(p)&&price(p)>max;
@@ -267,7 +267,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
         <span class="xiMarket">${compact(p.price)}</span>
         <span class="${warning?'negative':''}">${compact(price(p))}</span><i class="ico-plus" aria-hidden="true"></i>
         <span class="xiDetails">${season(p)}<span class="xiGames">${opponents(p)}</span></span></button>`;
-    }).join('')||`<p class="roomEmpty" role="status">${error||'Kein Treffer. Prüfe Suche und Filter.'}</p>`;
+    }).join('')||`<p class="roomEmpty" role="status">${error||'Keine Treffer'}</p>`;
     $('xiCandidates').scrollTop=0;
   }
   function select(index,query=''){
@@ -326,42 +326,42 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
     active=firstFree();
     change(lineup.bench.length?'Überzählige Spieler stehen auf der Bank.':'');
   };
-  $('xiUndo').onclick=()=>{if(history.length){restore(history.pop());change('Letzte Änderung zurückgenommen.')}};
+  $('xiUndo').onclick=()=>{if(history.length){restore(history.pop());change('')}};
   $('xiClear').onclick=()=>{
     checkpoint();
     const bench=secured();
     lineup=Strategy.arrange(formation.value,[]);
     lineup.bench=bench;
     active=firstFree();
-    change('Elf geleert. „Zurück“ stellt sie wieder her.');
+    change('');
   };
   $('xiFill').onclick=()=>{
     const fixed=starting();
     const plan=Strategy.plan(state().players,fixed,{...config,prices:quotes,formation:formation.value,secured:secured()});
     if(!plan.best){
       $('xiStatus').textContent=plan.minimum!=null&&plan.minimum>plan.remaining?
-        'Für diese Formation fehlen '+number(plan.minimum-plan.remaining,0)+' €.':
-        'Keine passende Elf. Prüfe die Einsatzchancen oder wähle eine andere Formation.';
+        'Es fehlen '+number(plan.minimum-plan.remaining,0)+' €':
+        'Keine passende Elf';
       return;
     }
     checkpoint();
     const additions=plan.best.players.filter(p=>!fixed.includes(p));
     for(const slot of lineup.slots)if(!slot.player)slot.player=additions.find(p=>p.pos===slot.pos&&!starting().includes(p));
     lineup.bench=lineup.bench.filter(p=>!starting().includes(p));
-    change('Offene Plätze aufgefüllt.');
+    change('');
   };
   $('xiBidCancel').onclick=()=>$('xiBidDialog').close();
   $('xiBidDialog').querySelector('form').onsubmit=e=>{
     e.preventDefault();
     const bid=$('xiBid').value.trim()?amount('xiBid'):null;
     if(bid!==null&&!(bid>0)){
-      $('xiBidError').textContent='Gib einen positiven Betrag in Mio. € ein.';
+      $('xiBidError').textContent='Betrag über 0';
       return;
     }
     setBid(lineup.slots[active].player.slug,bid);
     $('pressure').dispatchEvent(new Event('change',{bubbles:true}));
     $('xiBidDialog').close();
-    change('Gebot für die Kaderplanung übernommen.');
+    change('');
   };
   $('xiSettings').onclick=()=>{
     $('xiCapital').value=String(config.budget/1e6).replace('.',',');
@@ -378,7 +378,7 @@ function createPitch({$,state,selection,prices,setBid,applySelection,amount,numb
     e.preventDefault();
     const budget=amount('xiCapital'),reserve=amount('xiReserve');
     if(!(budget>0)||!(reserve>=0)||reserve>budget){
-      $('xiError').textContent='Prüfe Budget und Reserve.';
+      $('xiError').textContent='Budget und Reserve prüfen';
       return;
     }
     applySelection({...config,budget,reserve,pressure:$('xiPressure').value,flex:$('xiDepth').value==='flex'});

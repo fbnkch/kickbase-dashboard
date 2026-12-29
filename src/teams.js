@@ -88,30 +88,28 @@ function createTeams({$,number,crest,codes,lineups,onChange,openPlayers}){
   const outcomes={S:'Sieg',U:'Unentschieden',N:'Niederlage'};
   function statsDetail(row){
     const [possession,crosses,aerials]=teamStyles[row.club];
-    const venue=$('teamVenue').selectedOptions[0].textContent;
-    return `<h3>${venue}</h3>
-      <div class="teamNumbers">${stat('Siege',row.wins)}${stat('Remis',row.draws)}${stat('Niederlagen',row.losses)}</div>
-      <div class="recentForm"><small>Letzte Spiele</small>${row.form.map(r=>`<b class="${colors[r]}" aria-label="${outcomes[r]}" title="${outcomes[r]}">${r}</b>`).join('')}</div>
-      <div class="kbMean"><span>Ø Kickbase-Punkte<small>${row.samples} Spiele bis ST 13</small></span><strong>${number(row.average,0)}</strong></div>
-      <h3>Spielweise <small>Alle Spiele bis ST 13</small></h3>
-      <div class="teamNumbers">${stat('Ballbesitz',possession+' %')}${stat('Flanken',crosses)}${stat('Luftduelle gewonnen',aerials)}</div>`;
+    return `<div class="teamNumbers">${stat('Siege',row.wins)}${stat('Remis',row.draws)}${stat('Niederlagen',row.losses)}</div>
+      <div class="recentForm"><small>Form</small>${row.form.map(r=>`<b class="${colors[r]}" aria-label="${outcomes[r]}" title="${outcomes[r]}">${r}</b>`).join('')}</div>
+      <div class="kbMean"><span title="Punkte aller Spieler pro Spiel, ${row.samples} Spiele bis ST 13">Ø Kickbase</span><strong>${number(row.average,0)}</strong></div>
+      <h3 title="Bis ST 13">Spielweise</h3>
+      <div class="teamNumbers">${stat('Ballbesitz',possession+' %')}${stat('Flanken',crosses)}${stat('Luftduelle',aerials)}</div>`;
   }
   function matchDetail(row){
-    if(!row.games.length)return '<p>Saison abgeschlossen.</p>';
+    if(!row.games.length)return '<p>Saison beendet</p>';
     const role=$('teamPosition').value;
-    return `<h3>${role||'Alle Positionen'} <small>1 leicht, 5 schwer</small></h3>
-      ${row.games.map(g=>`<div class="teamGame f${g.level}" data-round="${g.round}"><small>ST ${g.round}</small>${crest(g.opponent)}<span>${g.opponent}</span><small>${g.home?'Heim':'Auswärts'}</small><b>${g.level}</b></div>`).join('')}
-      <details><summary>Wie wird gewichtet?</summary>
-        <p>Die nächsten fünf Spiele zählen zu 30, 25, 20, 15 und 10 %. Bei weniger Spielen verteilen sich die Gewichte anteilig.</p>
-        <p>${Daily.live?'Tore, Spielort und Form bestimmen die Schwierigkeit. Ohne Einzelspiele bleiben Gegnerpunkte neutral.':'Gegnerpunkte je Position, Tore, Spielort und Form bestimmen die Schwierigkeit.'} Ohne Filter zählen alle vier Positionen gleich. Das persönliche Punkteprofil fließt erst bei den Spielern ein.</p>
+    return `${role?`<h3>${role}</h3>`:''}
+      ${row.games.map(g=>`<div class="teamGame f${g.level}" data-round="${g.round}"><small>ST ${g.round}</small>${crest(g.opponent)}<span>${g.opponent}</span><small title="${g.home?'Heim':'Auswärts'}">${g.home?'H':'A'}</small><b title="1 leicht bis 5 schwer">${g.level}</b></div>`).join('')}
+      <details><summary>Gewichtung</summary>
+        <p>30 / 25 / 20 / 15 / 10 % für die nächsten fünf Spiele.</p>
+        <p>Schwierigkeit aus ${Daily.live?'':'Gegnerpunkten, '}Toren, Spielort und Form.</p>
       </details>`;
   }
   function detail(){
     const row=rows.find(t=>t.club===selected);
     $('teamDetail').innerHTML=`<div class="teamTitle">${crest(row.club)}<h2>${row.club}</h2>
-      <button id="teamOtherView">${forecast?'Statistiken':'Matchups'} <span aria-hidden="true">→</span></button></div>
+      <button id="teamOtherView">${forecast?'Tabelle':'Matchups'} <i class="ico ico-right" aria-hidden="true"></i></button></div>
       ${forecast?matchDetail(row):statsDetail(row)}
-      <button id="teamPlayers">Spieler anzeigen <span aria-hidden="true">→</span></button>`;
+      <button id="teamPlayers">Spieler <i class="ico ico-right" aria-hidden="true"></i></button>`;
     $('teamPlayers').onclick=()=>openPlayers(row.club,forecast,$('teamPosition').value);
     $('teamOtherView').onclick=()=>switchView(!forecast,true);
   }
@@ -124,11 +122,11 @@ function createTeams({$,number,crest,codes,lineups,onChange,openPlayers}){
     board.classList.toggle('teamSchedule',forecast);
     $('teamStats').setAttribute('aria-pressed',String(!forecast&&!pitch));
     $('teamMatchups').setAttribute('aria-pressed',String(forecast));
-    $('teamPosition').hidden=$('teamScale').hidden=!forecast;
+    $('teamPosition').hidden=!forecast;
     $('teamVenue').hidden=$('teamSort').hidden=forecast;
     if(pitch){
       selected=selected||clubs[0];
-      $('teamPeriod').textContent=first>34?'Saisonende':'Spieltag '+first;
+      $('teamPeriod').textContent=first>34?'Saisonende':'ST '+first;
       const plan=TeamAnalysis.matchups(clubs,Daily.games,Forecast,ctx,first).find(row=>row.club===selected);
       lineups.show(selected,plan,first);
       return;
@@ -142,9 +140,9 @@ function createTeams({$,number,crest,codes,lineups,onChange,openPlayers}){
     }
     if(!selected)selected=rows[0].club;
     const rounds=Array.from({length:Math.max(0,Math.min(5,35-first))},(_,i)=>first+i);
-    $('teamPeriod').textContent=forecast?(first>34?'Saisonende':'ST '+first+(rounds.length>1?'–'+rounds.at(-1):'')):'Bis ST '+closed;
+    $('teamPeriod').textContent=forecast?(first>34?'Saisonende':'ST '+first+(rounds.length>1?'–'+rounds.at(-1):'')):'ST '+closed;
     const columns=forecast?[...rounds.map(n=>'ST '+n),'Plan']:['Sp.','Tore','Ø KB','Pkt.'];
-    $('teamHead').innerHTML=['#','Verein',...columns].map(c=>`<span>${c}</span>`).join('');
+    $('teamHead').innerHTML=['#','Verein',...columns].map(c=>`<span${{'Ø KB':' title="Kickbase-Punkte aller Spieler pro Spiel"',Plan:' title="1 leicht bis 5 schwer"'}[c]||''}>${c}</span>`).join('');
     board.style.setProperty('--games',Math.max(1,rounds.length));
     const cells=row=>rounds.map(n=>{
       const g=row.games.find(game=>game.round===n);
@@ -157,7 +155,6 @@ function createTeams({$,number,crest,codes,lineups,onChange,openPlayers}){
       ${forecast?`${cells(row)}<strong class="f${row.level}">${row.level??'–'}</strong>`:
         `<span>${row.played}</span><span>${row.gf}:${row.ga}</span><span>${number(row.average,0)}</span><strong>${row.points}</strong>`}
     </button>`).join('');
-    $('teamSource').textContent=forecast?'Nach Schwierigkeit sortiert. Der leichteste Spielplan steht oben.':'Ø KB zeigt, wie viele Punkte alle Spieler eines Teams im Schnitt pro Spiel holen (bis ST 13).';
     detail();
   }
   function switchView(next,fromDetail=false){

@@ -32,7 +32,7 @@
         const raw=localStorage.getItem(key);
         if(valid(key,raw))entries[key]=raw;
       }
-      if(!Object.keys(entries).length){$('planStatus').textContent='Noch keine Pläne gespeichert.';return}
+      if(!Object.keys(entries).length){$('planStatus').textContent='Noch keine Pläne';return}
       const blob=new Blob([JSON.stringify({format:'kadercheck-plans-1',entries})],{type:'application/json'});
       if(blob.size>limit)throw Error();
       const a=document.createElement('a');
@@ -40,8 +40,8 @@
       a.download='Kadercheck-Plaene.json';
       a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-      $('planStatus').textContent='Die Sicherung enthält persönliche Planungsdaten. Bitte privat aufbewahren.';
-    }catch{$('planStatus').textContent='Sicherung fehlgeschlagen. Prüfe den Browserspeicher.'}
+      $('planStatus').textContent='Gesichert, bitte privat aufbewahren';
+    }catch{$('planStatus').textContent='Sicherung fehlgeschlagen'}
   };
   $('planImport').onchange=async e=>{
     pending=null;
@@ -56,9 +56,9 @@
       const rows=Object.entries(data.entries);
       if(!rows.length||!rows.every(([key,raw])=>valid(key,raw)))throw Error();
       pending=rows;
-      $('planStatus').textContent='Gleichnamige Pläne werden ersetzt. Die App lädt danach neu.';
+      $('planStatus').textContent='Ersetzt gleichnamige Pläne';
       $('planApply').hidden=false;
-    }catch{$('planStatus').textContent='Keine gültige Kadercheck-Sicherung.'}
+    }catch{$('planStatus').textContent='Keine gültige Sicherung'}
   };
   $('planApply').onclick=()=>{
     if(!pending)return;
@@ -71,7 +71,7 @@
       location.reload();
     }catch{
       for(const [key,old] of undo.reverse())old===null?localStorage.removeItem(key):localStorage.setItem(key,old);
-      $('planStatus').textContent='Nicht genügend Speicher für die Sicherung.';
+      $('planStatus').textContent='Zu wenig Speicher';
     }
   };
 })();

@@ -32,20 +32,20 @@ const publicData={market:{data:{asOf:'2026-12-24T12:15:00Z',rows:{
     }
     const first=await show();
     assert.match(first,/1\.781/);
-    assert.match(first,/Ø Pkt\. 137/);
+    assert.match(first,/Ø 137/);
     assert.match(first,/27\.000\.000/);
-    assert.match(first,/Saison-xPts\s+–/);
+    assert.match(first,/xPts\s+–/);
     assert.doesNotMatch(first,/null|NaN|undefined/);
     assert.equal(await get('#counter').innerText(),'1');
     await get('[data-club="b"]').click();
-    assert.match(await get('#profile').innerText(),/Ø Pkt\. 119/);
+    assert.match(await get('#profile').innerText(),/Ø 119/);
     daily=publicData;
     assert.match(await show(),/1\.781/);
     account={leagues:[],actions:[]};
     const loggedOut=await show();
     assert.match(loggedOut,/1\.700/);
-    assert.match(loggedOut,/Ø Pkt\. 123,9/);
-    assert.doesNotMatch(loggedOut,/1\.781|Ø Pkt\. 137/);
+    assert.match(loggedOut,/Ø 123,9/);
+    assert.doesNotMatch(loggedOut,/1\.781|Ø 137/);
     assert.equal(await get('#clubRail').isVisible(),false);
     assert.match(await get('#sampleNotice').innerText(),/Markt/);
     daily=null;

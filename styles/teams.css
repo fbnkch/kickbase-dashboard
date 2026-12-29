@@ -1,88 +1,84 @@
-#teams{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);align-items:start;gap:20px;margin-bottom:40px}
+#teams{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);align-items:start;gap:var(--gap);margin-bottom:40px}
 .teamBoard,#teamDetail{min-width:0}
-#teams .views,#pool .views{justify-content:flex-start;gap:32px;margin-top:8px}
+#teams .views,#pool .views{justify-content:flex-start;gap:24px}
 #pool .metric[class*=" f"]{color:var(--level,var(--white))}
 #teamPeriod{margin-left:auto}
-.teamTools,.teamTitle,.recentForm,.kbMean,.teamName,.teamGame,#profileTeam{display:flex;align-items:center;gap:10px}
-.teamTools{font-size:13px;margin-bottom:12px}
+.teamTools,.teamTitle,.recentForm,.kbMean,.teamName,.teamGame,#profileTeam{display:flex;align-items:center;gap:12px}
+.teamTools{font-size:var(--t1);margin-bottom:12px}
 .teamTools select{max-width:53%}
-#teamScale{margin-left:auto}
-#teamRows{max-height:clamp(330px,100dvh - 376px,890px);overflow-y:auto;scrollbar-width:thin}
-.teamLine{display:grid;grid-template-columns:25px minmax(0,1fr) 8% 15% 15% 10%;align-items:center;text-align:right;font-size:13px;width:100%;padding:0 12px;min-height:48px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#teamRows{max-height:clamp(330px,100dvh - 376px,890px);overflow-y:auto;scrollbar-width:thin;margin-inline:calc(-1*var(--inset))}
+.teamLine{display:grid;grid-template-columns:25px minmax(0,1fr) 8% 15% 15% 10%;align-items:center;text-align:right;font-size:var(--t1);width:100%;padding:0 var(--inset);min-height:48px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .teamLine>:nth-child(-n+2){text-align:left}
-#teamHead{min-height:32px;font-size:12px;color:var(--sub)}
-.teamLine strong{font:600 18px/1 var(--type);font-stretch:var(--wide);color:var(--level,var(--white))}
-.teamLine:hover{background:var(--hover);border-radius:var(--rs)}
-.teamLine[aria-pressed=true]{background:var(--raised);border-radius:var(--rs);border-color:transparent}
+#teamHead{width:auto;min-height:var(--control);font-size:var(--t1);color:var(--sub);margin-inline:calc(-1*var(--inset))}
+.teamLine strong{font:600 var(--t3)/1 var(--type);font-stretch:var(--wide);color:var(--level,var(--white))}
+.teamLine:hover{background:var(--hover)}
+.teamLine[aria-pressed=true]{background:var(--raised)}
+.teamLine:last-child{border-bottom:0}
+#teamHead{border-bottom:1px solid var(--line)}
 .teamName{font-weight:500;min-width:0}
 .teamName span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .teamName abbr{display:none}
 .teamName .crest,.teamGame .crest{width:24px;height:24px;object-fit:contain}
 .teamSchedule .teamLine{grid-template-columns:24px minmax(0,1fr) repeat(var(--games),12%) 8%;text-align:center}
-.teamRival{font-size:12px;white-space:nowrap}
+.teamRival{font-size:var(--t1);white-space:nowrap}
 .teamRival b,.teamGame b{color:var(--level);font-weight:600}
-.teamRival b{margin-left:1px;font-size:13px}
+.teamRival b{margin-left:0;font-size:var(--t1)}
 .teamSchedule .teamLine>:last-child{text-align:right}
 .teamSchedule .teamLine strong{grid-column:-2}
-#teamSource{margin-top:12px}
-#teamDetail{background:var(--panel);padding:20px 24px;border-radius:var(--r);position:sticky;top:72px}
-.teamTitle{border-bottom:1px solid var(--line);padding-bottom:18px}
-.teamTitle h2{font-size:21px}
+#teamDetail{background:var(--panel);padding:var(--inset);border-radius:var(--r);position:sticky;top:72px}
+.teamTitle{border-bottom:1px solid var(--line);padding-bottom:16px}
+.teamTitle h2{margin:0;font-size:var(--t3)}
 .teamTitle .crest{width:36px;height:36px;object-fit:contain}
-.teamTitle button{margin-left:auto;font-size:12px;min-height:36px;color:var(--sub)}
-#teamDetail h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;margin:22px 0 15px}
+.teamTitle button{margin-left:auto;font-size:var(--t1);min-height:var(--control);color:var(--sub)}
+#teamDetail h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:var(--t2);margin:20px 0 16px}
 #teamDetail h3 small{margin-left:auto}
-.teamNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.teamNumbers strong,.kbMean strong{font:600 25px/1 var(--type);font-stretch:var(--wide);display:block;margin-top:6px}
-.teamNumbers small{font-size:12px}
-.recentForm{margin:18px 0}
+.teamNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.teamNumbers strong,.kbMean strong{font:600 var(--t4)/1 var(--type);font-stretch:var(--wide);display:block;margin-top:8px}
+.teamNumbers small{font-size:var(--t1)}
+.recentForm{margin:20px 0}
 .recentForm small{margin-right:auto}
-.recentForm b{display:grid;place-items:center;width:25px;height:26px;background:var(--raised);border-radius:4px;font-size:12px}
-.kbMean{border-block:1px solid var(--line);padding:15px 0;justify-content:space-between}
+.recentForm b{display:grid;place-items:center;width:24px;height:24px;background:var(--raised);border-radius:4px;font-size:var(--t1)}
+.kbMean{border-block:1px solid var(--line);padding:16px 0;justify-content:space-between}
 .kbMean strong{color:var(--white)}
-#teamPlayers{margin-top:24px;background:var(--raised);width:100%;min-height:40px;font-weight:500;border-radius:var(--rs)}
+#teamPlayers{margin-top:20px;background:var(--raised);width:100%;min-height:var(--control);font-weight:500;border-radius:var(--rs)}
 #teamPlayers span,#profileTeam span{margin-left:4px;color:var(--sub)}
 #teamPlayers:hover,#teamOtherView:hover,#profileTeam:hover{color:var(--white)}
-.teamGame{min-height:54px;border-bottom:1px solid var(--line)}
+.teamGame{min-height:48px;border-bottom:1px solid var(--line)}
+.teamGame:not(:has(+.teamGame)){border-bottom:0}
 .teamGame small:first-child{width:36px}
 .teamGame span{margin-right:auto}
-.teamGame b{font:600 19px/1 var(--type);font-stretch:var(--wide);min-width:20px;text-align:right}
-#teamDetail details{margin-top:16px;color:var(--sub);font-size:12px}
-#teamDetail details p{margin-top:9px;line-height:1.55}
-#profileTeam{gap:6px;min-height:32px}
+.teamGame b{font:600 var(--t3)/1 var(--type);font-stretch:var(--wide);min-width:20px;text-align:right}
+#teamDetail details{margin-top:16px;color:var(--sub);font-size:var(--t1)}
+#teamDetail details p{margin-top:8px;line-height:1.55}
+#profileTeam{gap:8px;min-height:var(--control)}
 .top .sections{min-width:0;overflow-x:auto;scrollbar-width:none}
 .top .sections button{flex:none}
 @media(min-width:980px) and (max-width:1260px){
   .teamSchedule .teamName span{display:none}
   .teamSchedule .teamName abbr{display:inline}
-  .teamSchedule .teamLine{padding-inline:7px;grid-template-columns:21px minmax(0,1fr) repeat(var(--games),13%) 8%}
-  .teamSchedule .teamName{gap:5px}
+  .teamSchedule .teamLine{grid-template-columns:21px minmax(0,1fr) repeat(var(--games),13%) 8%}
+  .teamSchedule .teamName{gap:4px}
 }
 @media(max-width:979px){
-  #teams{grid-template-columns:minmax(0,1fr);gap:18px}
+  #teams{grid-template-columns:minmax(0,1fr)}
   #teamDetail{position:static}
   #teamRows{max-height:48dvh}
 }
 @media(max-width:650px){
-  
-  .teamLine{padding-inline:7px;font-size:12px;grid-template-columns:21px minmax(0,1fr) 8% 15% 14% 10%}
-  .teamName{gap:5px}
+  .teamLine{grid-template-columns:21px minmax(0,1fr) 8% 15% 14% 10%}
+  .teamName{gap:4px}
   .teamName .crest{width:19px;height:19px}
-  .teamSchedule .teamLine{grid-template-columns:0 minmax(0,1fr) repeat(var(--games),14%) 10%;padding-inline:5px}
+  .teamSchedule .teamLine{grid-template-columns:0 minmax(0,1fr) repeat(var(--games),14%) 10%}
   .teamSchedule .teamLine>:first-child{visibility:hidden}
   .teamSchedule .teamName span{display:none}
-  .teamSchedule .teamName abbr{display:inline;font-size:11px}
-  .teamRival{font-size:11px;display:grid;justify-items:center;line-height:1.25}
-  #teamHead{font-size:11px}
-  .teamTitle h2{font-size:18px}
-  .recentForm{gap:6px}
+  .teamSchedule .teamName abbr{display:inline}
+  .teamRival{display:grid;justify-items:center;line-height:1.25}
+  .recentForm{gap:4px}
 }
 @media(max-width:400px){
   .teamSchedule .teamName .crest{display:none}
-  .teamTools{gap:5px;font-size:12px}
-  .teamTitle,.teamGame{gap:6px}
+  .teamTools{gap:4px}
+  .teamTitle,.teamGame{gap:4px}
   .teamTitle .crest{width:26px;height:26px}
-  .teamTitle button{font-size:11px}
-  .teamGame{font-size:12px}
 }
 #teamPlayers:hover{background:var(--selected)}

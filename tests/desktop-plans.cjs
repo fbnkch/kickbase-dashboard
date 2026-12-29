@@ -28,7 +28,7 @@ const {chromium}=require('playwright');
     await to.goto(url);
     await to.locator('#updates summary').click();
     await to.locator('#planImport').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...data,entries:{...data.entries,anything:'bad'}}))});
-    await to.getByText('Keine gültige Kadercheck-Sicherung.').waitFor();
+    await to.getByText('Keine gültige Sicherung').waitFor();
     assert.equal(await to.evaluate(()=>localStorage.getItem('anything')),null);
     await to.locator('#planImport').setInputFiles(file);
     await to.locator('#planApply').waitFor();

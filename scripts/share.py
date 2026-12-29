@@ -12,16 +12,17 @@ FILES = (
     'index.html', 'styles/styles.css', 'styles/room.css', 'styles/pitch.css', 'styles/radar.css', 'styles/league.css',
     'styles/clubs.css', 'styles/profile-drawer.css', 'styles/teams.css',
     'src/snapshot.js', 'src/fixtures.js', 'src/schedule.js', 'src/strategy.js', 'src/club.js',
-    'src/club-view.js', 'src/profile-drawer.js', 'src/styles-data.js', 'src/model.js', 'src/history.js',
+    'src/club-view.js', 'src/review.js', 'src/tips.js', 'src/profile-drawer.js', 'src/styles-data.js', 'src/model.js', 'src/history.js',
     'src/events.js', 'src/team-news.js', 'src/daily.js', 'src/availability.js', 'src/forecast.js',
     'src/league.js', 'src/pitch.js', 'src/planner.js', 'src/radar.js', 'src/dashboard.js',
     'src/teams.js', 'src/bundesliga.js', 'styles/bundesliga.css', 'src/plans.js', 'src/desktop.js', 'styles/desktop.css', 'src/season-import.js', 'src/account-season.js',
     'assets/fonts/Archivo.woff2', 'assets/fonts/OFL-Archivo.txt',
+    'assets/icons/LICENSE-Lucide.txt',
     'daten/spieler-2026-27-st13.csv', 'daten/bundesliga-2026-27-st13.csv',
     'daten/spieler-index.json',
     'daten/liga-profile.json',
     'scripts/daily.py', 'scripts/history.py', 'scripts/league-live.cjs',
-    'scripts/league-browser.cjs', 'scripts/share-setup.py', 'scripts/lineups.py', 'scripts/bundesliga_news.py',
+    'scripts/league-browser.cjs', 'scripts/league-career.cjs', 'scripts/share-setup.py', 'scripts/lineups.py', 'scripts/bundesliga_news.py',
     'scripts/share-start.cmd', 'package.json', 'package-lock.json',
 )
 
@@ -53,7 +54,7 @@ Lösche gespeicherte Kaderpläne bei Bedarf auch im Standardbrowser.
 
 Unabhängiges privates Projekt, kein offizielles Kickbase-Angebot.
 Die enthaltenen Leistungsdaten sind simuliert.
-Die Lizenz der Schrift Archivo liegt unter assets/fonts/OFL-Archivo.txt. Spielplan von OpenLigaDB (ODbL 1.0).
+Die Lizenz der Schrift Archivo liegt unter assets/fonts/OFL-Archivo.txt, die der Lucide-Icons unter assets/icons/LICENSE-Lucide.txt. Spielplan von OpenLigaDB (ODbL 1.0).
 Weitere Quellen stehen im Dashboard.
 '''
 
