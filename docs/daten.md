@@ -27,6 +27,20 @@ Die Saison-xPts ersetzen den Anteil der Tore und Vorlagen durch die Erwartungswe
 
 Die [Prognose](../src/forecast.js) gewichtet unter anderem Einsatzdauer, Heimvorteil, gegnerische Stärke und Spielstil. Wenn Einzelspiele fehlen, bleibt die persönliche Prognose leer. Im Teamvergleich bleibt der Anteil der positionsbezogenen Gegnerpunkte dann neutral. Erst die Einzelwerte ermöglichen diesen Teil der Auswertung.
 
+## Rating
+
+Das [Rating](../src/rating.js) vergleicht einen Spieler mit anderen seiner Position zum gleichen Preis. 50 ist üblich, ab 80 lohnt er sich, unter 20 ist er überteuert.
+
+| Anteil | Wert |
+| --- | --- |
+| 40 % | Punkte pro Spieltag in der Saison |
+| 20 % | Punkte pro Spieltag in den letzten fünf Spieltagen |
+| 40 % | xPts pro Spieltag in den nächsten fünf |
+
+Verpasste Spiele zählen null. Die übliche Leistung ist eine Ausgleichsgerade über der Wurzel des Marktwerts. Ein Rating braucht mindestens drei Einsätze und 180 Minuten. Liegen nur Ligadaten vor, zählt allein die Saison. Gibt es auf einer Position weniger als zwölf Spieler, werden alle Positionen verglichen.
+
+**Fair bis** ist der höchste Preis, bei dem das Rating noch 40 erreicht. Ein + heißt, dass kein Vergleichsspieler teurer ist. Beim Verkauf zählt trotzdem nur der Marktwert.
+
 ## Lokale Speicherorte unter Windows
 
 - `%LOCALAPPDATA%\Kadercheck\Desktop` enthält Arbeitsdaten, WebView-Profil, importierte Saison und Pläne.
