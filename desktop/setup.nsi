@@ -90,12 +90,8 @@ Section
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\KadercheckDesktop" "NoModify" 1
   WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\KadercheckDesktop" "NoRepair" 1
   IfFileExists "$Stage\old\Kadercheck.exe" 0 cleanup
-    Push $INSTDIR
-    StrCpy $INSTDIR "$Stage\old"
-    !include "..\.desktop-build\uninstall-files.nsh"
-    Delete "$INSTDIR\Deinstallieren.exe"
-    Pop $INSTDIR
-    RMDir "$Stage\old"
+    ; The previous version may contain files that this one no longer ships.
+    RMDir /r "$Stage\old"
   cleanup:
     RMDir "$Stage"
 SectionEnd
