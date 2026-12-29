@@ -135,7 +135,7 @@ def stage():
 
 def installer():
     key = None if '--unsigned' in sys.argv else signing.load_key()
-    if key is not None and not (OUT/'app/src/snapshot.js').read_text('utf-8').startswith('// DEMO ·'):
+    if key is not None and not (OUT/'app/src/snapshot.js').read_text('utf-8').startswith('// DEMO:'):
         raise ValueError('Nur die öffentliche Projektkopie darf signiert werden.')
     version = signing.validate_version(signing.VERSION)
     # Never label a stale staged application with a newer version.

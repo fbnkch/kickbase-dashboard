@@ -1,7 +1,7 @@
-// Bundesliga 2026/27 · ST 1–18 · Snapshot 16.12.2026
+// Bundesliga 2026/27, ST 1–18, Snapshot 16.12.2026
 // Source: OpenLigaDB — https://api.openligadb.de/getmatchdata/bl1/2026
 // Open Data Commons Open Database License (ODbL) 1.0: https://openligadb.de/lizenz
-// https://opendatacommons.org/licenses/odbl/1-0/ · Attribution: OpenLigaDB contributors.
+// https://opendatacommons.org/licenses/odbl/1-0/, Attribution: OpenLigaDB contributors.
 // UTC kickoff; null goals mean upcoming. Offline generation: node scripts/fixtures.cjs
 const fixtures = [
   {"round":1,"home":"Bayern","away":"Stuttgart","date":"2026-08-28T18:30:00Z","hg":5,"ag":1},

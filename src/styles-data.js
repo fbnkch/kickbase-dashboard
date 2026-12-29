@@ -1,4 +1,4 @@
-// Bundesliga.com, 16.12.2026 · possession (%), crosses from open play, aerial duels won.
+// Bundesliga.com, 16.12.2026, possession (%), crosses from open play, aerial duels won.
 const teamStyles = {
   Bayern:[61,71,135], Leverkusen:[56,178,182], Leipzig:[55,87,160], Stuttgart:[53,142,281],
   Dortmund:[52,124,260], Frankfurt:[52,104,305], Freiburg:[52,109,239], Hoffenheim:[51,129,290],

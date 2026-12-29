@@ -34,7 +34,7 @@ const snapshot = index.map(({slug,name,club,pos}) => {
     date:'16.12.2026',marketDate:'17.12.2026'};
 });
 function write(file,name,data){
-  fs.writeFileSync(file,'// DEMO · Generierte Beispieldaten, keine realen Spielerleistungen.\nconst '+name+
+  fs.writeFileSync(file,'// DEMO: Generierte Beispieldaten, keine realen Spielerleistungen.\nconst '+name+
     ' = '+JSON.stringify(data,null,2)+';\nif(typeof module!=="undefined") module.exports='+name+';\n');
 }
 write('src/snapshot.js','snapshot',snapshot);
