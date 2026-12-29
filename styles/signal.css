@@ -1,0 +1,85 @@
+/* Rangordnung: Was wichtig ist, bekommt Fläche. Marken, Meldungen, Schwierigkeit und Zahlen, die entscheiden.
+   Diese Datei lädt zuletzt und gilt in allen Ansichten. */
+
+/* Marke: ein Wert oder Zustand, der ins Auge fallen soll */
+.kcBidNote[data-bid],.drawerStatus,.kcTime[data-soon],#clubProfit b,#clubFunds b.negative,.rvLead>b,
+#updates summary:is(.warn,.partial),.profileNotes .warn,#pool .row small:is(.warn,.negative),
+.workspace .identityText>small .warn,#lineup small.warn,#lineupCredit .warn{
+  width:fit-content;padding:2px 8px;border-radius:var(--rx);font-weight:600;line-height:1.35;background:var(--tint,var(--open));color:var(--ink,var(--amber))}
+.positive:is(#clubProfit b,.rvLead>b){--tint:var(--good);--ink:var(--green)}
+.negative:is(#clubProfit b,.rvLead>b,#clubFunds b,.row small){--tint:var(--bad);--ink:var(--red)}
+.kcBidNote[data-bid]{--tint:var(--selected);--ink:var(--white)}
+.drawerStatus[data-state=sicher],.drawerStatus[data-state=wahrscheinlich]{--tint:var(--good);--ink:var(--green)}
+.drawerStatus[data-state="spielt nicht"]{--tint:var(--bad);--ink:var(--red)}
+#updates summary:is(.warn,.partial){display:flex;min-height:28px;margin-block:4px;padding:0 8px 0 12px;border-radius:var(--rs)}
+#updates summary.warn{--tint:var(--bad);--ink:var(--red)}
+.profileNotes{display:flex;flex-wrap:wrap;gap:8px;padding:4px var(--inset) 16px;background:var(--panel)}
+.kcTime[data-soon]{justify-self:end}
+.kcDeal .kcCompactTime[data-soon]{color:var(--amber);font-weight:600}
+.drawerStatus{display:table;margin:12px 0 16px}
+.workspace .identityText>small .warn{flex:none;max-width:100%}
+
+/* Meldung: braucht eine Reaktion */
+.planMessage.warn,#leagueNote:not(:empty),#xiStatus:not(:empty),#dealError:not(:empty),#xiError:not(:empty),#xiBidError:not(:empty),
+#planStatus:not(:empty),#syncState:is(.warn,.pending){
+  padding:8px 12px;border-radius:var(--rs);background:var(--open);color:var(--white);font-size:var(--t2);font-weight:500}
+:is(#dealError,#xiError,#xiBidError):not(:empty),#syncState.warn{background:var(--bad)}
+.planMessage.warn{margin:12px 0}
+#syncState:is(.warn,.pending){padding:4px 8px;font-size:var(--t1)}
+
+/* Schwierigkeit: Die Enden der Skala sind gefüllt, die Mitte bleibt ruhig. */
+.f1{--fill:var(--green);--on:var(--bg)}
+.f2{--fill:var(--good);--on:var(--lime)}
+.f3{--fill:var(--raised);--on:var(--white)}
+.f4{--fill:var(--open);--on:var(--amber)}
+.f5{--fill:var(--red);--on:var(--bg)}
+.teamRival b,.teamGame b,.teamSchedule .teamLine strong[class^=f],.lineupStrip b,.fixture span,.xiGames b,.mini small,.kcRank[class*=" f"],#pool .metric[class*=" f"]{
+  place-items:center;min-width:24px;padding:2px 4px;border-radius:var(--rx);background:var(--fill);color:var(--on);font-weight:600;line-height:1.35;text-align:center}
+/* .kcRank und .kcTime blendet die schmale Ansicht aus, deshalb steht display nur bei den übrigen. */
+.teamRival b,.teamGame b,.teamSchedule .teamLine strong[class^=f],.lineupStrip b,.fixture span,.xiGames b,.mini small,#pool .metric[class*=" f"]{display:inline-grid}
+#clubProfit b,#clubFunds b.negative,.rvLead>b,.workspace .identityText>small .warn{display:inline-block}
+.teamGame b,.teamSchedule .teamLine strong[class^=f],.lineupStrip b{min-width:28px;min-height:28px;padding:0}
+.teamGame b{margin-left:4px}
+.teamSchedule .teamLine strong[class^=f],.kcRank[class*=" f"],#pool .metric[class*=" f"]{justify-self:end}
+.teamRival b{margin-left:4px}
+.xiGames{gap:8px}
+.xiGames span{padding:0}
+.xiGames b{min-width:20px;padding:0 4px;margin-left:4px}
+.fixture span{padding:2px 8px}
+
+/* Zahlen, die entscheiden, stehen heller und kräftiger als ihre Nachbarn. */
+.kcMember>:is(:nth-child(4),:nth-child(7)),.kcOffer .kcCol-points,.teamLine>span:not(.teamName,.teamRival),#market .pickRow .marketCells>:nth-child(5){color:var(--sub)}
+.kcValue,.kcDealPrice,.kcMember>:nth-child(5),.kcForecast,.kcTime,#market .pickRow .marketCells>:nth-child(n+2):nth-child(-n+4){font-weight:600}
+.kcValue small{font-weight:600}
+.kcDealPrice small{font-weight:400}
+
+#clubReview h1{font-size:var(--t5);line-height:1.1}
+#clubReview h2{font-size:var(--t4)}
+.rvLead{color:var(--white)}
+#clubFunds{background:var(--panel);border-top-color:var(--rule)}
+#clubFunds p:not(:first-child) b{font-size:var(--t3);font-weight:600}
+.leagueStory{font-weight:600}
+.leagueStory small b{color:var(--sub)}
+.recentForm b.positive{background:var(--good)}
+.recentForm b.negative{background:var(--bad)}
+.graphPoint:is(.positive,.negative){background:color-mix(in srgb,currentColor 24%,var(--panel))}
+
+/* Geplant heißt ausgewählt */
+.planned [data-edit]{background:var(--white);color:var(--bg);font-weight:600}
+
+/* Tabellenkopf und Positionsgruppe */
+.kcLabels,#teamHead,#pool .head,#eleven>.pickHeading,#market .pickHeading{background:var(--strip);color:var(--sub)}
+.kcGroup{color:var(--white);font-weight:600}
+#pool .head{min-height:36px;padding-block:8px;align-items:center}
+
+@media(max-width:1100px){
+  #desktopActions #syncState:is(.warn,.pending){top:48px}
+}
+
+/* Schmal: Marken behalten Farbe und Gewicht, geben aber ihre Fläche ab, wo sie sonst Nachbarn verdrängen. */
+@media(max-width:620px){
+  .workspace .identityText>small .warn,.kcDeal .kcBidNote[data-bid]{padding:0;background:none}
+}
+@media(max-width:390px){
+  #clubFunds:has(p:nth-child(3)) b,#clubFunds:has(p:nth-child(3)) p:first-child b{font-size:var(--t2)}
+}

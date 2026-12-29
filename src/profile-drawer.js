@@ -39,7 +39,7 @@
   }
   let lastRound;
   function heading(){
-    return `<div class="drawerHero"><div class="drawerPortrait">${helpers.portrait(player)}</div><div><div class="drawerClub">${helpers.crest(context.club||player.club)}<span>${escape(context.club||player.club||'Verein unbekannt')}</span><span>${escape(context.position||player.pos||'')}</span></div><h2 id="drawerPlayerName">${escape(context.name||player.name)}</h2><strong class="drawerPrice">${euro(context.price??player.price)}</strong>${context.status?`<p class="drawerNote">${context.status==='spielt nicht'?'Spielt nicht':'Startelf '+escape(context.status)}</p>`:''}</div></div>`;
+    return `<div class="drawerHero"><div class="drawerPortrait">${helpers.portrait(player)}</div><div><div class="drawerClub">${helpers.crest(context.club||player.club)}<span>${escape(context.club||player.club||'Verein unbekannt')}</span><span>${escape(context.position||player.pos||'')}</span></div><h2 id="drawerPlayerName">${escape(context.name||player.name)}</h2><strong class="drawerPrice">${euro(context.price??player.price)}</strong>${context.status?`<p class="drawerStatus" data-state="${escape(context.status)}">${context.status==='spielt nicht'?'Spielt nicht':'Startelf '+escape(context.status)}</p>`:''}</div></div>`;
   }
   function history(){
     const game=player.game||[];

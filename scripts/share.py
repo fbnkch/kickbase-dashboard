@@ -15,7 +15,7 @@ FILES = (
     'src/club-view.js', 'src/review.js', 'src/tips.js', 'src/profile-drawer.js', 'src/styles-data.js', 'src/model.js', 'src/history.js',
     'src/events.js', 'src/team-news.js', 'src/daily.js', 'src/availability.js', 'src/forecast.js',
     'src/league.js', 'src/pitch.js', 'src/planner.js', 'src/radar.js', 'src/dashboard.js',
-    'src/teams.js', 'src/bundesliga.js', 'styles/bundesliga.css', 'src/plans.js', 'src/desktop.js', 'styles/desktop.css', 'src/season-import.js', 'src/account-season.js',
+    'src/teams.js', 'src/bundesliga.js', 'styles/bundesliga.css', 'styles/signal.css', 'src/plans.js', 'src/desktop.js', 'styles/desktop.css', 'src/season-import.js', 'src/account-season.js',
     'assets/fonts/Archivo.woff2', 'assets/fonts/OFL-Archivo.txt',
     'assets/icons/LICENSE-Lucide.txt',
     'daten/spieler-2026-27-st13.csv', 'daten/bundesliga-2026-27-st13.csv',

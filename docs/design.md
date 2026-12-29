@@ -58,7 +58,21 @@ Statuszeichen gehören nicht zu diesem Satz und behalten ihre eigene Form.
 
 ## Farbe
 
-Kreideweiß zeigt Auswahl und Aktion. Grün und Rot stehen nur für gut und schlecht, Bernstein für Hinweise. Die Tönungen `--good`, `--bad` und `--open` liegen hinter Statuszeichen, `--scrim` hinter jedem Dialog.
+Kreideweiß zeigt Auswahl und Aktion. Grün und Rot stehen nur für gut und schlecht, Bernstein für Hinweise.
+
+Die Flächen steigen in klaren Stufen auf: `--bg`, `--strip` (Tabellenkopf), `--panel`, `--raised` (Bedienelement), `--selected`. Text hat drei Stufen: `--white` für Werte und Namen, `--sub` für Beschriftungen, `--muted` für Unwichtiges. Auf `--panel` erreicht jede Textfarbe mindestens 4,5:1, auch auf einer Tönung.
+
+## Rangordnung
+
+Was wichtig ist, bekommt eine Fläche. Die Regeln stehen in `signal.css`, das nach allen anderen Dateien lädt.
+
+- **Marke.** Ein Zustand oder Wert, der auffallen soll: getönte Fläche `--good`, `--bad` oder `--open`, Schrift in der passenden Farbe, 600. Beispiele: Restzeit unter drei Stunden, eigenes Gebot, Ausfall.
+- **Meldung.** Verlangt eine Reaktion: getönte Fläche, weiße Schrift, 8 px und 12 px Innenabstand.
+- **Schwierigkeit.** 1 und 5 sind voll gefüllt, 2 und 4 getönt, 3 bleibt grau.
+- **Zahlen.** Der entscheidende Wert einer Zeile steht in 600, die übrigen in `--sub`.
+- **Geplant.** Ein geplanter Transfer trägt einen weiß gefüllten Knopf mit dem Betrag.
+
+Marken bleiben die Ausnahme: Trägt jeder Wert eine Fläche, fällt keiner mehr auf. In schmalen Listen entfällt die Fläche, Farbe und Gewicht bleiben.
 
 ## Sprache
 

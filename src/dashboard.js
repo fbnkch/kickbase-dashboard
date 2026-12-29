@@ -389,8 +389,7 @@
       <div class="efficiency"><span>Ø Pkt./Mio. <b>${number(p.ppm,2)}</b></span>
         <div class="profileActions"><button id="openRadar" class="iconButton" aria-haspopup="dialog" aria-controls="pointsRadar" aria-label="Punkteprofil" title="Punkteprofil"><i class="ico ico-profile" aria-hidden="true"></i></button><button id="profileQueue" type="button" class="queueBtn iconButton"></button></div>
         <span>xPts/Mio. <b>${number(p.value,2)}</b></span></div>
-      ${p.stalePrice?`<small class="warn">Alter Marktwert vom ${p.marketDate}</small>`:''}
-      ${p.reportedPoints!=null&&p.reportedPoints!==p.points?`<small class="warn" title="Einzelwerte bis ST 13">Vorläufig ${number(p.reportedPoints,0)} Punkte</small>`:''}
+      ${p.stalePrice||p.reportedPoints!=null&&p.reportedPoints!==p.points?`<div class="profileNotes">${p.stalePrice?`<small class="warn">Alter Marktwert vom ${p.marketDate}</small>`:''}${p.reportedPoints!=null&&p.reportedPoints!==p.points?`<small class="warn" title="Einzelwerte bis ST 13">Vorläufig ${number(p.reportedPoints,0)} Punkte</small>`:''}</div>`:''}
       <nav class="profileNav" aria-label="Im Spielerprofil"><a href="#fixturesView">Spiele</a><a href="#playerNews">News</a><a href="#historyView">Punkte</a><a href="#duel">Vergleich</a></nav>
       ${calendarView(p)}
       ${newsView(p)}

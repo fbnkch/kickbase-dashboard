@@ -54,6 +54,7 @@
     const plain=text=>(text||'').replaceAll(' · ',', ');
     status.textContent=plain(state.status);
     status.classList.toggle('warn',!!state.error);
+    status.classList.toggle('pending',pending);
     dock.classList.toggle('syncing',!!state.busy);
     version.hidden=!state.version;
     version.textContent=plain(state.version);

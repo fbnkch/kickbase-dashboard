@@ -124,7 +124,7 @@ internal sealed class Kadercheck : Form
         MinimumSize = new Size(740, 540);
         var area = Screen.PrimaryScreen.WorkingArea;
         Size = new Size(Math.Min(area.Width - 40, 1540), Math.Min(area.Height - 40, 980));
-        BackColor = Color.FromArgb(16,17,18);
+        BackColor = Color.FromArgb(9,10,11);
         ForeColor = Color.White;
         Font = new Font("Segoe UI", 10);
         if (testing) { ShowInTaskbar = false; Opacity = 0; }
@@ -132,7 +132,7 @@ internal sealed class Kadercheck : Form
             int dark = 1;
             if (DwmSetWindowAttribute(Handle,20,ref dark,4) != 0)
                 DwmSetWindowAttribute(Handle,19,ref dark,4);
-            int caption = 0x0E0D0C; // Windows 11: Titelleiste in der Farbe der Seitenleiste
+            int caption = 0x060505; // Windows 11: Titelleiste in der Farbe der Seitenleiste
             DwmSetWindowAttribute(Handle,35,ref caption,4);
         };
         canUpdate = !testing && !offline && String.Equals(Application.ExecutablePath, Updates.Installed, StringComparison.OrdinalIgnoreCase);

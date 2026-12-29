@@ -4,12 +4,12 @@
    Grün und Rot stehen nur für gut und schlecht. */
 :root{
  color-scheme:dark;
- --bg:#101112;--rail:#0c0d0e;--panel:#17181a;--raised:#222326;--hover:#1c1d20;--selected:#303236;
- --line:#ecedee14;--rule:#ecedee2e;
- --white:#ececea;--sub:#a4a6a9;--muted:#888a8e;--accent:var(--white);
- --green:#58c08c;--lime:#a9c46a;--amber:#dca451;--red:#ee7462;
- --turf:#1d4c39;--turf2:#1f513d;--chalk:#e9f3ec47;--chalkEdge:#e9f3ec59;--chalkText:#d5e4da;--plate:#0f2219;
- --good:#58c08c29;--bad:#ee746229;--open:#dca45129;--scrim:#08090ab8;
+ --bg:#090a0b;--rail:#050506;--panel:#191b1e;--raised:#2b2e33;--hover:#22252a;--selected:#3b4046;--strip:#121416;
+ --line:#ffffff1c;--rule:#ffffff47;
+ --white:#f8f8f5;--sub:#b6b9be;--muted:#9da1a7;--accent:var(--white);
+ --green:#45d98f;--lime:#c0dc62;--amber:#ffb947;--red:#ff8573;
+ --turf:#1c593f;--turf2:#216548;--chalk:#e9f3ec66;--chalkEdge:#e9f3ec80;--chalkText:#d5e4da;--plate:#0f2219;
+ --good:#45d98f33;--bad:#ff857329;--open:#ffb94733;--scrim:#08090ab8;
  /* Abstände: 4er-Raster (2, 4, 8, 12, 16, 20, 24, 32, 40, 48). Diese vier tragen das Layout. */
  --inset:20px;--gap:16px;--control:36px;--row:60px;--face:40px;
  /* Ecken: Fläche, Bedienelement, Marke */
@@ -17,7 +17,7 @@
  --t1:13px;--t2:15px;--t3:17px;--t4:22px;--t5:32px;
  --r:12px;--rs:8px;--rx:4px;--ease:cubic-bezier(.22,1,.36,1);
  --type:Archivo,"Segoe UI",system-ui,sans-serif;--wide:112%;
- --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a4a6a9' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b6b9be' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 @media(max-width:760px){:root{--inset:12px;--gap:12px;--face:36px;--t1:12px;--t2:14px;--t3:16px;--t4:20px;--t5:26px}}
 @media(max-width:390px){:root{--t1:11px;--t2:13px;--t3:15px}}
@@ -427,5 +427,5 @@ dialog{border-radius:var(--r)}
 .marketCells>:first-child{white-space:normal}
 .identityText .value{margin-left:8px}
 .story{width:100%;text-align:left;color:var(--white);font-size:inherit}
-#sampleNotice{margin-top:16px;padding:12px 16px;border-radius:var(--rs);background:var(--panel);color:var(--amber);font-size:var(--t2);line-height:1.45}
+#sampleNotice{margin-top:16px;padding:12px 16px;border-radius:var(--rs);background:var(--open);color:var(--white);font-size:var(--t2);line-height:1.45}
 #sampleNotice.accountReady{background:transparent;padding:8px 0 0;color:var(--sub);font-size:var(--t1)}

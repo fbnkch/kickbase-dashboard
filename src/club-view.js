@@ -436,14 +436,14 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
       const time=sell?(offer?.offer!=null?money(offer.offer):'–'):timeLeft(p.minutesLeft);
       const action=applied?'Plan ändern':sell?'Verkauf planen':'Kauf planen';
       return `<div class="kcDeal kcOffer ${applied?'planned':''}" data-offer="${p.slug}">
-        <div>${identity(p)}${detail?`<small class="kcBidNote">${detail}</small>`:''}
-          ${!sell||offer?.offer!=null?`<small class="kcCompactTime">${sell?'Gebot ':'Noch '}${time}</small>`:''}</div>
+        <div>${identity(p)}${detail?`<small class="kcBidNote" ${official&&!offer?'data-bid':''}>${detail}</small>`:''}
+          ${!sell||offer?.offer!=null?`<small class="kcCompactTime" ${!sell&&p.minutesLeft<180?'data-soon':''}>${sell?'Gebot ':'Noch '}${time}</small>`:''}</div>
         <span class="kcDealPrice">${number(p.price,0)}<small>${positions[p.position]}</small></span>
         <span class="kcMetric">${number(p.avg,0)}</span>
         <span class="kcCol-points">${number(p.points,0)}</span>
         <span class="kcForecast">${number(forecast?.weighted,1)}</span>
-        <span class="kcRank" data-level="${rating}" title="Nächste fünf Spiele, 1 leicht bis 5 schwer">${Number.isFinite(rating)?rating+'/5':'–'}</span>
-        <span class="kcTime">${time}</span>
+        <span class="kcRank f${rating}" data-level="${rating}" title="Nächste fünf Spiele, 1 leicht bis 5 schwer">${Number.isFinite(rating)?rating+'/5':'–'}</span>
+        <span class="kcTime" ${!sell&&p.minutesLeft<180?'data-soon':''}>${time}</span>
         <button data-edit="${p.slug}" title="${action}" aria-label="${sell?'Verkauf':'Kauf'} von ${safe(p.name)} ${applied?'ändern':'planen'}" aria-expanded="false">${applied?money(deals[p.slug]):`<i class="ico ico-${sell?'minus':'plus'}" aria-hidden="true"></i>`}</button></div>`;
     }).join('')||'<p class="kcEmpty">Keine Treffer</p>');
   }
