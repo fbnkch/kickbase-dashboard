@@ -74,6 +74,7 @@
         <div><small>Punkte</small><strong>${number(context.points??player.points)}</strong></div>
         <div><small>Ø Punkte</small><strong>${number(context.avg??player.mean,1)}</strong></div>
         ${Number.isFinite(player.weighted)?`<div title="Prognose pro Spieltag"><small>xPts / ST</small><strong>${number(player.weighted,1)}</strong></div>`:''}
+        ${player.rating?`<div><small>Rating</small><strong>${helpers.worth(player)}</strong></div><div><small>Fair bis</small><strong>${player.rating.max?helpers.fair(player)+' Mio. €':'–'}</strong></div>`:''}
         ${context.profit!=null?`<div><small>Gewinn</small><strong class="${context.profit<0?'negative':'positive'}">${signed(context.profit)} €</strong></div>`:''}
       </section>
       <p class="drawerNote">${latest?'Stand '+escape(stamp):'Bis ST '+helpers.rounds}</p>

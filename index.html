@@ -5,9 +5,7 @@
 <title>Kadercheck Bundesliga 2026/27</title>
 <link rel="stylesheet" href="styles/styles.css">
 <link rel="stylesheet" href="styles/room.css">
-<link rel="stylesheet" href="styles/pitch.css">
 <link rel="stylesheet" href="styles/radar.css">
-<link rel="stylesheet" href="styles/league.css">
 <link rel="stylesheet" href="styles/clubs.css">
 <link rel="stylesheet" href="styles/desktop.css">
 <link rel="stylesheet" href="styles/profile-drawer.css">
@@ -34,7 +32,7 @@
   <button id="reviewTab" aria-pressed="false" aria-controls="clubReview" hidden>Bilanz</button>
   <button id="teamsTab" aria-pressed="false" aria-controls="teams">Teams</button>
   <button id="playersTab" aria-pressed="true" aria-controls="scout">Spieler</button>
-  <button id="planTab" aria-pressed="false" aria-controls="plan">Planer</button>
+  <button id="ratingTab" aria-pressed="false" aria-controls="ratings">Rating</button>
   <button id="tradeTab" aria-pressed="false" aria-controls="trades">Trading</button>
   <button id="newsTab" aria-pressed="false" aria-controls="bundesligaNews">News</button>
 </nav>  <div class="season">Bundesliga <span>26/27</span></div>
@@ -99,132 +97,18 @@
 <div id="clubReview" hidden></div>
 <div id="clubMessage" role="status" hidden></div>
 <div id="clubFunds" aria-live="polite" hidden></div>
-<section id="plan" class="workspace" hidden>
-  <div class="planHeading"><h1 class="sr">Planer</h1>
-    <div class="roomToggle"><button id="leagueMode" aria-pressed="true" aria-controls="league">Ligastart</button><button id="fieldMode" aria-pressed="false" aria-controls="xi">Spielfeld</button><button id="optimizerMode" aria-pressed="false" aria-controls="optimizer">Big Boys</button></div>
-    <small id="planPeriod"></small>
+<section id="ratings" hidden>
+  <h1 class="sr">Rating</h1>
+  <div class="ratingBar">
+    <div class="roomToggle" id="ratingGroups"><button data-group="all" aria-pressed="true">Alle</button><button data-group="market" aria-pressed="false" hidden>Transfermarkt</button><button data-group="squad" aria-pressed="false" hidden>Mein Kader</button></div>
+    <select id="ratingPos" aria-label="Position"><option value="">Position</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select>
+    <select id="ratingMax" aria-label="Maximaler Marktwert"><option value="">Alle Preise</option><option value="5">Bis 5 Mio.</option><option value="10">Bis 10 Mio.</option><option value="20">Bis 20 Mio.</option><option value="30">Bis 30 Mio.</option></select>
+    <small id="ratingCount" aria-live="polite"></small>
   </div>
-  <div id="league">
-    <div class="leagueColumn">
-      <section class="leagueCard">
-        <div class="pair"><h3 title="Behaltene Spieler, der Rest zählt als verkauft">Startkader</h3><b id="keepCount"></b></div>
-        <input id="keepSearch" type="search" aria-label="Spieler aus dem Startkader behalten" placeholder="Spieler behalten">
-        <div id="keepResults" class="leagueResults"></div>
-        <div id="keptPlayers"></div>
-        <div class="settlement">
-          <div class="pair"><span>Startkader</span><b>100 Mio. €</b></div>
-          <div class="pair"><span>Behalten</span><b id="keepCost"></b></div>
-          <label for="proceeds" class="pair"><span>Verkäufe Mio. €<small id="salesType"></small></span><input id="proceeds" inputmode="decimal" aria-describedby="salesType"></label>
-          <div class="pair"><span>Startbudget</span><b>+ 50 Mio. €</b></div>
-          <div class="pair cashLine"><strong>Nach Verkäufen</strong><strong id="afterSales"></strong></div>
-        </div>
-      </section>
-      <section class="leagueCard" id="wishes" hidden><div class="pair"><h3>Wunschliste</h3><small id="wishCount"></small></div><div id="wishList"></div></section>
-    </div>
-    <section class="leagueCard squadCard">
-      <div class="pair"><h3>Kader</h3><b id="squadCount"></b></div>
-      <div id="squadBudget" aria-live="polite"></div>
-      <div class="pair squadHeading"><h4>Startelf</h4><button id="toPitch">Spielfeld</button></div>
-      <div id="starters"></div>
-      <div class="pair squadHeading"><h4>Bank</h4><small id="benchCost"></small></div>
-      <input id="bankSearch" type="search" aria-label="Spieler für die Bank suchen" placeholder="Bankspieler">
-      <div id="bankResults" class="leagueResults"></div>
-      <div id="reserves"></div>
-      <p id="leagueNote" role="status"></p>
-    </section>
-  </div>
-  <div id="xi" hidden>
-    <div class="xiLeft">
-      <div class="xiToolbar">
-        <select id="xiFormation" aria-label="Formation"></select>
-        <span id="xiCount"></span>
-        <button id="xiUndo" class="iconButton" aria-label="Rückgängig" title="Rückgängig" disabled><i class="ico ico-undo" aria-hidden="true"></i></button><button id="xiClear" class="iconButton" aria-label="Startelf leeren" title="Startelf leeren"><i class="ico ico-clear" aria-hidden="true"></i></button>
-        <button id="xiFill">Auffüllen</button>
-      </div>
-      <div id="xiPitch" aria-label="Startelf"></div>
-      <div id="xiBench" hidden></div>
-      <p id="xiStatus" role="status"></p>
-    </div>
-    <section class="xiRight" aria-label="Budget und Spielerauswahl">
-      <div class="xiAccount">
-        <div class="pair"><h3>Budget</h3><button id="xiSettings" class="iconButton" aria-label="Budget und Overpay ändern" title="Budget und Overpay ändern"><i class="ico ico-edit" aria-hidden="true"></i></button></div>
-        <div id="xiBudget" aria-live="polite"></div>
-      </div>
-      <div id="xiPicker">
-        <div id="xiSelected"></div>
-        <div class="xiSearchTools">
-          <input type="search" id="xiSearch" placeholder="Suchen" aria-label="Spieler oder Verein suchen">
-          <select id="xiSort" aria-label="Spieler sortieren">
-            <option value="xp">xPts / ST</option><option value="value">xPts / Mio.</option>
-            <option value="mean">Ø Punkte</option><option value="adjusted">Ø xPts Saison</option><option value="expected">Σ xPts Saison</option>
-            <option value="rank">Spielplan</option>
-            <option value="marketAsc">Marktwert aufsteigend</option><option value="marketDesc">Marktwert absteigend</option>
-            <option value="cheap">Gebot aufsteigend</option><option value="start">Startchance</option>
-          </select>
-        </div>
-        <div class="xiOnly">
-          <button id="xiToggleFilters" class="iconButton" aria-label="Filter" title="Filter" aria-expanded="false" aria-controls="xiFilterPanel"><i class="ico ico-filter" aria-hidden="true"></i></button>
-          <label><input id="xiAffordable" type="checkbox"> Im Budget</label>
-          <small id="xiMatches" aria-live="polite"></small>
-        </div>
-        <div id="xiFilterPanel" hidden>
-        <div class="xiRange">
-          <span title="Marktwert">Mio. €</span>
-          <input id="xiMinMarket" inputmode="decimal" placeholder="Von" aria-label="Marktwert ab in Millionen Euro">
-          <input id="xiMaxMarket" inputmode="decimal" placeholder="Bis" aria-label="Marktwert bis in Millionen Euro">
-          <button id="xiResetMarket" aria-label="Marktwertfilter löschen" title="Marktwertfilter löschen" disabled><i class="ico ico-x" aria-hidden="true"></i></button>
-        </div>
-        <div class="matchTools" id="xiMatchups"></div>
-        </div>
-        <button id="xiActive" hidden title="Marktwert und Matchups zurücksetzen"></button>
-        <div class="xiEntry xiHeader"><span>Spieler</span><span>Start</span><span>xPts</span><button id="xiMarketSort" aria-label="Nach Marktwert sortieren">MW <i class="ico ico-sort" aria-hidden="true"></i></button><span>Gebot</span><span></span></div>
-        <div id="xiCandidates"></div>
-      </div>
-    </section>
-    <dialog id="xiBidDialog" aria-labelledby="xiBidTitle">
-      <form><div class="pair"><h3 id="xiBidTitle">Gebot ändern</h3><button type="button" id="xiBidCancel" aria-label="Schließen"><i class="ico ico-x" aria-hidden="true"></i></button></div>
-        <small id="xiBidHint"></small>
-        <label>Gebot in Mio. €<input inputmode="decimal" id="xiBid"></label>
-        <small>Leer für Schätzung</small>
-        <p id="xiBidError" role="alert" class="warn"></p>
-        <button id="xiSaveBid">Übernehmen</button>
-      </form>
-    </dialog>
-    <dialog id="xiDialog" aria-labelledby="xiDialogTitle">
-      <form><div class="pair"><h3 id="xiDialogTitle">Budget & Gebote</h3><button type="button" id="xiCancel" aria-label="Schließen"><i class="ico ico-x" aria-hidden="true"></i></button></div>
-        <div class="planInputs">
-          <label>Gesamt in Mio. €<input id="xiCapital" readonly></label>
-          <label>Trading in Mio. €<input inputmode="decimal" id="xiReserve" required></label>
-        </div>
-        <label class="priceMode">Overpay<select id="xiPressure"></select></label>
-        <label class="priceMode">Beim Auffüllen<select id="xiDepth"></select></label>
-        <p id="xiError" role="alert" class="warn"></p>
-        <button id="xiSaveSettings">Übernehmen</button>
-      </form>
-    </dialog>
-  </div>
-  <div class="planGrid" id="optimizer" hidden>
-    <div>
-      <div class="planInputs">
-        <label>Gesamt in Mio. €<input readonly id="capital" value="150"></label>
-        <label>Trading in Mio. €<input inputmode="decimal" id="reserve" value="0"></label>
-      </div>
-      <div class="pair subhead"><h3>Fixplätze</h3><select id="example" aria-label="Beispiel laden"><option value="two">2 Stars</option><option value="three">3 Stars</option><option value="free">Eigene</option></select></div>
-      <div class="starLabels"><span>Spieler</span><span>Gebot Mio. €</span></div>
-      <div id="core"></div>
-      <div id="balance" aria-live="polite"></div>
-      <details id="planSettings" class="rules"><summary>Einstellungen</summary>
-      <label class="priceMode">Overpay<select id="pressure"><option value="market">Nur Marktwert</option><option value="normal" selected>Normal</option><option value="hot">Hoch</option></select></label>
-      <div class="pair"><label for="depth">Übrige Plätze</label><select id="depth"><option value="regular">Stammkräfte</option><option value="flex">Mehr Risiko</option></select></div>
-      <small id="threshold"></small>
-      </details>
-      <button id="undo" hidden></button>
-      <details class="rules"><summary>So rechnet der Planer</summary>
-        <p>Leere Gebote schätzt er: mehr xPts, mehr Aufpreis, höchstens 10 Mio. € pro Spieler. Das ist eine Annahme.</p>
-        <p>Gesucht wird die Elf mit den meisten xPts aus <a href="https://help.kickbase.com/help/spieler-symbole">zehn Formationen</a>. × schließt einen Spieler für diese Sitzung aus.</p>
-      </details>
-    </div>
-    <div id="eleven"></div>
+  <div class="ratingGrid">
+    <div class="kcPanel"><div id="ratingList"></div><button id="ratingMore" hidden>Mehr</button></div>
+    <figure class="kcPanel ratingChart"><figcaption title="Punkte pro Spieltag, verglichen mit Spielern derselben Position zum gleichen Preis">Preis und Leistung</figcaption>
+      <div id="ratingPlot"></div><div id="ratingTicks" aria-hidden="true"></div><small>Marktwert in Mio. €</small></figure>
   </div>
 </section>
 <section id="trades" class="workspace" hidden>
@@ -297,12 +181,12 @@
   <div class="tools">
     <label class="search"><i class="ico ico-search" aria-hidden="true"></i><input type="search" id="q" aria-label="Spieler oder Verein suchen" placeholder="Suchen"></label>
     <select id="order" aria-label="Sortieren nach">
-      <option value="delta">Größte Lücke</option><option value="start">Startelfchance</option><option value="chance">Einsatzchance</option><option value="ppm">Ø Pkt. / Mio.</option><option value="value">xPts / Mio.</option><option value="next">xPts nächster ST</option><option value="five">xPts nächste 5</option><option value="rank">Spielplan</option><option value="weighted">Gew. xPts</option><option value="eff">Bereinigt / Mio.</option><option value="adjusted">Ø xPts Saison</option><option value="expected">Σ xPts Saison</option><option value="mean">Ø Punkte</option><option value="raw">Ø Rohpunkte</option><option value="minutes">Minuten</option><option value="price">Marktwert</option>
+      <option value="delta">Größte Lücke</option><option value="rating">Rating</option><option value="start">Startelfchance</option><option value="chance">Einsatzchance</option><option value="ppm">Ø Pkt. / Mio.</option><option value="value">xPts / Mio.</option><option value="next">xPts nächster ST</option><option value="five">xPts nächste 5</option><option value="rank">Spielplan</option><option value="weighted">Gew. xPts</option><option value="eff">Bereinigt / Mio.</option><option value="adjusted">Ø xPts Saison</option><option value="expected">Σ xPts Saison</option><option value="mean">Ø Punkte</option><option value="raw">Ø Rohpunkte</option><option value="minutes">Minuten</option><option value="price">Marktwert</option>
     </select>
     <button id="filters" aria-expanded="false" aria-controls="quickFilters extraFilters poolMatchups" aria-label="Weitere Filter"><i class="ico ico-filter" aria-hidden="true"></i></button>
   </div>
   <div class="shortlist" id="quickFilters" hidden><select id="pos" aria-label="Position"><option value="">Position</option><option>Torwart</option><option>Abwehr</option><option>Mittelfeld</option><option>Sturm</option></select><select id="availability" aria-label="Verfügbarkeit und Chancen">
-  <option value="">Verfügbarkeit</option><option value="targets">Ligastart</option><option value="starter">Startelfchance ≥ 75 %</option>
+  <option value="">Verfügbarkeit</option><option value="starter">Startelfchance ≥ 75 %</option>
   <option value="out">Ausfall eingeplant</option><option value="risk">Hohes Rotationsrisiko</option>
   <option value="ban">Sperre an ST 14</option><option value="cards">Vier Gelbe nach ST 13</option>
   <option value="medical">Verletzung / Aufbau / fraglich</option><option value="consensus">Beide Startelf-Tipps ST 14</option></select><select id="budget" aria-label="Maximaler Marktwert"><option value="">Budget</option><option value="5">Bis 5 Mio.</option><option value="10">Bis 10 Mio.</option><option value="15">Bis 15 Mio.</option><option value="18">Bis 18 Mio.</option><option value="20">Bis 20 Mio.</option><option value="25">Bis 25 Mio.</option><option value="30">Bis 30 Mio.</option><option value="40">Bis 40 Mio.</option></select></div>
@@ -339,6 +223,12 @@
   </details>
 </dialog>
 <details id="method"><summary>Modell</summary>
+  <details><summary>Rating</summary>
+    <p>Vergleicht jeden Spieler mit anderen seiner Position zum gleichen Preis. <strong>50</strong> ist üblich, ab <strong>80</strong> lohnt er sich, unter <strong>20</strong> ist er überteuert.</p>
+    <dl class="weights"><dt>Saison, Punkte pro Spieltag</dt><dd>40 %</dd><dt>Form, letzte fünf Spieltage</dt><dd>20 %</dd><dt>Prognose, nächste fünf</dt><dd>40 %</dd></dl>
+    <p><strong>Fair bis</strong> ist der höchste Preis, bei dem das Rating noch 40 erreicht. Ein + heißt, auf der Position ist niemand teurer. Beim Verkauf bekommst du trotzdem nur den Marktwert.</p>
+    <p>Verpasste Spiele zählen null. Ab drei Einsätzen und 180 Minuten.</p>
+  </details>
   <details><summary>xPts und Lücke</summary>
     <p>xPts ersetzen Tore und Vorlagen durch xG und xA. Lücke <strong class="positive">+40</strong> heißt 40 Punkte unter Erwartung. Die Hälfte davon fließt in die Prognose. 450 Minuten im Positionsschnitt dämpfen Ausreißer.</p>
     <p>Punkte je Tor / Vorlage</p>
@@ -354,7 +244,7 @@
     <p>Die nächsten fünf Spiele zählen <strong>30 / 25 / 20 / 15 / 10 %</strong>.</p>
   </details>
   <details><summary>Pro Million</summary>
-    <p>Punkteschnitt oder Prognose geteilt durch den Marktwert. Im Planer zählt dein Gebot.</p>
+    <p>Punkteschnitt oder Prognose geteilt durch den Marktwert.</p>
   </details>
   <details><summary>Genauigkeit</summary>
     <p>Test über ST 7–13 mit 2.424 Fällen: im Schnitt <strong>46,55 Punkte</strong> und 24,8 Minuten daneben, der einfache Spieltagsschnitt 48,25 Punkte. Startelf-Tipps, Personal, xG und Spielstil fehlten im Test.</p>
@@ -380,6 +270,6 @@
 </main>
 <script src="src/snapshot.js"></script><script src="src/fixtures.js"></script><script src="src/schedule.js"></script>
 <script src="src/strategy.js"></script><script src="leagues.local.js"></script><script src="src/club.js"></script><script src="src/review.js"></script><script src="src/club-view.js"></script><script src="src/profile-drawer.js"></script>
-<script src="src/styles-data.js"></script><script src="src/model.js"></script><script src="src/history.js"></script><script src="src/events.js"></script><script src="src/team-news.js"></script><script src="src/season-import.js"></script><script src="daily.local.js"></script><script src="src/account-season.js"></script><script src="src/daily.js"></script><script src="src/availability.js"></script><script src="src/forecast.js"></script><script src="src/league.js"></script><script src="src/pitch.js"></script><script src="src/planner.js"></script><script src="src/radar.js"></script><script src="src/bundesliga.js"></script><script src="src/teams.js"></script><script src="src/dashboard.js"></script><script src="src/plans.js"></script>
+<script src="src/styles-data.js"></script><script src="src/model.js"></script><script src="src/history.js"></script><script src="src/events.js"></script><script src="src/team-news.js"></script><script src="src/season-import.js"></script><script src="daily.local.js"></script><script src="src/account-season.js"></script><script src="src/daily.js"></script><script src="src/availability.js"></script><script src="src/forecast.js"></script><script src="src/rating.js"></script><script src="src/rating-view.js"></script><script src="src/views.js"></script><script src="src/radar.js"></script><script src="src/bundesliga.js"></script><script src="src/teams.js"></script><script src="src/dashboard.js"></script><script src="src/plans.js"></script>
 <script src="src/tips.js"></script><script src="src/desktop.js"></script>
 </body></html>

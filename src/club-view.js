@@ -1,8 +1,9 @@
 'use strict';
-function createClubView({$,state,safe,number,money,portrait,crest,positions,codes,show,reset,changeLeague}){
+function createClubView({$,state,safe,number,money,portrait,crest,positions,codes,worth,fair,show,reset,changeLeague}){
   const leagues=window.LeagueData?.leagues||[];
-  const routes={clubTab:'kader',dealsTab:'transfers',reviewTab:'bilanz',teamsTab:'teams',playersTab:'spieler',planTab:'planer',tradeTab:'trading',newsTab:'news'};
-  const route=()=>location.hash.slice(1).split('?')[0].split('/');
+  const routes={clubTab:'kader',dealsTab:'transfers',reviewTab:'bilanz',teamsTab:'teams',playersTab:'spieler',ratingTab:'rating',tradeTab:'trading',newsTab:'news'};
+  // Alte Adressen aus der Zeit des Planers führen zum Rating.
+  const route=()=>location.hash.slice(1).replace(/^planer(?=\/|\?|$)/,'rating').split('?')[0].split('/');
   let navigation={},restoring=false;
   const filterKeys={suche:'dealSearch',position:'dealPosition',verein:'dealClub',max:'dealMax',spielplan:'dealMatch'};
   const pageSize=10;
@@ -17,19 +18,19 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
     // Public sections also support browser history before the first login.
     let current;
     function restorePublic(){
-      const dest=Object.keys(routes).find(key=>routes[key]===route()[0]&&!['clubTab','dealsTab','reviewTab'].includes(key))||'planTab';
+      const dest=Object.keys(routes).find(key=>routes[key]===route()[0]&&!['clubTab','dealsTab','reviewTab'].includes(key))||'ratingTab';
       const params=new URLSearchParams(location.hash.split('?')[1]||'');
       window.ProfileDrawer?.close();
-      navigation.restore?.(dest,params,route()[2]);
+      navigation.restore?.(dest,params);
       show(dest);
       navigation.afterRestore?.(params);
     }
     window.addEventListener('popstate',restorePublic);
-    return {id,start:restorePublic,view(tab){current=tab},configure(config){navigation=config},
+    return {id,league:()=>null,start:restorePublic,view(tab){current=tab},configure(config){navigation=config},
       syncLocation(replace=false){
         if(!current)return;
-        const params=navigation.read(current),sub=navigation.subroute(current);
-        const hash='#'+routes[current]+'/lokal'+(sub?'/'+sub:'')+(params.size?'?'+params:'');
+        const params=navigation.read(current);
+        const hash='#'+routes[current]+'/lokal'+(params.size?'?'+params:'');
         const from=params.get('zurueck');
         if(location.hash!==hash)history[replace===true?'replaceState':'pushState'](from?{profileFrom:from}:null,'',hash);
       }};
@@ -135,7 +136,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
       reset();
     }
     if(restore&&target==='dealsTab')restoreFilters();
-    if(target!=='dealsTab')navigation.restore?.(target,restore?new URLSearchParams(location.hash.split('?')[1]||''):saved,restore?route()[2]:null,changedLeague&&!restore);
+    if(target!=='dealsTab')navigation.restore?.(target,restore?new URLSearchParams(location.hash.split('?')[1]||''):saved);
     show(target);
     window.scrollTo(0,0);
   }
@@ -199,8 +200,6 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
       hash+='/'+dealView+(params.size?'?'+params:'');
     }else{
       const params=navigation.read?.(tab)||new URLSearchParams();
-      const sub=navigation.subroute?.(tab);
-      if(sub)hash+='/'+sub;
       if(params.size)hash+='?'+params;
     }
     if(location.hash!==hash){
@@ -254,7 +253,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
           const action=swap?'Einwechseln':active?'Auf die Bank':'Aufstellen';
           const profit=p.profit;
           return `<div class="kcMember${options.length===1?' kcSolo':''}">
-            ${identity(p)}
+            ${identity(p)}${bySlug(p.slug)?.rating?worth(bySlug(p.slug)):''}
             <span class="kcValue" title="Marktwert und Gewinn seit Kauf">${number(p.price,0)}<small class="${profit==null?'kcNew':profit<0?'negative':'positive'}">${profit==null?'Geplant':(profit>0?'+':'')+number(profit,0)}</small></span>
             <span class="kcStat" title="Punkte pro Spiel"><small>Ø Pkt.</small>${number(p.avg,0)}</span>
             <span class="kcStat quiet"><small>Pkt.</small>${number(p.points,0)}</span>
@@ -407,6 +406,9 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
     $('dealAffordable').parentElement.hidden=sell;
     rows();
   }
+  const fairText=p=>p.rating.max?'Fair bis '+fair(p)+' Mio. €':'Zu keinem Preis fair';
+  // Ohne fairen Preis ist jedes Gebot zu hoch.
+  const tooHigh=(slug,amount)=>{const r=bySlug(slug)?.rating;return !!r&&!r.open&&amount>(r.max||0)};
   function rows(){
     const sell=dealView==='sell',type=sell?'sales':'buys',deals=plan()[type];
     const query=normalize($('dealSearch').value),pos=$('dealPosition').value,club=$('dealClub').value;
@@ -421,7 +423,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
         (!match||match===difficulty)&&(!affordable||amount<=cash+(deals[p.slug]||0))&&normalize(p.name+' '+p.club).includes(query);
     });
     const sign=ascending?1:-1;
-    const metric=p=>sort==='xp'?bySlug(p.slug)?.weighted:sort==='rank'?rate(p):p[sort];
+    const metric=p=>sort==='xp'?bySlug(p.slug)?.weighted:sort==='rank'?rate(p):sort==='worth'?bySlug(p.slug)?.rating?.score:p[sort];
     filtered.sort((a,b)=>{
       if(sell&&sort==='minutesLeft')return Number(b.listed)-Number(a.listed);
       const x=metric(a),y=metric(b);
@@ -432,7 +434,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
     $('dealFilter').innerHTML='<i class="ico ico-filter" aria-hidden="true"></i>'+(count||'');
     $('dealFilter').setAttribute('aria-label',count?count+' Filter aktiv':'Filter');
     const head=(key,label,title='')=>`<button data-order="${key}" class="kcCol-${key}" ${title?`title="${title}"`:''} aria-label="${label} sortieren${sort===key?(ascending?', aufsteigend':', absteigend'):''}" ${sort===key?'data-sorted':''}>${label}${sort===key?(ascending?'<i class="ico ico-sort-up" aria-hidden="true"></i>':'<i class="ico ico-sort-down" aria-hidden="true"></i>'):''}</button>`;
-    const labels=`<div class="kcDeal kcLabels">${head('name','Spieler')}${head('price','Marktwert')}${head('avg','Ø Pkt.','Punkte pro Spiel')}${head('points','Pkt.')}${head('xp','xPts','Prognose pro Spieltag')}${head('rank','Gegner','Nächste fünf Spiele, 1 leicht bis 5 schwer')}${sell?'<span>Gebot</span>':head('minutesLeft','Restzeit','Stand '+displayDate(league))}<span></span></div>`;
+    const labels=`<div class="kcDeal kcLabels">${head('name','Spieler')}${head('price','Marktwert')}${head('avg','Ø Pkt.','Punkte pro Spiel')}${head('points','Pkt.')}${head('xp','xPts','Prognose pro Spieltag')}${head('worth','Rating','Leistung für den Preis, 50 ist üblich')}${head('rank','Gegner','Nächste fünf Spiele, 1 leicht bis 5 schwer')}${sell?'<span>Gebot</span>':head('minutesLeft','Restzeit','Stand '+displayDate(league))}<span></span></div>`;
     $('dealMore').hidden=filtered.length<=visibleRows;
     $('dealRows').innerHTML=labels+(filtered.slice(0,visibleRows).map(p=>{
       const official=bidFor(p.slug),offer=saleFor(p.slug);
@@ -442,12 +444,13 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
       const time=sell?(offer?.offer!=null?money(offer.offer):'–'):timeLeft(p.minutesLeft);
       const action=applied?'Plan ändern':sell?'Verkauf planen':'Kauf planen';
       return `<div class="kcDeal kcOffer ${applied?'planned':''}" data-offer="${p.slug}">
-        <div>${identity(p)}${detail?`<small class="kcBidNote" ${official&&!offer?'data-bid':''}>${detail}</small>`:''}
+        <div>${identity(p)}${detail?`<small class="kcBidNote" ${official&&!offer?'data-bid':''} ${tooHigh(p.slug,official?.amount)&&!offer?`data-over title="${fairText(forecast)}"`:''}>${detail}</small>`:''}
           ${!sell||offer?.offer!=null?`<small class="kcCompactTime" ${!sell&&p.minutesLeft<180?'data-soon':''}>${sell?'Gebot ':'Noch '}${time}</small>`:''}</div>
         <span class="kcDealPrice">${number(p.price,0)}<small>${positions[p.position]}</small></span>
         <span class="kcMetric">${number(p.avg,0)}</span>
         <span class="kcCol-points">${number(p.points,0)}</span>
         <span class="kcForecast">${number(forecast?.weighted,1)}</span>
+        <span class="kcWorth">${worth(forecast)}${forecast?.rating?`<small title="${fairText(forecast)}">bis ${fair(forecast)}</small>`:''}</span>
         <span class="kcRank f${rating}" data-level="${rating}" title="Nächste fünf Spiele, 1 leicht bis 5 schwer">${Number.isFinite(rating)?rating+'/5':'–'}</span>
         <span class="kcTime" ${!sell&&p.minutesLeft<180?'data-soon':''}>${time}</span>
         <button data-edit="${p.slug}" title="${action}" aria-label="${sell?'Verkauf':'Kauf'} von ${safe(p.name)} ${applied?'ändern':'planen'}" aria-expanded="false">${applied?money(deals[p.slug]):`<i class="ico ico-${sell?'minus':'plus'}" aria-hidden="true"></i>`}</button></div>`;
@@ -501,7 +504,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
     form.id='dealEditor';
     form.innerHTML=`<label for="dealAmount">${sell?'Erlös':'Gebot'} in €
       <input id="dealAmount" data-amount="${slug}" inputmode="numeric" autocomplete="off" aria-describedby="dealError" value="${number(amount,0)}"></label>
-      <div class="kcPreview"><span id="dealDifference"></span><strong id="dealPreview" aria-live="polite"></strong><span id="dealError" role="alert"></span></div>
+      <div class="kcPreview"><span id="dealDifference"></span>${sell||!bySlug(slug)?.rating?'':`<span id="dealFair">${fairText(bySlug(slug))}</span>`}<strong id="dealPreview" aria-live="polite"></strong><span id="dealError" role="alert"></span></div>
       <div class="kcEditorActions">${current?'<button type="button" data-unplan>Entfernen</button>':''}
         <button type="button" data-cancel>Abbrechen</button><button type="submit" data-apply="${slug}">${current?'Ändern':'Planen'}</button></div>`;
     opener.closest('.kcOffer').after(form);
@@ -514,6 +517,7 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
       form.querySelector('[data-apply]').disabled=invalid;
       $('dealError').textContent=invalid?'1 bis 999.999.999 €':'';
       $('dealDifference').textContent=invalid?'':diff?euro(Math.abs(diff))+(diff>0?' über':' unter')+' Marktwert':'Zum Marktwert';
+      $('dealFair')?.classList.toggle('over',!invalid&&tooHigh(slug,value));
       $('dealPreview').dataset.euros=invalid?'':projected;
       $('dealPreview').textContent=invalid?'':projected<0?euro(-projected)+' über Budget':euro(projected)+' übrig';
       $('dealPreview').classList.toggle('negative',projected<0);
@@ -548,5 +552,5 @@ function createClubView({$,state,safe,number,money,portrait,crest,positions,code
       $('dealRows').querySelector('[data-order="'+order+'"]').focus({preventScroll:true});
     }
   };
-  return {id,view,start,syncLocation,configure:hooks=>navigation=hooks,restoring:()=>restoring};
+  return {id,league:()=>league,view,start,syncLocation,configure:hooks=>navigation=hooks,restoring:()=>restoring};
 }

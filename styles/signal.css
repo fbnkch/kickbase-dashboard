@@ -9,6 +9,7 @@
 .positive:is(#clubProfit b,.rvLead>b){--tint:var(--good);--ink:var(--green)}
 .negative:is(#clubProfit b,.rvLead>b,#clubFunds b,.row small){--tint:var(--bad);--ink:var(--red)}
 .kcBidNote[data-bid]{--tint:var(--selected);--ink:var(--white)}
+.kcBidNote[data-over]{--tint:var(--bad);--ink:var(--red)}
 .drawerStatus[data-state=sicher],.drawerStatus[data-state=wahrscheinlich]{--tint:var(--good);--ink:var(--green)}
 .drawerStatus[data-state="spielt nicht"]{--tint:var(--bad);--ink:var(--red)}
 #updates summary:is(.warn,.partial){display:flex;min-height:28px;margin-block:4px;padding:0 8px 0 12px;border-radius:var(--rs)}
@@ -20,10 +21,10 @@
 .workspace .identityText>small .warn{flex:none;max-width:100%}
 
 /* Meldung: braucht eine Reaktion */
-.planMessage.warn,#leagueNote:not(:empty),#xiStatus:not(:empty),#dealError:not(:empty),#xiError:not(:empty),#xiBidError:not(:empty),
+.planMessage.warn,#dealError:not(:empty),
 #planStatus:not(:empty),#syncState:is(.warn,.pending){
   padding:8px 12px;border-radius:var(--rs);background:var(--open);color:var(--white);font-size:var(--t2);font-weight:500}
-:is(#dealError,#xiError,#xiBidError):not(:empty),#syncState.warn{background:var(--bad)}
+:is(#dealError):not(:empty),#syncState.warn{background:var(--bad)}
 .planMessage.warn{margin:12px 0}
 #syncState:is(.warn,.pending){padding:4px 8px;font-size:var(--t1)}
 
@@ -33,18 +34,15 @@
 .f3{--fill:var(--raised);--on:var(--white)}
 .f4{--fill:var(--open);--on:var(--amber)}
 .f5{--fill:var(--red);--on:var(--bg)}
-.teamRival b,.teamGame b,.teamSchedule .teamLine strong[class^=f],.lineupStrip b,.fixture span,.xiGames b,.mini small,.kcRank[class*=" f"],#pool .metric[class*=" f"]{
+.teamRival b,.teamGame b,.teamSchedule .teamLine strong[class^=f],.lineupStrip b,.fixture span,.mini small,.kcRank[class*=" f"],#pool .metric[class*=" f"]{
   place-items:center;min-width:24px;padding:2px 4px;border-radius:var(--rx);background:var(--fill);color:var(--on);font-weight:600;line-height:1.35;text-align:center}
 /* .kcRank und .kcTime blendet die schmale Ansicht aus, deshalb steht display nur bei den übrigen. */
-.teamRival b,.teamGame b,.teamSchedule .teamLine strong[class^=f],.lineupStrip b,.fixture span,.xiGames b,.mini small,#pool .metric[class*=" f"]{display:inline-grid}
+.teamRival b,.teamGame b,.teamSchedule .teamLine strong[class^=f],.lineupStrip b,.fixture span,.mini small,#pool .metric[class*=" f"]{display:inline-grid}
 #clubProfit b,#clubFunds b.negative,.rvLead>b,.workspace .identityText>small .warn{display:inline-block}
 .teamGame b,.teamSchedule .teamLine strong[class^=f],.lineupStrip b{min-width:28px;min-height:28px;padding:0}
 .teamGame b{margin-left:4px}
 .teamSchedule .teamLine strong[class^=f],.kcRank[class*=" f"],#pool .metric[class*=" f"]{justify-self:end}
 .teamRival b{margin-left:4px}
-.xiGames{gap:8px}
-.xiGames span{padding:0}
-.xiGames b{min-width:20px;padding:0 4px;margin-left:4px}
 .fixture span{padding:2px 8px}
 
 /* Zahlen, die entscheiden, stehen heller und kräftiger als ihre Nachbarn. */
@@ -67,7 +65,7 @@
 .planned [data-edit]{background:var(--white);color:var(--bg);font-weight:600}
 
 /* Tabellenkopf und Positionsgruppe */
-.kcLabels,#teamHead,#pool .head,#eleven>.pickHeading,#market .pickHeading{background:var(--strip);color:var(--sub)}
+.kcLabels,#teamHead,#pool .head,#market .pickHeading{background:var(--strip);color:var(--sub)}
 .kcGroup{color:var(--white);font-weight:600}
 #pool .head{min-height:36px;padding-block:8px;align-items:center}
 

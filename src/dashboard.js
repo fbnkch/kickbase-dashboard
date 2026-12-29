@@ -28,6 +28,16 @@
     const initials=p.name.split(' ').map(w=>w[0]).join('').slice(0,2),club=Object.hasOwn(codes,p.club)?codes[p.club]:'';
     return `<span class="portrait" data-club="${club}">${window.communityEdition?shirt(initials):`<img alt="" data-fallback="${safe(initials)}" loading="${p===focus?'eager':'lazy'}" src="daten/bilder/${p.slug}.webp">`}</span>`;
   }
+  // Rating als Zahl mit Farbe, die Einzelteile stehen im Hinweis.
+  // Höchster fairer Preis in Mio. €, das Plus heißt: kein teurerer Vergleich auf der Position.
+  const fair=p=>p?.rating?.max?number(p.rating.max/1e6,1)+(p.rating.open?'+':''):'–';
+  function worth(p){
+    const r=p?.rating;
+    if(!r)return '<span class="worth" title="Zu wenig Einsätze">–</span>';
+    const names={season:'Saison',form:'Form',forecast:'Prognose'};
+    const parts=Object.entries(r.parts).map(([key,x])=>`${names[key]} ${signed(Math.round(x.diff))}`).join(', ');
+    return `<span class="worth f${r.level}" title="${r.label}${r.max?', fair bis '+fair(p)+' Mio. €':''}\n${parts} Punkte" role="img" aria-label="Rating ${r.score}, ${r.label}">${r.score}</span>`;
+  }
   function matchupFilter(id,refresh){
     const box=$(id);
     box.innerHTML=`<select class="matchRound" aria-label="Spieltag für Matchups"></select>
@@ -88,6 +98,8 @@
       const {minutes,...plan}=Forecast.plan(p,rounds,mode,first,forecastContext);
       return {...p,...plan,ppm:Strategy.perMillion(p),dayRate:Strategy.dayRate(p),minutesExpected:minutes};
     });
+    const ratings=Rating.rate(players,completed);
+    for(const p of players)p.rating=ratings.get(p.slug);
     $('club').innerHTML='<option value="">Alle Vereine</option>'+[...new Set(players.map(x=>x.club))].sort().map(c=>`<option>${safe(c)}</option>`).join('');
     $('pos').value=$('q').value='';
     $('min').value='0';
@@ -107,19 +119,19 @@
       $('period').textContent='Saison 26/27';
     }
     if(switched)return;
-    planner.reset();
+    views.reset();
     showList();
     showProfile();
-    planner.start();
+    views.start();
   }
   const filters={
-    targets:p=>Forecast.isCandidate(p,{start:p.start,minutes:p.minutesExpected}),
     starter:p=>p.start>=.75,out:p=>p.games[0]?.out,risk:p=>p.games[0]?.rotation==='hoch',
     ban:p=>p.report.signal.ban,cards:p=>p.report.signal.yellow,
     medical:p=>{const s=p.report.signal;return s.flag||(!s.ban&&s.status&&s.status!=='Nicht im Kader')},
     consensus:p=>{const {li,bt}=p.report.signal;return li&&bt&&li!=='alternative'&&bt!=='alternative'}
   };
   const metrics={
+    rating:['Rating',p=>worth(p)],
     ppm:['Pkt./Mio.',p=>number(p.ppm,2)],start:['Start',p=>pct(p.start)],chance:['Einsatz',p=>pct(p.chance)],value:['xPts/Mio.',p=>number(p.value)],
     delta:['Lücke',p=>signed(p.delta)],next:['xPts',p=>number(p.next,0)],five:['Σ xPts',p=>number(p.five,0)],
     rank:['Plan',p=>Forecast.difficulty(poolMatchups.score(p))??'–'],
@@ -134,9 +146,9 @@
     const order=$('order').value,preview=matchupOrders.has(order);
     poolMatchups.sync();
     $('poolMatchups').hidden=first>34||!(preview||poolMatchups.active()||!$('extraFilters').hidden);
-    const sortValue=order==='rank'?poolMatchups.score:p=>p[order];
+    const sortValue=order==='rank'?poolMatchups.score:order==='rating'?p=>p.rating?.score:p=>p[order];
     const filter=$('availability').value;
-    $('criteria').textContent=filter==='targets'?'Lücke im Plus, ab 450 Min., 60 % Startchance, 55 erwartete Min.':filter==='cards'?'Sperrgefahr':filter==='ban'||filter==='consensus'?'Stand vor ST 14':'Prognose ab ST '+first;
+    $('criteria').textContent=filter==='cards'?'Sperrgefahr':filter==='ban'||filter==='consensus'?'Stand vor ST 14':'Prognose ab ST '+first;
     const budget=Number($('budget').value)*1e6;
     const filtered=players.filter(p=>poolMatchups.matches(p)&&(!budget||p.price<=budget)&&(!filter||filters[filter](p))&&(!pos||p.pos===pos)&&(!club||p.club===club)&&(p.minutes??0)>=min&&normal(p.name+' '+p.club).includes(search))
       .sort((a,b)=>(sortValue(b)??-Infinity)-(sortValue(a)??-Infinity)||a.name.localeCompare(b.name,'de'));
@@ -157,7 +169,7 @@
       const select=$(id);
       select.title=select.selectedOptions[0]?.textContent||'';
     }
-    $('criteria').hidden=!['targets','cards','ban','consensus'].includes(filter);
+    $('criteria').hidden=!['cards','ban','consensus'].includes(filter);
     $('key').textContent=order==='rank'?'1 leicht, 5 schwer':order==='delta'?'Positiv = unter Erwartung':'Absteigend sortiert';
     const [label,format]=metrics[order];
     const compareAverage=!Daily.live&&(order==='mean'||order==='adjusted');
@@ -364,6 +376,13 @@
       ${items.length?story(items[0])+more:`<p class="note">${empty}</p>`}
       ${Daily.newsError||row?.failed?'<small class="warn">Nicht aktuell</small>':''}</section>`;
   }
+  function ratingView(p){
+    const r=p.rating;
+    if(!r)return '';
+    const names={season:['Saison','Punkte pro Spieltag'],form:['Form','Letzte fünf Spieltage, verpasste zählen null'],forecast:['Prognose','xPts der nächsten fünf Spieltage']};
+    return `<section id="ratingBox" aria-label="Rating"><div class="ratingVerdict">${worth(p)}<div><b>${r.label}</b><small>${r.max?`Fair bis <strong>${fair(p)} Mio. €</strong>`:'Zu keinem Preis fair'}</small></div></div>
+      <dl>${Object.entries(r.parts).map(([key,x])=>`<div title="${names[key][1]}, üblich ${number(x.usual,0)}"><dt>${names[key][0]}</dt><dd><b class="${tone(Math.round(x.diff))}">${signed(Math.round(x.diff))}</b><small>${number(x.value,0)} statt ${number(x.usual,0)}</small></dd></div>`).join('')}</dl></section>`;
+  }
   function showProfile(){
     const p=focus;
     const matches=Scouting.similarActions(p,players);
@@ -389,8 +408,9 @@
       </div></div>
       <div class="body">
       <div class="efficiency"><span>Ø Pkt./Mio. <b>${number(p.ppm,2)}</b></span>
-        <div class="profileActions"><button id="openRadar" class="iconButton" aria-haspopup="dialog" aria-controls="pointsRadar" aria-label="Punkteprofil" title="Punkteprofil"><i class="ico ico-profile" aria-hidden="true"></i></button><button id="profileQueue" type="button" class="queueBtn iconButton"></button></div>
+        <div class="profileActions"><button id="openRadar" class="iconButton" aria-haspopup="dialog" aria-controls="pointsRadar" aria-label="Punkteprofil" title="Punkteprofil"><i class="ico ico-profile" aria-hidden="true"></i></button></div>
         <span>xPts/Mio. <b>${number(p.value,2)}</b></span></div>
+      ${ratingView(p)}
       ${p.stalePrice||p.reportedPoints!=null&&p.reportedPoints!==p.points?`<div class="profileNotes">${p.stalePrice?`<small class="warn">Alter Marktwert vom ${p.marketDate}</small>`:''}${p.reportedPoints!=null&&p.reportedPoints!==p.points?`<small class="warn" title="Einzelwerte bis ST 13">Vorläufig ${number(p.reportedPoints,0)} Punkte</small>`:''}</div>`:''}
       <nav class="profileNav" aria-label="Im Spielerprofil"><a href="#fixturesView">Spiele</a><a href="#playerNews">News</a><a href="#historyView">Punkte</a><a href="#duel">Vergleich</a></nav>
       ${calendarView(p)}
@@ -413,7 +433,6 @@
       $('similarPlayers').hidden=true;
       $('openRadar').hidden=true;
     }
-    planner.favorite(p);
     const plot=document.querySelector('.plotScroll');
     if(plot)plot.scrollLeft=plot.scrollWidth;
   }
@@ -427,7 +446,6 @@
     if(!$('profile').hidden)showProfile();
   };
   $('availability').onchange=()=>{
-    if($('availability').value==='targets')$('order').value='weighted';
     focus=null;showList();
   };
   for(const key of ['q','pos','club','min','budget']) $(key).oninput=showList;
@@ -472,7 +490,7 @@
         params.set('ansicht','matchups');
         params.set('position',focus.pos);
       }else params.delete('ansicht');
-      planner.navigate('teamsTab',params);
+      views.navigate('teamsTab',params);
       return;
     }
     const anchor=e.target.closest('.profileNav a');
@@ -596,17 +614,17 @@
       if(params.has('profil'))window.openLeagueProfile(params.get('profil'),{},true);
     }
   };
-  const news=createBundesligaNews({$,safe,crest,codes,onChange:replace=>planner.syncLocation(replace),
-    openClub:club=>planner.navigate('teamsTab',new URLSearchParams({verein:club,ansicht:'aufstellungen'}))
+  const news=createBundesligaNews({$,safe,crest,codes,onChange:replace=>views.syncLocation(replace),
+    openClub:club=>views.navigate('teamsTab',new URLSearchParams({verein:club,ansicht:'aufstellungen'}))
   });
   const lineups=createLineups({$,number,portrait,crest,codes,safe,news,
     lookup:slug=>original?bySlug(slug):null,
-    openNews:club=>planner.navigate('newsTab',new URLSearchParams({verein:club}))
+    openNews:club=>views.navigate('newsTab',new URLSearchParams({verein:club}))
   });
-  const teams=createTeams({$,number,crest,codes,lineups,onChange:()=>planner.syncLocation(),
+  const teams=createTeams({$,number,crest,codes,lineups,onChange:()=>views.syncLocation(),
     openPlayers(club,match,position){
       const params=new URLSearchParams({club,order:match?'rank':'delta',pos:match?position:''});
-      planner.navigate('playersTab',params);
+      views.navigate('playersTab',params);
     }
   });
   const shared={teams,news,changeLeague(id){
@@ -615,7 +633,7 @@
     if(!rows.length)return;
     snapshot.splice(0,snapshot.length,...rows);
     loadData(true);
-  },$,number,countLabel,difference,safe,positions,portrait,crest,pct,money,codes,matchupFilter,navigation,
+  },$,number,countLabel,difference,safe,positions,portrait,crest,money,codes,worth,fair,navigation,
     state:()=>({players,rounds,first,mode,original}),
     openPlayer:p=>{
       $('clear').click();
@@ -627,7 +645,7 @@
       $('profile').scrollIntoView({block:'start'});
     }
   };
-  const planner=createPlanner(shared);
+  const views=createViews(shared);
   window.openLeagueProfile=(slug,context={},restore=false)=>{
     if(restore){
       const leagueId=location.hash.slice(1).split('/')[1]?.split('?')[0];
@@ -642,12 +660,12 @@
     }
     const p=bySlug(slug)||{slug,name:context.name||slug,club:context.club||'',pos:context.position||'',photo:false,game:[]};
     window.ProfileDrawer.open(p,context,{
-      portrait,crest,rounds,
+      portrait,crest,rounds,worth,fair,
       full:bySlug(slug)?row=>{
         const [path,query]=location.hash.split('?'),params=new URLSearchParams(query||'');
         params.delete('profil');
         const from=history.state?.drawerFrom||path+(params.size?'?'+params:'');
-        planner.profile(row,path.startsWith('#teams/')?'lineup':'club',from);
+        views.profile(row,path.startsWith('#teams/')?'lineup':'club',from);
       }:null,
       roundDetail:p.report?(row,index)=>roundDetail(row,index):null,
       daySource:p.report?(row,index)=>daySource(row,index).replace(' id="matchSource"',''):null

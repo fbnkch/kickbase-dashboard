@@ -4,25 +4,18 @@
   const $=id=>document.getElementById(id);
   const leagues=window.LeagueData?.leagues||[];
   const validIds=new Set(leagues.map(l=>l.id));
-  const known=key=>key==='offline'||validIds.has(key);
   const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
-  const slug=v=>typeof v==='string'&&/^[a-z0-9-]+$/.test(v);
-  const list=(values,check)=>Array.isArray(values)&&values.every(check);
   const limit=4*1024*1024;
   function valid(key,raw){
     if(typeof raw!=='string')return false;
     if(key==='kadercheck.rail')return ['small','full'].includes(raw);
-    const plan=/^kadercheck\.(league|room|pitch)\.26-27\.v1(?:\.([a-z0-9-]+))?$/.exec(key);
     const club=/^kadercheck\.club\.([a-z0-9-]+)\.\d{4}-\d\d-\d\d \d\d:\d\d$/.exec(key);
-    if(club?!validIds.has(club[1]):!plan||(plan[2]?!known(plan[2]):window.communityEdition))return false;
+    if(!club||!validIds.has(club[1]))return false;
     const value=JSON.parse(raw);
-    if(club)return value===null||object(value)&&object(value.sales)&&object(value.buys)&&Array.isArray(value.slots);
-    if(!object(value))return false;
-    if(plan[1]==='pitch')return Strategy.formations.includes(value.formation)&&value.slots?.length===11
-      &&list(value.slots,v=>v===null||slug(v))&&list(value.bench,slug);
-    return list(value.queue||[],slug)&&list(value.held||[],v=>Array.isArray(v)&&slug(v[0])&&Number.isSafeInteger(v[1]))
-      &&list(value.config?.stars||[],s=>object(s)&&slug(s.slug));
+    return value===null||object(value)&&object(value.sales)&&object(value.buys)&&Array.isArray(value.slots);
   }
+  // Sicherungen bis 1.6 enthalten auch Pläne des entfernten Planers.
+  const retired=key=>/^kadercheck\.(league|room|pitch)\.26-27\.v1(\.[a-z0-9-]+)?$/.test(key);
   let pending=null;
   $('planExport').onclick=()=>{
     try{
@@ -53,7 +46,7 @@
       if(file.size>limit)throw Error();
       const data=JSON.parse(await file.text());
       if(data.format!=='kadercheck-plans-1'||!object(data.entries))throw Error();
-      const rows=Object.entries(data.entries);
+      const rows=Object.entries(data.entries).filter(([key])=>!retired(key));
       if(!rows.length||!rows.every(([key,raw])=>valid(key,raw)))throw Error();
       pending=rows;
       $('planStatus').textContent='Ersetzt gleichnamige Pläne';

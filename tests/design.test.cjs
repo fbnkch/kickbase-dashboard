@@ -17,6 +17,6 @@ test('Schrift nutzt die fünf Größen --t1 bis --t5',()=>{
 });
 test('Oberfläche zeichnet Pfeile als Icon',()=>{
   const src=fs.existsSync(path.join(root,'src'))?path.join(root,'src'):root;
-  const files=[path.join(root,'index.html'),...['club-view','dashboard','pitch','planner','profile-drawer','teams','bundesliga','review'].map(n=>path.join(src,n+'.js'))];
+  const files=[path.join(root,'index.html'),...['club-view','dashboard','rating-view','views','profile-drawer','teams','bundesliga','review'].map(n=>path.join(src,n+'.js'))];
   assert.deepEqual(files.filter(f=>/[\u2190-\u2193\u2195]/.test(fs.readFileSync(f,'utf8'))).map(f=>path.basename(f)),[]);
 });

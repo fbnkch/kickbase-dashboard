@@ -56,6 +56,8 @@ Statuszeichen gehören nicht zu diesem Satz und behalten ihre eigene Form.
 
 **Zeilenaktion.** Rechts in der Zeile, 32 px hoch, immer mit Hintergrund. Ein Zeichen ohne Hintergrund liest sich wie ein Wert.
 
+**Rating.** Eine Zahl von 1 bis 99 in den fünf Stufenfarben (`.worth` mit `.f1` bis `.f5`). Sie sieht in Kader, Transfers, Profil und Liste gleich aus. Ausgeschrieben heißen die Stufen Lohnt sich, Günstig, Fair, Teuer, Überteuert.
+
 **Statuszeichen.** ✓ sicher, ^ wahrscheinlich, ? unsicher und × spielt nicht stehen direkt neben dem Namen und am Spielerbild auf dem Feld. Sie bleiben Zeichen und werden nicht durch Wörter ersetzt.
 
 **Buttons.** Weiß gefüllt ist die eine Hauptaktion einer Ansicht. Alles andere liegt auf `--raised`.

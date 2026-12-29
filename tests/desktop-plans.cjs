@@ -10,8 +10,7 @@ const {chromium}=require('playwright');
     const from=await browser.newPage();
     from.setDefaultTimeout(2500);
     await from.goto(url);
-    const key='kadercheck.pitch.26-27.v1'+(await from.evaluate(()=>window.communityEdition)?'.offline':'');
-    const saved=JSON.stringify({formation:'4-4-2',slots:Array(11).fill(null),bench:['fabian-rieder'],active:1});
+    const key='kadercheck.rail',saved='small',retired='kadercheck.pitch.26-27.v1';
     await from.evaluate(([k,v])=>{
       localStorage.setItem(k,v);
       localStorage.setItem('other-app','unrelated');
@@ -30,10 +29,12 @@ const {chromium}=require('playwright');
     await to.locator('#planImport').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...data,entries:{...data.entries,anything:'bad'}}))});
     await to.getByText('Keine gültige Sicherung').waitFor();
     assert.equal(await to.evaluate(()=>localStorage.getItem('anything')),null);
-    await to.locator('#planImport').setInputFiles(file);
+    // Sicherungen bis 1.6 enthalten Pläne des entfernten Planers, die übergangen werden.
+    await to.locator('#planImport').setInputFiles({name:'alt.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...data,entries:{...data.entries,[retired]:'{}'}}))});
     await to.locator('#planApply').waitFor();
     await Promise.all([to.waitForEvent('load'),to.locator('#planApply').click()]);
     assert.equal(await to.evaluate(k=>localStorage.getItem(k),key),saved);
+    assert.equal(await to.evaluate(k=>localStorage.getItem(k),retired),null);
     console.log('Nur Planungsdaten exportiert, Fremddaten abgewiesen, Sicherung in zweitem Profil geladen.');
   }finally{await browser.close()}
 })();
