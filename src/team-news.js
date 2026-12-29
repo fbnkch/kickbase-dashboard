@@ -1,4 +1,4 @@
-// DEMO · Generierte Beispieldaten, keine realen Spielerleistungen.
+// DEMO: Generierte Beispieldaten, keine realen Spielerleistungen.
 const teamNews = {
   "asOf": "17.12.2026",
   "round": 14,

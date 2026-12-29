@@ -1,4 +1,4 @@
-// DEMO · Generierte Beispieldaten, keine realen Spielerleistungen.
+// DEMO: Generierte Beispieldaten, keine realen Spielerleistungen.
 const snapshot = [
   {
     "slug": "abdoul-kone",

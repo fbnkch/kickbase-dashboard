@@ -50,10 +50,10 @@ function validateFixtureSnapshot(fixtures) {
 }
 function renderFixtures(fixtures) {
   validateFixtureSnapshot(fixtures);
-  return '// Bundesliga 2026/27 · ST 1–18 · Snapshot 16.12.2026\n'+
+  return '// Bundesliga 2026/27, ST 1–18, Snapshot 16.12.2026\n'+
     '// Source: OpenLigaDB — '+SOURCE+'\n'+
     '// Open Data Commons Open Database License (ODbL) 1.0: https://openligadb.de/lizenz\n'+
-    '// https://opendatacommons.org/licenses/odbl/1-0/ · Attribution: OpenLigaDB contributors.\n'+
+    '// https://opendatacommons.org/licenses/odbl/1-0/, Attribution: OpenLigaDB contributors.\n'+
     '// UTC kickoff; null goals mean upcoming. Offline generation: node scripts/fixtures.cjs\n'+
     'const fixtures = [\n'+fixtures.map(m=>'  '+JSON.stringify(m)).join(',\n')+'\n];\n'+
     'if (typeof module !== "undefined" && module.exports) module.exports = fixtures;\n';

@@ -1,4 +1,4 @@
-// OpenLigaDB · ODbL 1.0 · 16.12.2026 · https://api.openligadb.de/getmatchdata/bl1/2026
+// OpenLigaDB, ODbL 1.0, 16.12.2026, https://api.openligadb.de/getmatchdata/bl1/2026
 const laterGames = [
 {"round": 19, "home": "Bayern", "away": "Schalke"},
 {"round": 19, "home": "Dortmund", "away": "Hoffenheim"},

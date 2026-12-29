@@ -37,5 +37,5 @@ for p in players:
 print(len(players),'Spieler geprüft',day,time)
 if args.write:
     lines=',\n'.join(json.dumps(p,ensure_ascii=False,separators=(',',':')) for p in players)
-    text=f'// Bundesliga 2026/27 · Marktwerte {day} {time} · https://kickbased.de/kickbase-marktwerte/\nconst snapshot = [\n'+lines+'\n];\nif(typeof module!=="undefined") module.exports=snapshot;\n'
+    text=f'// Bundesliga 2026/27, Marktwerte {day} {time}, https://kickbased.de/kickbase-marktwerte/\nconst snapshot = [\n'+lines+'\n];\nif(typeof module!=="undefined") module.exports=snapshot;\n'
     (ROOT/'src/snapshot.js').write_text(text,encoding='utf8')
