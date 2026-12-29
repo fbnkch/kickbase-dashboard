@@ -16,7 +16,7 @@ FILES = (
     'src/events.js', 'src/team-news.js', 'src/daily.js', 'src/availability.js', 'src/forecast.js',
     'src/league.js', 'src/pitch.js', 'src/planner.js', 'src/radar.js', 'src/dashboard.js',
     'src/teams.js', 'src/bundesliga.js', 'styles/bundesliga.css', 'styles/signal.css', 'src/plans.js', 'src/desktop.js', 'styles/desktop.css', 'src/season-import.js', 'src/account-season.js',
-    'assets/fonts/Archivo.woff2', 'assets/fonts/OFL-Archivo.txt',
+    'assets/fonts/HankenGrotesk-latin.woff2', 'assets/fonts/HankenGrotesk-latin-ext.woff2', 'assets/fonts/OFL-HankenGrotesk.txt',
     'assets/icons/LICENSE-Lucide.txt',
     'daten/spieler-2026-27-st13.csv', 'daten/bundesliga-2026-27-st13.csv',
     'daten/spieler-index.json',
@@ -54,7 +54,7 @@ Lösche gespeicherte Kaderpläne bei Bedarf auch im Standardbrowser.
 
 Unabhängiges privates Projekt, kein offizielles Kickbase-Angebot.
 Die enthaltenen Leistungsdaten sind simuliert.
-Die Lizenz der Schrift Archivo liegt unter assets/fonts/OFL-Archivo.txt, die der Lucide-Icons unter assets/icons/LICENSE-Lucide.txt. Spielplan von OpenLigaDB (ODbL 1.0).
+Die Lizenz der Schrift Hanken Grotesk liegt unter assets/fonts/OFL-HankenGrotesk.txt, die der Lucide-Icons unter assets/icons/LICENSE-Lucide.txt. Spielplan von OpenLigaDB (ODbL 1.0).
 Weitere Quellen stehen im Dashboard.
 '''
 

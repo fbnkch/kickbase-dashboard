@@ -42,6 +42,6 @@ Fehler und Ideen gehören in die [Issues](https://github.com/fbnkch/kickbase-das
 
 ## Lizenz
 
-Der Code steht unter der [MIT-Lizenz](LICENSE). Spielplandaten stammen von [OpenLigaDB](https://www.openligadb.de/lizenz) und stehen unter [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), die Schrift Archivo unter der [SIL Open Font License](assets/fonts/OFL-Archivo.txt), die Icons unter der [Lucide-Lizenz](assets/icons/LICENSE-Lucide.txt).
+Der Code steht unter der [MIT-Lizenz](LICENSE). Spielplandaten stammen von [OpenLigaDB](https://www.openligadb.de/lizenz) und stehen unter [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), die Schrift Hanken Grotesk unter der [SIL Open Font License](assets/fonts/OFL-HankenGrotesk.txt), die Icons unter der [Lucide-Lizenz](assets/icons/LICENSE-Lucide.txt).
 
 Kadercheck ist ein unabhängiges Projekt und gehört nicht zu Kickbase. Spielerfotos und Wappen in den Screenshots sind nicht Teil des Setups.

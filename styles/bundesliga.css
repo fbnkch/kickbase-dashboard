@@ -58,7 +58,7 @@ body:not(:has(#newsList .crest)) .newsBadge{display:none}
 .squadLine button{transform:translateY(calc(var(--offset)*10px));display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:4px 0}
 .squadLine button:hover .pitchName,.squadLine button:focus-visible .pitchName{color:var(--accent);text-decoration:underline}
 .pitchPortrait{position:relative;display:block}
-#lineupPitch .portrait{width:clamp(50px,4.7vw,72px);height:clamp(50px,4.7vw,72px);display:grid;place-items:center;border-radius:50%;background:#e9f3ec24;overflow:hidden;font:600 var(--t3)/1 var(--type);font-stretch:var(--wide)}
+#lineupPitch .portrait{width:clamp(50px,4.7vw,72px);height:clamp(50px,4.7vw,72px);display:grid;place-items:center;border-radius:50%;background:var(--disc);overflow:hidden;font:600 var(--t3)/1 var(--type);}
 #lineupPitch .portrait img{width:100%;height:100%;object-fit:cover;object-position:top}
 .pitchPortrait b{position:absolute;top:0;left:74%;padding:4px 4px;background:var(--plate);color:var(--white);border-radius:var(--rx);font-size:var(--t1);font-weight:600;line-height:1.15}
 .pitchName{font-size:var(--t1);font-weight:500;text-align:center;line-height:1.2;overflow-wrap:anywhere}
@@ -73,7 +73,7 @@ body:not(:has(#newsList .crest)) .newsBadge{display:none}
 .lineupStrip{grid-auto-flow:column;grid-auto-columns:1fr;margin-top:16px;gap:8px}
 .lineupStrip>div{display:grid;justify-items:center;gap:8px;font-size:var(--t1);white-space:nowrap}
 .lineupStrip small,.resultColumn small{font-size:var(--t1)}
-.lineupStrip b{color:var(--level);font:600 var(--t3)/1 var(--type);font-stretch:var(--wide)}
+.lineupStrip b{color:var(--level);font:600 var(--t3)/1 var(--type);}
 .lineupStrip .crest{width:28px;height:28px;object-fit:contain}
 .resultCounts{font-size:var(--t1)}
 .leagueGraph{position:relative;grid-template-columns:repeat(var(--results),minmax(0,1fr));margin-top:16px}
@@ -109,16 +109,13 @@ body:not(:has(#newsList .crest)) .newsBadge{display:none}
   .squadLine button{gap:4px;transform:translateY(calc(var(--offset)*6px))}
   .pitchPortrait b{left:62%;padding:2px 4px}
   .lineupStrip .crest{width:23px;height:23px}
-  .kcApp .top .sections{gap:12px}
 }
 @media(max-width:410px){
   #clubRail>nav{gap:4px;padding-left:4px}
   #clubRail>nav a{width:28px;justify-content:center;color:var(--sub)}
   #clubRail>nav a span{display:none}
-  .kcApp .top .sections{gap:4px}
 }
 @media(max-width:360px){
-  .kcApp .top .sections{gap:4px}
   .pitchPortrait b{left:54%}
   .squadLine button{padding-inline:0}
   #teams .views{gap:16px}

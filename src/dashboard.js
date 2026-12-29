@@ -16,15 +16,17 @@
   const bySlug=slug=>players.find(p=>p.slug===slug);
   document.addEventListener('error',e=>{
     if(e.target.matches?.('img.crest'))e.target.hidden=true;
-    if(e.target.matches?.('.portrait img'))e.target.parentElement.textContent=e.target.dataset.fallback;
+    if(e.target.matches?.('.portrait img'))e.target.parentElement.innerHTML=shirt(e.target.dataset.fallback);
   },true);
   function crest(club){
     if(window.communityEdition)return '';
     return Object.hasOwn(codes,club)?`<img class="crest" width="32" height="32" alt="" src="assets/clubs/${codes[club]}.png">`:'';
   }
+  // Das Foto hat Vorrang und wird immer versucht. Fehlt die Datei, steht dort ein Trikot in Vereinsfarben, die Farben liegen in styles.css.
+  const shirt=initials=>`<svg class="shirt" viewBox="0 0 64 64"><path class="cloth" d="M22 7 10 12 2 27l11 6 2-4v29h34V29l2 4 11-6-8-15-12-5c-2 6-18 6-20 0Z"/><path class="trim" d="m2 27 11 6 1.7-3.4L4 23.4ZM62 27l-11 6-1.7-3.4L60 23.4ZM22 7c2 6 18 6 20 0l2.6 1.1C42 16.5 22 16.5 19.4 8.1Z"/><text x="32" y="44" font-size="17">${safe(initials)}</text></svg>`;
   function portrait(p){
-    const initials=p.name.split(' ').map(w=>w[0]).join('').slice(0,2);
-    return `<span class="portrait">${p.photo&&!window.communityEdition?`<img alt="" data-fallback="${safe(initials)}" loading="${p===focus?'eager':'lazy'}" src="daten/bilder/${p.slug}.webp">`:safe(initials)}</span>`;
+    const initials=p.name.split(' ').map(w=>w[0]).join('').slice(0,2),club=Object.hasOwn(codes,p.club)?codes[p.club]:'';
+    return `<span class="portrait" data-club="${club}">${window.communityEdition?shirt(initials):`<img alt="" data-fallback="${safe(initials)}" loading="${p===focus?'eager':'lazy'}" src="daten/bilder/${p.slug}.webp">`}</span>`;
   }
   function matchupFilter(id,refresh){
     const box=$(id);

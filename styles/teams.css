@@ -10,7 +10,7 @@
 .teamLine{display:grid;grid-template-columns:25px minmax(0,1fr) 8% 15% 15% 10%;align-items:center;text-align:right;font-size:var(--t1);width:100%;padding:0 var(--inset);min-height:48px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .teamLine>:nth-child(-n+2){text-align:left}
 #teamHead{width:auto;min-height:var(--control);font-size:var(--t1);color:var(--sub);margin-inline:calc(-1*var(--inset))}
-.teamLine strong{font:600 var(--t3)/1 var(--type);font-stretch:var(--wide);color:var(--level,var(--white))}
+.teamLine strong{font:600 var(--t3)/1 var(--type);color:var(--level,var(--white))}
 .teamLine:hover{background:var(--hover)}
 .teamLine[aria-pressed=true]{background:var(--raised)}
 .teamLine:last-child{border-bottom:0}
@@ -25,7 +25,7 @@
 .teamRival b{margin-left:0;font-size:var(--t1)}
 .teamSchedule .teamLine>:last-child{text-align:right}
 .teamSchedule .teamLine strong{grid-column:-2}
-#teamDetail{background:var(--panel);padding:var(--inset);border-radius:var(--r);position:sticky;top:72px}
+#teamDetail{background:var(--panel);padding:var(--inset);border-radius:var(--r);position:sticky;top:84px}
 .teamTitle{border-bottom:1px solid var(--line);padding-bottom:16px}
 .teamTitle h2{margin:0;font-size:var(--t3)}
 .teamTitle .crest{width:36px;height:36px;object-fit:contain}
@@ -33,7 +33,7 @@
 #teamDetail h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:var(--t2);margin:20px 0 16px}
 #teamDetail h3 small{margin-left:auto}
 .teamNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.teamNumbers strong,.kbMean strong{font:600 var(--t4)/1 var(--type);font-stretch:var(--wide);display:block;margin-top:8px}
+.teamNumbers strong,.kbMean strong{font:600 var(--t4)/1 var(--type);display:block;margin-top:8px}
 .teamNumbers small{font-size:var(--t1)}
 .recentForm{margin:20px 0}
 .recentForm small{margin-right:auto}
@@ -47,7 +47,7 @@
 .teamGame:not(:has(+.teamGame)){border-bottom:0}
 .teamGame small:first-child{width:36px}
 .teamGame span{margin-right:auto}
-.teamGame b{font:600 var(--t3)/1 var(--type);font-stretch:var(--wide);min-width:20px;text-align:right}
+.teamGame b{font:600 var(--t3)/1 var(--type);min-width:20px;text-align:right}
 #teamDetail details{margin-top:16px;color:var(--sub);font-size:var(--t1)}
 #teamDetail details p{margin-top:8px;line-height:1.55}
 #profileTeam{gap:8px;min-height:var(--control)}
