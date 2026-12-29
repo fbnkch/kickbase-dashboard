@@ -48,15 +48,14 @@
 .fixture span{padding:2px 8px}
 
 /* Zahlen, die entscheiden, stehen heller und kräftiger als ihre Nachbarn. */
-.kcMember>:is(:nth-child(4),:nth-child(7)),.kcOffer .kcCol-points,.teamLine>span:not(.teamName,.teamRival),#market .pickRow .marketCells>:nth-child(5){color:var(--sub)}
-.kcValue,.kcDealPrice,.kcMember>:nth-child(5),.kcForecast,.kcTime,#market .pickRow .marketCells>:nth-child(n+2):nth-child(-n+4){font-weight:600}
+.kcOffer .kcCol-points,.teamLine>span:not(.teamName,.teamRival),#market .pickRow .marketCells>:nth-child(5){color:var(--sub)}
+.kcValue,.kcDealPrice,.kcForecast,.kcTime,#market .pickRow .marketCells>:nth-child(n+2):nth-child(-n+4){font-weight:600}
 .kcValue small{font-weight:600}
 .kcDealPrice small{font-weight:400}
 
 #clubReview h1{font-size:var(--t5);line-height:1.1}
 #clubReview h2{font-size:var(--t4)}
 .rvLead{color:var(--white)}
-#clubFunds{background:var(--panel);border-top-color:var(--rule)}
 #clubFunds p:not(:first-child) b{font-size:var(--t3);font-weight:600}
 .leagueStory{font-weight:600}
 .leagueStory small b{color:var(--sub)}

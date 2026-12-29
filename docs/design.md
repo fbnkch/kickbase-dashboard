@@ -9,24 +9,24 @@ Die Werte stehen in `:root` in `styles.css`. `tests/design.test.cjs` schlägt an
 | Token | Wert | Wofür |
 |---|---|---|
 | `--inset` | 20 px, bis 760 px Fensterbreite 12 px | Innenabstand jeder Fläche, linke Kante aller Inhalte |
-| `--gap` | 16 px, bis 760 px 12 px | Abstand zwischen Flächen |
+| `--gap` | 20 px, bis 760 px 12 px | Abstand zwischen Flächen |
 | `--control` | 36 px | Höhe von Buttons, Auswahlfeldern und Eingaben |
-| `--row` | 60 px | Mindesthöhe einer Spielerzeile |
-| `--face` | 40 px, bis 760 px 36 px | Spielerbild in Listen |
+| `--row` | 64 px | Mindesthöhe einer Spielerzeile |
+| `--face` | 44 px, bis 760 px 36 px | Spielerbild in Listen |
 
 Alle übrigen Abstände kommen aus 2, 4, 8, 12, 16, 20, 24, 28, 32, 40 und 48 px. Was zusammengehört, steht 4 bis 8 px auseinander, getrennte Gruppen 16 bis 24 px.
 
 ## Schrift
 
-Archivo in fünf Größen. Eine sechste gibt es nicht: Reicht der Platz nicht, wird der Text kürzer oder die Spalte breiter.
+Hanken Grotesk in fünf Größen. Eine sechste gibt es nicht: Reicht der Platz nicht, wird der Text kürzer oder die Spalte breiter.
 
 | Token | Wert | Bis 760 px | Wofür |
 |---|---|---|---|
 | `--t1` | 13 px | 12 px | Beschriftungen, Tabellenköpfe, Nebenangaben |
 | `--t2` | 15 px | 14 px | Text, Namen, Werte |
 | `--t3` | 17 px | 16 px | Überschrift einer Fläche |
-| `--t4` | 22 px | 20 px | Titel der Ansicht, wichtige Zahlen |
-| `--t5` | 32 px | 26 px | der eine große Wert oder Name einer Ansicht |
+| `--t4` | 24 px | 20 px | Titel der Ansicht, wichtige Zahlen |
+| `--t5` | 40 px | 26 px | der eine große Wert oder Name einer Ansicht |
 
 Bis 390 px sinken `--t1` bis `--t3` auf 11, 13 und 15 px. Eigene Größen haben nur Logo, Statuszeichen und die Beschriftung im Punkteprofil.
 
@@ -38,15 +38,21 @@ Statuszeichen gehören nicht zu diesem Satz und behalten ihre eigene Form.
 
 ## Ecken und Linien
 
-- `--r` (12 px) für Flächen und Dialoge, `--rs` (8 px) für Bedienelemente, Bilder und Spielfelder, `--rx` (4 px) für Marken und die Segmente in Umschaltern. In Diagrammen 2 oder 4 px.
-- Linien sind 1 px stark. `--line` trennt Zeilen und Abschnitte, `--rule` dient als Achse. Nur die Markierung der gewählten Navigation ist 2 px stark.
-- Flächen heben sich durch Helligkeit ab, ohne Rahmen und Schatten.
+- `--r` (16 px) für Flächen, Spielerkarten und Dialoge, `--rs` (10 px) für Bedienelemente, Bilder und Spielfelder, `--rx` (6 px) für Marken und die Segmente in Umschaltern, `--pill` für die Navigation und Knöpfe in Kopfzeilen. In Diagrammen 2 oder 4 px.
+- Linien sind 1 px stark. `--line` trennt Zeilen und Abschnitte, `--rule` dient als Achse. Die gewählte Ansicht in der Navigation ist weiß gefüllt.
+- Flächen heben sich durch Helligkeit ab, ohne Rahmen, Schatten und Farbverläufe. Nur die schwebende Kontoleiste trägt eine Linie.
 
 ## Bausteine
 
 **Fläche.** `--panel`, Innenabstand `--inset`. Die Kopfzeile ist so hoch wie ein Bedienelement. Dadurch stehen Überschriften nebeneinanderliegender Flächen auf einer Linie.
 
 **Liste.** Texte beginnen an der Kante der Überschrift. Trennlinien, Hover und Auswahl laufen über die ganze Flächenbreite. Nach der letzten Zeile folgt keine Linie.
+
+**Spielerkarte.** Der eigene Kader steht als Karten: Porträt auf `--stage`, darunter Name, Verein, Wert, Kennzahlen, Form und Gegner. Ein einzelner Spieler einer Position liegt flach über die ganze Breite. Märkte und lange Listen bleiben Zeilen.
+
+**Spielfeld.** Grün (`--turf`), damit es sich von den grauen Flächen abhebt. Spieler stehen im Kreis auf `--disc`, der Name frei darunter, ohne Kasten. Leere Plätze haben einen gestrichelten Kreis.
+
+**Trikot.** Fotos haben immer Vorrang. Fehlt eins, steht dort ein Trikot in den zwei Vereinsfarben mit den Initialen. Die Farben liegen als `[data-club]` in `styles.css`. Die öffentliche Version enthält keine Fotos und zeigt überall Trikots.
 
 **Zeilenaktion.** Rechts in der Zeile, 32 px hoch, immer mit Hintergrund. Ein Zeichen ohne Hintergrund liest sich wie ein Wert.
 
@@ -58,7 +64,7 @@ Statuszeichen gehören nicht zu diesem Satz und behalten ihre eigene Form.
 
 ## Farbe
 
-Kreideweiß zeigt Auswahl und Aktion. Grün und Rot stehen nur für gut und schlecht, Bernstein für Hinweise.
+Grundton ist Schwarz und neutrales Grau, Farbe steht nur für Daten, Spielfeld und Vereine. Kreideweiß zeigt Auswahl und Aktion. Grün und Rot stehen nur für gut und schlecht, Bernstein für Hinweise.
 
 Die Flächen steigen in klaren Stufen auf: `--bg`, `--strip` (Tabellenkopf), `--panel`, `--raised` (Bedienelement), `--selected`. Text hat drei Stufen: `--white` für Werte und Namen, `--sub` für Beschriftungen, `--muted` für Unwichtiges. Auf `--panel` erreicht jede Textfarbe mindestens 4,5:1, auch auf einer Tönung.
 

@@ -1,8 +1,7 @@
 /* Private Bundesliga-Ligen */
-body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);--moneyHeight:64px;padding-left:var(--railWidth)}
+body.kcApp{--railWidth:224px;--edge:clamp(16px,1.95vw,32px);--moneyHeight:96px;padding-left:var(--railWidth)}
 .kcApp.kcCompact{--railWidth:72px}
-.kcApp>header{background:var(--bg);border-bottom:1px solid var(--line)}
-.kcApp>header{position:sticky;top:0;z-index:6}
+.kcApp>header{position:sticky;top:0;z-index:6;background:var(--bg);border:0}
 .kcApp main :is(section,details,[tabindex]){scroll-margin-top:64px}
 .kcApp #updates{display:block;margin:0;padding:8px 0}
 #updates dl{grid-template-columns:minmax(76px,auto) minmax(0,1fr)}
@@ -16,16 +15,19 @@ body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);-
 .kcApp #updates[open]{margin-bottom:16px}
 .kcApp .layout,.kcApp #trades,.kcApp #plan{margin-top:0;padding-top:0}
 .kcActive main :is(button,input,select){scroll-margin-block:65px 76px}
-.kcApp .top{width:100%;height:56px;padding:0 var(--edge);gap:16px}
+.kcApp .top{width:100%;height:68px;padding:0 var(--edge);gap:16px}
 .kcApp main{width:100%;padding:0 var(--edge);margin:0 auto;max-width:1710px}
 .kcApp .top .badge,.kcApp .season{display:none}
-.kcApp .top .sections{margin:0 auto 0 0;width:auto;height:100%;gap:24px;order:0}
+.kcApp .top .sections{margin:0 auto 0 0;width:auto;height:100%;gap:4px;order:0}
+.kcApp .top .sections button{align-self:center;height:var(--control);padding:0 12px;border:0;border-radius:var(--pill);font-weight:600}
+.kcApp .top .sections button:hover{background:var(--raised)}
+.kcApp .top .sections button[aria-pressed=true]{background:var(--white);color:var(--bg)}
 .kcApp .top>nav:last-child{gap:16px;text-transform:none}
 #clubRail{position:fixed;left:0;top:0;bottom:0;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;width:var(--railWidth);z-index:8}
 .railBrand,#clubList button,.kcHeading,.kcPitchFoot,.kcGroup,.kcChange,#clubSelection,.kcMarketBar,.kcMarketTools,#dealViews,#dealFilters,#dealInfo,#clubFunds{display:flex;align-items:center}
-.railBrand{padding:0 12px 0 20px;gap:12px;min-height:57px}
-.railBrand strong{font:600 var(--t3)/1 var(--type);font-stretch:var(--wide)}
-.railLogo{display:grid;place-items:center;width:26px;height:26px;background:var(--white);color:var(--bg);font:700 16px/1 var(--type);font-stretch:115%;border-radius:var(--rs)}
+.railBrand{padding:0 12px 0 20px;gap:12px;min-height:69px}
+.railBrand strong{font:600 var(--t3)/1 var(--type);}
+.railLogo{display:grid;place-items:center;width:26px;height:26px;background:var(--white);color:var(--bg);font:700 16px/1 var(--type);border-radius:var(--rs)}
 #railToggle{display:grid;place-items:center;width:32px;height:34px;margin-left:auto;color:var(--sub)}
 #railToggle:hover{color:var(--white)}
 #clubList button{width:calc(100% - 16px);margin:0 8px 2px;padding:8px 12px;gap:12px;text-align:left;color:var(--sub);border-radius:var(--rs);position:relative}
@@ -44,15 +46,16 @@ body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);-
 .kcActive main>details[open]{margin-top:24px}
 #clubSquad{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(340px,1fr);gap:var(--gap);align-items:start}
 .kcPanel{min-width:0;background:var(--panel);border-radius:var(--r);overflow:hidden}
-.kcRoster,.kcLineup,#clubMarket{min-height:calc(100dvh - 108px - var(--moneyHeight))}
+.kcRoster,#clubMarket{min-height:calc(100dvh - 120px - var(--moneyHeight))}
 .kcHeading{gap:12px;min-height:calc(var(--control) + var(--inset) + 16px);padding:var(--inset) var(--inset) 16px}
-.kcHeading :is(h1,h2){margin:0;font:600 var(--t3)/1.2 var(--type);font-stretch:var(--wide);white-space:nowrap}
+.kcHeading :is(h1,h2){margin:0;font:600 var(--t3)/1.2 var(--type);white-space:nowrap}
 .kcHeading>span{font-size:var(--t1);font-weight:500;color:var(--sub)}
 .kcHeading button,#clubSelection button,#clubUndo,#dealClear,.kcGroup button{margin-left:auto;color:var(--white);background:var(--raised);border-radius:var(--rs);padding:0 12px;font-size:var(--t1);font-weight:500;min-height:var(--control)}
-.kcHeading h1{font-size:var(--t4)}
+.kcHeading :is(h1,h2){font-size:var(--t4);font-weight:700}
+.kcHeading button{border-radius:var(--pill)}
+#clubAuto:enabled{padding:0 16px;background:var(--white);color:var(--bg);font-weight:600}
 #clubCount.complete{color:var(--green)}
-.kcGrid,.kcDeal{display:grid;align-items:center;gap:12px;padding:0 var(--inset);text-align:right;font-size:var(--t2)}
-.kcGrid{grid-template-columns:minmax(155px,1fr) minmax(84px,.6fr) 43px 43px 38px 52px 53px 32px}
+.kcDeal{display:grid;align-items:center;gap:12px;padding:0 var(--inset);text-align:right;font-size:var(--t2)}
 .kcLabels{height:var(--control);color:var(--muted);font-size:var(--t1);line-height:1;font-weight:400;border-bottom:1px solid var(--line)}
 .kcLabels>:first-child{text-align:left}
 .kcLabels button{color:inherit;text-align:right;min-height:var(--control)}
@@ -61,9 +64,9 @@ body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);-
 .kcGroup{min-height:32px;gap:12px;padding:16px var(--inset) 4px;color:var(--muted);font-size:var(--t1);font-weight:500;justify-content:space-between}
 .kcGroup button{font-size:var(--t1);min-height:28px}
 .kcGroup button:hover,.kcLabels button:hover,#clubReset:hover{color:var(--white)}
-.kcMember,.kcOffer{min-height:var(--row);border-bottom:1px solid var(--line);font-weight:400}
+.kcOffer{min-height:var(--row);border-bottom:1px solid var(--line);font-weight:400}
 .kcMember,.kcOffer{cursor:pointer}
-.kcMember:hover,.kcOffer:hover{background:var(--hover)}
+.kcOffer:hover{background:var(--hover)}
 .kcName{display:flex;align-items:center;gap:12px;min-width:0;width:100%;height:100%;text-align:left}
 .kcName .portrait,#clubPitch .portrait{width:var(--face);flex-shrink:0}
 .kcName>span:last-child{min-width:0}
@@ -78,7 +81,7 @@ body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);-
 .kcStatus[data-state="spielt nicht"]{background:var(--bad);color:var(--red)}
 .kcValue,.kcNext,.kcDealPrice{color:var(--white)}
 .kcValue small,.kcDealPrice small{font-size:var(--t1);margin-top:4px}
-.kcAction,.kcChange button{display:grid;place-items:center;border-radius:var(--rs);font-size:var(--t3);width:32px;height:32px;color:var(--white);background:var(--raised);justify-self:end}
+.kcAction,.kcChange button{display:grid;place-items:center;border-radius:50%;font-size:var(--t3);width:32px;height:32px;color:var(--white);background:var(--raised);justify-self:end}
 .kcAction.remove,.kcChange button{color:var(--sub)}
 .kcAction:hover,.kcChange button:hover{background:var(--white);color:var(--bg)}
 .kcForm{display:flex;gap:4px;justify-content:flex-end;align-items:flex-end;height:18px}
@@ -88,28 +91,33 @@ body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);-
 .kcChange span:first-child{margin-right:auto}.kcChange button{margin:0}
 #clubSelection button{white-space:nowrap}
 .kcEmpty{padding:var(--inset);color:var(--sub)}
-.kcLineup{position:sticky;top:72px;display:flex;flex-direction:column;padding:0 var(--inset) 12px}
+.kcLineup{position:sticky;top:84px;display:flex;flex-direction:column;padding:0 var(--inset) 12px}
 .kcLineup .kcHeading{padding-inline:0}
 .kcLineup .kcHeading button:disabled,#clubUndo:disabled{color:var(--muted);background:none;cursor:default}
-#clubPitch{flex:1;min-height:clamp(345px,100dvh - 302px,480px);position:relative;border-radius:var(--rs);background:repeating-linear-gradient(180deg,var(--turf) 0 8.333%,var(--turf2) 8.333% 16.666%);color:var(--white);isolation:isolate;overflow:hidden}
+#clubPitch{height:clamp(360px,100dvh - 352px,640px);position:relative;border-radius:var(--rs);background:repeating-linear-gradient(180deg,var(--turf) 0 8.333%,var(--turf2) 8.333% 16.666%);color:var(--white);isolation:isolate;overflow:hidden}
 .kcLines{position:absolute;inset:0;width:100%;height:100%;color:var(--chalk);z-index:-1}
 #clubSlots{position:absolute;inset:3% 3% 7%;display:grid;grid-template-rows:repeat(4,1fr)}
 .kcLine{display:grid;grid-template-columns:repeat(var(--places),minmax(0,1fr));align-items:center}
 .kcLine button{display:flex;align-items:center;flex-direction:column;justify-content:center;color:var(--white);gap:0;position:relative;min-width:0}
 .kcLine button:focus-visible{outline:2px solid var(--white);border-radius:var(--rs)}
-.kcLine b{font:500 var(--t1)/1.3 var(--type);max-width:calc(100% + 8px);padding:2px 4px;border-radius:4px;background:var(--plate);overflow-wrap:anywhere;text-align:center;text-wrap:balance;z-index:1}
-.kcPlus,.kcFace{position:relative;display:grid;place-items:center;width:min(92%,56px);aspect-ratio:1}
-.kcFace{border:0;background:transparent}
-#clubPitch .portrait{width:100%;font-size:var(--t2);color:var(--white);background:none;border-radius:0}
-.kcFace .kcStatus{position:absolute;top:4%;right:0;margin:0;background:var(--plate)}
-.kcLine button:is(:hover,[aria-pressed=true]) :is(.kcPlus,.kcFace){background:none}
+/* Spieler im Kreis, Name frei darunter */
+.kcLine b{margin-top:4px;max-width:calc(100% + 8px);font:600 var(--t1)/1.2 var(--type);text-align:center;text-wrap:balance}
+.kcPlus,.kcFace{position:relative;display:grid;place-items:center;width:min(88%,60px);aspect-ratio:1}
+#clubPitch .portrait{width:100%;border-radius:50%;background:var(--disc)}
+#clubPitch .shirt{width:72%;height:72%}
+.kcFace .kcStatus{position:absolute;top:-2px;right:-4px;width:20px;height:20px;margin:0;background:var(--plate);box-shadow:0 0 0 2px var(--turf)}
+.kcPlus{border-radius:50%;border:1px dashed var(--chalkEdge);font-size:var(--t3)}
+.kcPlus+b{color:var(--chalkText)}
+.kcLine button:hover .kcPlus{border-color:var(--white);background:#ffffff1f}
+.kcLine button[aria-pressed=true] .kcPlus{background:var(--white);color:var(--plate)}
+.kcLine button:is(:hover,[aria-pressed=true]) .portrait{box-shadow:0 0 0 2px var(--white)}
 #clubFormation{position:absolute;bottom:12px;left:12px;background-color:var(--plate);color:var(--white);font-size:var(--t1);font-weight:500}
 .kcPitchFoot{padding-top:12px;justify-content:space-between;gap:8px}
 .kcPitchFoot small{font-size:var(--t1)}
-#clubFunds{position:fixed;bottom:0;left:var(--railWidth);right:0;min-height:var(--moneyHeight);padding:12px var(--edge);background:var(--rail);border-top:1px solid var(--line);z-index:5;gap:4px 32px;flex-wrap:wrap;align-content:center;align-items:baseline}
+#clubFunds{position:fixed;bottom:16px;left:calc(var(--railWidth) + var(--edge));right:var(--edge);min-height:calc(var(--moneyHeight) - 32px);padding:8px 24px;background:var(--strip);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 16px 0 16px var(--bg);z-index:5;gap:4px 32px;flex-wrap:wrap;align-content:center;align-items:baseline}
 #clubFunds p{display:flex;align-items:baseline;gap:8px;margin:0;font-size:var(--t2);line-height:1.3;color:var(--sub);white-space:nowrap}
 #clubFunds b{font:500 var(--t2)/1.3 var(--type);font-variant-numeric:tabular-nums;color:var(--white)}
-#clubFunds p:first-child b{font-size:var(--t4);font-weight:600;font-stretch:var(--wide)}
+#clubFunds p:first-child b{font-size:var(--t4);font-weight:700;letter-spacing:-.02em}
 #clubFunds .negative{color:var(--red)}
 /* Bilanz */
 #clubProfit{white-space:nowrap}
@@ -223,20 +231,6 @@ body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);-
 .kcCompactTime{display:none}
 #clubSquad,#clubMarket{container-type:inline-size}
 .kcRoster{container-type:inline-size}
-@container (max-width:620px){
-  .kcGrid{grid-template-columns:minmax(125px,1fr) 86px 39px 34px 48px 32px}
-  .kcGrid>:nth-child(4),.kcGrid>:nth-child(6){display:none}
-}
-@container (max-width:435px){
-  .kcGrid{grid-template-columns:minmax(110px,1fr) 78px 34px 30px 32px;gap:4px;font-size:var(--t1)}
-  .kcGrid>:nth-child(7){display:none}
-  .kcGrid .portrait{width:34px}
-  .kcGrid .kcName b{font-size:var(--t2)}
-  .kcGrid .kcName{gap:4px}
-  .kcGrid .kcName small{font-size:var(--t1)}
-  .kcGrid .kcName em{display:none}
-  .kcLabels{font-size:var(--t1)}
-}
 @container (max-width:870px){
   .kcDeal{grid-template-columns:minmax(145px,1fr) 83px 45px 54px 68px 83px;gap:8px}
   .kcDeal>.kcCol-points,.kcDeal>.kcCol-rank,.kcDeal>.kcRank{display:none}
@@ -278,31 +272,32 @@ body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);-
   body.kcApp{--railWidth:0px;--edge:14px}
   body.kcApp #clubRail{height:56px;position:static;width:100%;flex-direction:row;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid var(--line);padding:0 16px}
   body.kcApp :is(.railFoot,#railToggle){display:none}
-  body.kcApp .railBrand{padding:0}
+  body.kcApp .railBrand{min-height:0;padding:0}
   body.kcApp .railBrand strong{display:block}
   body.kcApp #clubList{display:flex;align-items:center;gap:8px;min-width:0;overflow:auto;padding:4px 0}
   body.kcApp #clubList button{flex:none;min-height:36px;width:auto;margin:0;padding:4px 12px;gap:8px;border-radius:var(--rs)}
   body.kcApp #clubList button[aria-pressed=true]{background:var(--raised)}
   body.kcApp .kcLeagueName{display:block}
   .kcEmblem{width:30px;height:30px}
-  .kcApp .top{height:42px}
-  .kcRoster,.kcLineup,#clubMarket{min-height:calc(100dvh - 152px - var(--moneyHeight))}
-  #clubPitch{min-height:clamp(345px,100dvh - 350px,420px)}
+  .kcApp .top{height:52px}
+  .kcRoster,#clubMarket{min-height:calc(100dvh - 152px - var(--moneyHeight))}
+  #clubPitch{height:clamp(345px,100dvh - 380px,480px)}
 }
 @media(max-width:860px){
   #clubSquad{grid-template-columns:minmax(0,1fr)}
   #clubReview{grid-template-columns:minmax(0,1fr)}
   .rvPair{grid-template-columns:minmax(0,1fr)}
-  .kcLineup,.kcRoster{min-height:0;position:static}
+  .kcRoster{min-height:0}
+  .kcLineup{position:static}
   .kcRoster{order:1}
-  #clubPitch{min-height:clamp(370px,min(94vw,100dvh - 332px),540px)}
-  .kcApp .top .sections{order:0;flex:1;justify-content:space-between;gap:8px}
+  #clubPitch{height:clamp(345px,min(94vw,100dvh - 348px),540px)}
+  .kcApp .top .sections{order:0;flex:1;justify-content:space-between;gap:0}
   .kcApp .top>nav:last-child{gap:4px}
   .kcApp #updates{padding:4px 0}
-  #clubFunds{align-items:flex-start;gap:16px}
+  #clubFunds{gap:16px}
 }
 @media(max-width:620px){
-  body.kcApp{--edge:9px;--moneyHeight:72px}
+  body.kcApp{--edge:9px;--moneyHeight:96px}
   #clubFunds p{flex:1 1 0;white-space:normal}
   #clubFunds b,#clubFunds p:first-child b{white-space:nowrap}
   body.kcApp #clubRail{padding:0 8px}
@@ -314,8 +309,8 @@ body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);-
   .kcApp .top{gap:8px;flex-wrap:nowrap}
   .kcApp .top>nav:last-child{gap:4px}
   .kcApp .top>nav:last-child a{width:22px}
-  .kcApp .top .sections{gap:4px}
-  .kcApp .top .sections button{font-size:var(--t1)}
+  .kcApp .top .sections{gap:0}
+  .kcApp .top .sections button{height:32px;padding:0 8px;font-size:var(--t1)}
   .kcLineup .kcHeading{padding-inline:0}
   .kcApp main>details{margin-inline:0}
 }
@@ -331,28 +326,54 @@ body.kcApp{--railWidth:clamp(208px,16.5vw,240px);--edge:clamp(16px,1.8vw,32px);-
   .kcDeal .kcCompactTime{display:block;color:var(--sub);font-size:var(--t1);margin:0 0 8px 4px}
   #dealFilter{padding-inline:8px}
 }
-@container (max-width:335px){
-  .kcGrid{grid-template-columns:minmax(110px,1fr) 78px 30px 32px}
-  .kcGrid>:nth-child(3){display:none}
-}
 @media(max-width:390px){
+  .kcApp .top .sections button{padding:0 2px}
   .kcDeal .kcName small{flex-wrap:wrap}
   .kcApp .top{gap:4px}
   .kcEmblem{display:none}
   #clubFunds p:first-child b{font-size:var(--t3)}
   .kcApp .top>nav:last-child a{width:18px}
-  .kcGrid .kcName .portrait{width:26px}
-  .kcGrid .kcName small .crest{display:none}
 }
 :is(.kcHeading button,#clubSelection button,#clubUndo,#dealClear,.kcGroup button):enabled:hover{background:var(--selected)}
-.kcMember:has(+.kcGroup),.kcMember:last-child,.kcOffer:last-child{border-bottom:0}
-.kcMember>b{font-weight:600}
+.kcOffer:last-child{border-bottom:0}
 #clubSelection{background:var(--raised)}#clubSelection button{background:var(--selected)}
-.kcPlus{width:min(80%,42px);margin-bottom:8px;border-radius:50%;border:1px solid var(--chalkEdge);font-size:var(--t3)}
-.kcPlus+b{background:none;padding-block:0;color:var(--chalkText)}
-#clubPitch .portrait img{object-fit:contain;object-position:center bottom}
-.kcLine button:hover .kcPlus{border-color:var(--white);background:#e9f3ec1f}
-.kcLine button[aria-pressed=true] .kcPlus{background:var(--white);color:var(--plate)}
-.kcLine button:is(:hover,[aria-pressed=true]) .kcFace+b{background:var(--white);color:var(--plate)}
 #dealViews button:hover,#dealFilter:hover{color:var(--white)}
 #clubMarket #dealFilter{min-height:var(--control);padding:0 12px;font-size:var(--t1);font-weight:500;color:var(--white);display:flex;align-items:center;gap:8px;border-radius:var(--rs)}
+
+/* Spielerkarten im Kader */
+#clubRows{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:0 var(--inset) var(--inset)}
+#clubRows>:not(.kcMember){grid-column:1/-1}
+#clubRows .kcGroup{min-height:0;padding:12px 0 0;font-size:var(--t2)}
+#clubRows .kcEmpty{padding:0}
+.kcMember{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;padding-bottom:12px;border-radius:var(--r);background:var(--card);overflow:hidden;font-size:var(--t2)}
+.kcMember:hover{background:var(--raised)}
+.kcMember .kcName{grid-column:1/-1;flex-direction:column;align-items:stretch;gap:0;height:auto}
+.kcMember .portrait{position:relative;width:100%;aspect-ratio:1.45;border-radius:0;background:var(--stage)}
+.kcMember .portrait img{position:absolute;inset:8px 0 0;height:calc(100% - 8px);object-fit:contain;object-position:center bottom}
+.kcMember .shirt{height:80%}
+.kcMember .kcName>span:last-child{padding:8px 12px 0}
+.kcMember .kcName b{font-size:var(--t3)}
+.kcMember .kcName small{min-height:20px}
+.kcMember .kcValue{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;padding:8px 12px 12px;border-bottom:1px solid var(--line);font-size:var(--t1)}
+.kcMember .kcValue small{margin:0}
+.kcStat{padding:8px 0 0 12px;font-weight:600;line-height:1.2}
+.kcStat small{margin-bottom:2px;color:var(--muted);line-height:1.3;white-space:nowrap}
+.kcStat.quiet{color:var(--sub)}
+.kcMember .kcForm{justify-content:flex-start;padding-left:12px;margin-top:12px;box-sizing:content-box}
+.kcMember .kcNext{grid-column:2/4;align-self:end;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:24px;padding-right:12px;color:var(--sub);font-size:var(--t1);white-space:nowrap}
+.kcMember .kcNext span{color:var(--muted)}
+.kcNext .crest{width:24px;height:24px;object-fit:contain}
+.kcMember .kcAction{position:absolute;top:8px;right:8px;background:var(--plate);color:var(--white)}
+.kcMember .kcAction:hover{background:var(--white);color:var(--bg)}
+@media(min-width:861px) and (max-width:1220px){#clubRows{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}
+/* Ein einzelner Spieler einer Position, meist der Torwart, liegt flach über die ganze Breite. */
+@container (min-width:560px){
+  .kcSolo{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 80px repeat(3,44px) 52px 76px;align-items:center;min-height:80px;padding:0 52px 0 0}
+  .kcSolo .kcName{grid-column:auto;flex-direction:row;align-items:center}
+  .kcSolo .portrait{width:64px;aspect-ratio:.8}
+  .kcSolo .kcValue{grid-column:auto;flex-direction:column;padding:0;border:0}
+  .kcSolo .kcStat{padding:0}
+  .kcSolo .kcForm{margin:0;padding:0;justify-content:center}
+  .kcSolo .kcNext{grid-column:auto;align-self:center;padding:0 4px 0 0}
+  .kcSolo .kcAction{top:calc(50% - 16px)}
+}

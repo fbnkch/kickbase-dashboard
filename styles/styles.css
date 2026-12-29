@@ -1,22 +1,24 @@
-/* Archivo, SIL Open Font License 1.1, siehe assets/fonts/OFL-Archivo.txt */
-@font-face{font-family:Archivo;src:url('../assets/fonts/Archivo.woff2') format('woff2');font-weight:400 700;font-stretch:100% 115%;font-display:swap}
+/* Hanken Grotesk, SIL Open Font License 1.1, siehe assets/fonts/OFL-HankenGrotesk.txt */
+@font-face{font-family:"Hanken Grotesk";src:url('../assets/fonts/HankenGrotesk-latin-ext.woff2') format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";src:url('../assets/fonts/HankenGrotesk-latin.woff2') format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Einzige Quelle für Farben, Radien und Schrift. Kreideweiß markiert Auswahl und Aktionen,
    Grün und Rot stehen nur für gut und schlecht. */
 :root{
  color-scheme:dark;
- --bg:#090a0b;--rail:#050506;--panel:#191b1e;--raised:#2b2e33;--hover:#22252a;--selected:#3b4046;--strip:#121416;
- --line:#ffffff1c;--rule:#ffffff47;
- --white:#f8f8f5;--sub:#b6b9be;--muted:#9da1a7;--accent:var(--white);
- --green:#45d98f;--lime:#c0dc62;--amber:#ffb947;--red:#ff8573;
- --turf:#1c593f;--turf2:#216548;--chalk:#e9f3ec66;--chalkEdge:#e9f3ec80;--chalkText:#d5e4da;--plate:#0f2219;
- --good:#45d98f33;--bad:#ff857329;--open:#ffb94733;--scrim:#08090ab8;
+ --bg:#0a0a0b;--rail:#000;--panel:#151617;--raised:#26282b;--hover:#1d1f21;--selected:#35383c;--strip:#1d1f21;
+ --card:#1f2123;--stage:#34373b;
+ --line:#ffffff17;--rule:#ffffff3d;
+ --white:#f6f6f4;--sub:#b9bbbf;--muted:#96999f;--accent:var(--white);
+ --green:#4bd68f;--lime:#c0dc62;--amber:#ffb547;--red:#ff8270;
+ --turf:#1f5a3f;--turf2:#226245;--disc:#174631;--chalk:#ffffff4d;--chalkEdge:#ffffff8c;--chalkText:#f1f5f2;--plate:#101312;
+ --good:#4bd68f2b;--bad:#ff827029;--open:#ffb5472e;--scrim:#000000b8;
  /* Abstände: 4er-Raster (2, 4, 8, 12, 16, 20, 24, 32, 40, 48). Diese vier tragen das Layout. */
- --inset:20px;--gap:16px;--control:36px;--row:60px;--face:40px;
- /* Ecken: Fläche, Bedienelement, Marke */
+ --inset:20px;--gap:20px;--control:36px;--row:64px;--face:44px;
+ /* Ecken: Fläche, Bedienelement, Marke, Kapsel */
  /* Schrift: fünf Größen. Nebentext, Text, Flächentitel, Seitentitel und Kennzahl, Name im Profil. */
- --t1:13px;--t2:15px;--t3:17px;--t4:22px;--t5:32px;
- --r:12px;--rs:8px;--rx:4px;--ease:cubic-bezier(.22,1,.36,1);
- --type:Archivo,"Segoe UI",system-ui,sans-serif;--wide:112%;
+ --t1:13px;--t2:15px;--t3:17px;--t4:24px;--t5:40px;
+ --r:16px;--rs:10px;--rx:6px;--pill:99px;--ease:cubic-bezier(.22,1,.36,1);
+ --type:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b6b9be' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 @media(max-width:760px){:root{--inset:12px;--gap:12px;--face:36px;--t1:12px;--t2:14px;--t3:16px;--t4:20px;--t5:26px}}
@@ -27,8 +29,8 @@ body{margin:0;color:var(--white);background:var(--bg);font:400 var(--t2)/1.45 va
 main,.top{width:min(1360px,93%);margin:auto}
 h1,h2,h3,h4,p{margin:0}
 b,strong,th{font-weight:600}
-h1,h2,h3{font:600 var(--t4)/1.2 var(--type);font-stretch:var(--wide);letter-spacing:-.01em;text-wrap:balance}
-.badge,.total b,.metric,.prob b,.fixture b{font:600 var(--t3)/1 var(--type);font-stretch:var(--wide)}
+h1,h2,h3{font:700 var(--t4)/1.2 var(--type);letter-spacing:-.02em;text-wrap:balance}
+.badge,.total b,.metric,.prob b,.fixture b{font:600 var(--t3)/1 var(--type);}
 a{color:inherit;text-underline-offset:3px}
 a:hover,.evidence summary:hover{color:var(--accent)}
 small,.hint,footer,.source{font-size:var(--t1);color:var(--sub);font-weight:400}
@@ -46,7 +48,7 @@ button:focus-visible,.row:focus-visible{outline-offset:-2px}
 .pair,.tabs,.period{justify-content:space-between;gap:12px}
 header{border-bottom:1px solid var(--line)}
 .top{display:grid;grid-template-columns:1fr auto 1fr;height:74px}
-.badge{font:600 var(--t3)/1 var(--type);font-stretch:var(--wide);gap:12px}
+.badge{font:600 var(--t3)/1 var(--type);gap:12px}
 .mark{display:grid;place-items:center;background:var(--white);color:var(--bg);width:26px;height:26px;border-radius:var(--rs)}
 .mark svg{width:17px}
 .season,nav{font-size:var(--t1);font-weight:500}
@@ -108,6 +110,28 @@ h1{font-size:var(--t4);line-height:1.2}
 .face{position:relative;flex:none}
 .portrait{display:grid;place-items:center;width:var(--face);aspect-ratio:1;border-radius:var(--rs);overflow:hidden;color:var(--sub);background:var(--raised);font:600 var(--t1)/1 var(--type)}
 .portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}
+/* Trikot statt Foto: Hauptfarbe und Zweitfarbe des Vereins */
+.shirt{width:78%;height:78%;margin:auto;display:block;overflow:visible}
+.cloth{fill:var(--cloth,#8d9197);stroke:#ffffff2e}.trim,.shirt text{fill:var(--trim,#fff)}
+.shirt text{font-weight:700;text-anchor:middle}
+[data-club=FCB]{--cloth:#c8102e;--trim:#fff}
+[data-club=BVB]{--cloth:#fde100;--trim:#111}
+[data-club=RBL]{--cloth:#f4f4f2;--trim:#d0103a}
+[data-club=B04]{--cloth:#e32219;--trim:#111}
+[data-club=VFB]{--cloth:#f4f4f2;--trim:#d5152c}
+[data-club=M05]{--cloth:#c3142d;--trim:#fff}
+[data-club=KOE]{--cloth:#f4f4f2;--trim:#d5152c}
+[data-club=SVW]{--cloth:#1d9053;--trim:#fff}
+[data-club=HSV]{--cloth:#f4f4f2;--trim:#1a5ca6}
+[data-club=SCP]{--cloth:#1f5aa6;--trim:#fff}
+[data-club=SVE]{--cloth:#f4f4f2;--trim:#1b1b1d}
+[data-club=S04]{--cloth:#1d50a2;--trim:#fff}
+[data-club=FCU]{--cloth:#d4141c;--trim:#fff}
+[data-club=SCF]{--cloth:#c4161c;--trim:#111}
+[data-club=TSG]{--cloth:#1c63b7;--trim:#fff}
+[data-club=SGE]{--cloth:#1b1b1d;--trim:#f4f4f2}
+[data-club=BMG]{--cloth:#f4f4f2;--trim:#1b7a4b}
+[data-club=FCA]{--cloth:#f4f4f2;--trim:#ba3733}
 .crest{object-fit:contain;display:block}
 .face .crest{position:absolute;bottom:-4px;right:-5px;width:19px;height:19px;filter:drop-shadow(0 1px 2px #0009)}
 .metric{font-size:var(--t4);white-space:nowrap}
@@ -121,7 +145,7 @@ h1{font-size:var(--t4);line-height:1.2}
 /* Player profile */
 #profile{scroll-margin:12px;background:var(--panel);container-type:inline-size}
 .profiletop{position:relative}
-.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(216px,37cqw,254px)}
+.hero{background:var(--raised);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(216px,37cqw,254px)}
 .who{width:64%;padding:var(--inset) 0 var(--inset) var(--inset)}
 .team{gap:8px;font-weight:500}
 .team .crest{width:25px;height:25px}
@@ -164,7 +188,7 @@ h3{font-size:var(--t3)}
 #lineup b{font-weight:500}
 .prob{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:4px}
 .prob div{font-size:var(--t1);color:var(--sub)}
-#lineup .prob b{display:block;color:var(--white);font:600 var(--t3)/1.2 var(--type);font-stretch:var(--wide);margin-top:4px}
+#lineup .prob b{display:block;color:var(--white);font:600 var(--t3)/1.2 var(--type);margin-top:4px}
 #lineup .evidence{padding:0;border:0;margin:8px 0 0;font-size:var(--t1)}
 .evidence summary{font-size:var(--t1);font-weight:500;color:var(--sub);padding:4px 0}
 .evidence p{margin:4px 0}
@@ -277,7 +301,7 @@ main>details p{max-width:70ch;line-height:1.55}
 .planInputs label,.starLabels,.pickHeading,.spend{font-size:var(--t1);color:var(--sub)}
 .planInputs label{min-width:0}
 .workspace input{background:var(--raised);border-radius:var(--rs);padding:4px 12px;width:100%;min-height:var(--control)}
-.planInputs input{display:block;color:var(--white);font:600 var(--t4)/1 var(--type);font-stretch:var(--wide);margin-top:8px}
+.planInputs input{display:block;color:var(--white);font:600 var(--t4)/1 var(--type);margin-top:8px}
 .subhead{margin:24px 0 12px}
 #example{font-size:var(--t1)}
 .starLine,.starLabels{grid-template-columns:minmax(0,1fr) 32%;margin:8px 0}
@@ -287,7 +311,7 @@ main>details p{max-width:70ch;line-height:1.55}
 .starLabels span:last-child{padding-right:8px}
 #balance{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin:20px 0 0;padding:16px 0}
 #balance:empty{display:none}
-#balance b,.resultTitle b{font:600 var(--t3)/1.25 var(--type);font-stretch:var(--wide);white-space:nowrap}
+#balance b,.resultTitle b{font:600 var(--t3)/1.25 var(--type);white-space:nowrap}
 #balance div:last-child{text-align:left}
 #balance small{margin-bottom:4px}
 #threshold{margin:8px 0 16px}
