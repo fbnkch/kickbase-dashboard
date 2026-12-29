@@ -9,6 +9,14 @@
 #updates dl{grid-template-columns:minmax(90px,min(32%,200px)) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
 #updates dt,#updates dd{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 #updates dd.warn,#syncState.warn{color:var(--red)}
+#appUpdate{display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px 8px 8px 16px;border-radius:var(--rs);background:var(--raised);font-size:var(--t2)}
+#appUpdate[hidden],#appUpdate [hidden]{display:none}
+#appUpdate.warn{background:var(--bad)}
+#appUpdate strong{margin-right:auto;font-weight:600}
+#appUpdate button{height:36px;padding:0 16px;border:0;border-radius:var(--rs);background:var(--white);color:var(--bg);font:600 var(--t2) var(--type);cursor:pointer}
+#appUpdate button:disabled{opacity:.42;cursor:default}
+#appUpdate #laterUpdate{width:36px;padding:0;background:transparent;color:var(--sub)}
+#appUpdate #laterUpdate:hover{color:var(--white)}
 #desktopActions,#syncOptions{display:flex;align-items:center;gap:4px}
 #desktopActions{grid-area:1/2/2/3;z-index:1;align-self:start;padding:8px 0;justify-self:end}
 #desktopDock :is(#desktopActions,#syncOptions) button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;min-width:34px;background:transparent;color:var(--sub);border:0;border-radius:var(--rs);font:500 var(--t1)/1.2 var(--type);padding:0 8px}

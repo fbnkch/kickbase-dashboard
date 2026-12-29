@@ -7,6 +7,14 @@
   dock.id='desktopDock';
   check.before(dock);
   dock.append(check);
+  const notice=document.createElement('section');
+  notice.id='appUpdate';
+  notice.hidden=true;
+  notice.setAttribute('aria-label','App-Update');
+  notice.innerHTML='<strong role="status"></strong>'+
+    '<button type="button" id="installUpdate" title="Kadercheck startet danach neu">Installieren</button>'+
+    '<button type="button" id="laterUpdate" title="Später, beim Schließen" aria-label="Später installieren"><i class="ico ico-x" aria-hidden="true"></i></button>';
+  dock.before(notice);
   const actions=document.createElement('div');
   actions.id='desktopActions';
   dock.append(actions);
@@ -35,7 +43,9 @@
   const all=button(more,'updateAll','Alles aktualisieren','all');
   const sources=button(more,'updateSources','Nur Bundesliga','sources');
   const version=button(more,'deskVersion','Auf Updates prüfen','version');
-  let full=false,pending=false;
+  let full=false,pending=false,offered='';
+  $('installUpdate').onclick=()=>host.postMessage('install');
+  $('laterUpdate').onclick=()=>{sessionStorage.setItem('kc.later',offered);notice.hidden=true;league.focus()};
   league.onclick=()=>host.postMessage(pending?'apply':'leagues');
   function render(state){
     full=!!state.full;
@@ -58,7 +68,15 @@
     dock.classList.toggle('syncing',!!state.busy);
     version.hidden=!state.version;
     version.textContent=plain(state.version);
-    version.setAttribute('aria-label',version.textContent+', auf Updates prüfen');
+    version.setAttribute('aria-label',version.textContent);
+    offered=state.update||'';
+    notice.hidden=!offered||!state.installing&&sessionStorage.getItem('kc.later')===offered;
+    notice.firstChild.textContent=state.installing?(state.busy?'Update startet nach dem Abgleich':'Update wird installiert'):
+      state.updateFailed?'Update auf '+state.update+' fehlgeschlagen':'Version '+state.update+' ist verfügbar';
+    notice.classList.toggle('warn',!!state.updateFailed&&!state.installing);
+    $('installUpdate').textContent=state.updateFailed?'Erneut versuchen':'Installieren';
+    $('installUpdate').disabled=!!state.installing;
+    $('laterUpdate').hidden=!!state.installing;
   }
   render({busy:true});
   host.addEventListener('message',event=>render(event.data));
