@@ -2,22 +2,24 @@
 
 # Kadercheck
 
-Kadercheck ist eine Windows-App für Kickbase. Sie liest deine Ligen, bewertet Spieler und Gegner und hilft dir, Kader und Budget zu planen.
+Kadercheck ist eine Windows-App für Kickbase. Sie liest deine Ligen und zeigt, welche Spieler ihr Geld wert sind.
 
 [![Neueste Version](https://img.shields.io/github/v/release/fbnkch/kickbase-dashboard?label=Version)](https://github.com/fbnkch/kickbase-dashboard/releases/latest)
 [![Tests](https://github.com/fbnkch/kickbase-dashboard/actions/workflows/tests.yml/badge.svg)](https://github.com/fbnkch/kickbase-dashboard/actions/workflows/tests.yml)
 
 **[Für Windows herunterladen](https://github.com/fbnkch/kickbase-dashboard/releases/latest/download/Kadercheck-Setup.exe)**
 
-![Kader mit Marktwerten, Gewinnen, Punkten und Aufstellung](docs/screenshots/kader.png)
+![Kader als Spielerkarten mit Rating, Marktwert und Punkten, daneben die Aufstellung](docs/screenshots/kader.png)
 
 ## Funktionen
 
+- **Rating:** vergleicht jeden Spieler mit anderen seiner Position zum gleichen Preis und nennt den höchsten Preis, der noch fair ist
 - **Kader und Transfers:** Marktwert, Punkte, Form und Gewinn deiner Spieler, dazu Transfermarkt, eigene Gebote und der Kontostand danach
 - **Bilanz:** deine Punkte im Vergleich zum Ligaschnitt, Teamwert und Verkäufe
 - **Teams:** Schwierigkeit der nächsten fünf Gegner, auch nach Position
-- **Planer:** Startelf und Budget für jede Formation
 - **News:** Meldungen und Ausfälle von LigaInsider und kicker
+
+![Rangliste nach Rating mit fairem Höchstpreis und Diagramm](docs/screenshots/rating.png)
 
 ![Schwierigkeit der nächsten fünf Gegner je Verein](docs/screenshots/matchups.png)
 
@@ -30,7 +32,7 @@ Du brauchst Windows 10 oder 11 (x64) und Microsoft Edge.
 
 Deine Ligen erscheinen danach links. Ohne Anmeldung siehst du Marktwerte, News und Spielpläne. Neue Versionen meldet die App selbst.
 
-Die erwarteten Punkte (xPts) brauchen eine CSV mit Einzelspielen. [Daten und Berechnung](docs/daten.md) beschreibt Format, Quellen und Modell.
+Die erwarteten Punkte (xPts) brauchen eine CSV mit Einzelspielen. Ohne sie zählt im Rating nur die Saison. [Daten und Berechnung](docs/daten.md) beschreibt Format, Quellen und Modell.
 
 ## Datenschutz
 
